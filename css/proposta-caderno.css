@@ -1,0 +1,183 @@
+:root {
+  --paper-bg: var(--paper);
+  --paper-alt: var(--paper-edge);
+  --surface: var(--white);
+  --cne-dark: var(--cne-green-dark);
+  --cne-dark-hover: var(--green-deeper);
+  --cne-primary: var(--cne-green);
+  --cne-soft: var(--cne-green-soft);
+  --cne-red: var(--cla-ink);
+  --ink-primary: var(--ink);
+  --ink-secondary: var(--ink-5);
+  --ink-muted: var(--ink-4);
+  --border-paper: rgba(30, 96, 66, 0.16);
+  --border-strong: rgba(30, 96, 66, 0.34);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html {
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--ink-primary);
+  background: var(--paper-bg);
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper-bg);
+  color: var(--ink-primary);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.font-brand { font-family: 'Brandon Grotesque', 'Avenir Next', 'Century Gothic', system-ui, sans-serif; }
+.font-editorial { font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif; }
+
+/* Curvas topográficas subtis em papel de caderno de campo (zero dependências externas) */
+.topo-paper {
+  background-color: var(--paper-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' viewBox='0 0 360 240' fill='none'%3E%3Cg stroke='%231E6042' stroke-width='1.1' opacity='0.065'%3E%3Cpath d='M-20 40 C60 10, 120 85, 210 55 C280 32, 320 12, 380 42'/%3E%3Cpath d='M-20 96 C70 68, 135 138, 225 106 C295 82, 330 62, 380 92'/%3E%3Cpath d='M-20 156 C65 130, 145 198, 240 164 C305 140, 335 124, 380 152'/%3E%3Cpath d='M-20 212 C80 186, 160 240, 260 212 C318 195, 344 184, 380 206'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 240px;
+}
+
+.cne-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.09'%3E%3Cpath d='M26 48 L40 24 L54 48 M40 36 L40 48'/%3E%3Cpath d='M122 30 H138 M130 22 V38'/%3E%3Cpath d='M92 114 L106 90 L118 110 L128 96 L138 114'/%3E%3Ccircle cx='38' cy='132' r='11'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Skip link WCAG 2.4.1 */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 16px;
+  z-index: 100;
+  background: var(--cne-dark);
+  color: var(--white);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  inset-block-start: 16px;
+  outline: 3px solid var(--cne-cream);
+  outline-offset: 2px;
+}
+
+:where(a, button, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--cla-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.on-dark :where(a, button, summary, [tabindex="0"]):focus-visible {
+  outline-color: var(--cne-cream);
+}
+
+.btn-press { transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+.btn-press:active { transform: scale(0.98); }
+
+/* Seletor por idade: sempre com borda, rótulo e check (nunca só cor - WCAG 1.4.1) */
+.age-tab {
+  position: relative;
+  border: 2px solid var(--border-paper);
+  background: var(--white);
+  transition: transform 150ms var(--ease-out), border-color 150ms ease, box-shadow 150ms ease;
+}
+.age-tab:hover { border-color: var(--cne-dark); }
+.age-tab[aria-selected="true"] {
+  border-color: var(--tab-accent, var(--cne-dark));
+  background: var(--white);
+  box-shadow: 0 10px 26px rgba(19, 36, 28, 0.1);
+}
+.age-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: -2px;
+  height: 5px;
+  border-radius: 4px 4px 0 0;
+  background: var(--tab-accent, var(--cne-dark));
+}
+
+/* Acordeão nativo <details> (Modern Web Guidance) */
+.caderno-faq details {
+  background: var(--white);
+  border: 1px solid var(--border-paper);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.caderno-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  min-height: 56px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.caderno-faq summary::-webkit-details-marker { display: none; }
+.caderno-faq summary::after {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--cne-soft);
+  color: var(--cne-dark);
+  font-size: 1.15rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.caderno-faq details[open] > summary::after {
+  content: "−";
+  background: var(--cne-dark);
+  color: var(--white);
+}
+.caderno-faq details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.caderno-faq details:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .caderno-faq details::details-content {
+    transition: block-size 240ms ease, content-visibility 240ms ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Diálogo modal nativo (Modern Web Guidance light-dismiss) */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 0;
+  max-inline-size: min(680px, calc(100vw - 32px));
+  max-block-size: calc(100dvh - 48px);
+  background: var(--white);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 64px rgba(19, 36, 28, 0.28);
+}
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(19, 36, 28, 0.6); backdrop-filter: blur(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@media (forced-colors: active) {
+  .age-tab[aria-selected="true"]::after { background: Highlight; }
+}
+
+/* Antigos atributos style= (CSP sem unsafe-inline) */
+.tab-accent-alcateia-deep { --tab-accent: var(--alcateia-deep); }
+.tab-accent-expedicao-ink { --tab-accent: var(--expedicao-ink); }
+.tab-accent-comunidade { --tab-accent: var(--comunidade); }
+.tab-accent-cla-ink { --tab-accent: var(--cla-ink); }

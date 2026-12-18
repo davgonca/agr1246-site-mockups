@@ -16,7 +16,7 @@ const browser = await launch();
 let failed = 0;
 for (const p of PAGES) {
   for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
-    const ctx = await browser.newContext({ viewport: vp, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ viewport: vp, reducedMotion: 'reduce', deviceScaleFactor: 1, bypassCSP: true });
     const page = await ctx.newPage();
     await page.goto(`${base}/${p}.html`, { waitUntil: 'load' });
     await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}' });

@@ -49,6 +49,27 @@ for (const p of PAGES) {
     console.log(`  ✓ ${vpName}: ${ok.join(', ')}`);
 
     if (vpName === 'desktop') {
+      // Fumo comportamental: o JS externo está a correr (clicar no 2.º separador tem de o ativar).
+      const tabs = page.locator('[role="tab"]:visible');
+      if (await tabs.count() > 1) {
+        const second = tabs.nth(1);
+        await second.click();
+        const sel = await second.getAttribute('aria-selected');
+        if (sel !== 'true') fail(p, 'separador não ativa ao clicar (JS externo não está a correr?)');
+        else console.log('  ✓ separadores respondem ao clique');
+      }
+      // Passagem exploratória: clica em todos os controlos visíveis (apanha violações de CSP em código só executado após interação).
+      const controls = 'button:visible, [role="tab"]:visible, summary:visible, input[type="checkbox"]:visible';
+      const total = Math.min(await page.locator(controls).count(), 80);
+      let clicks = 0;
+      for (let i = 0; i < total; i++) {
+        try { await page.locator(controls).nth(i).click({ timeout: 500, noWaitAfter: true }); clicks++; await page.keyboard.press('Escape'); } catch {}
+      }
+      console.log(`  ✓ ${clicks} controlos clicados`);
+      if (errors.length > 0) fail(p, `desktop: erros após interação → ${errors.slice(0, 2).join(' | ')}`);
+    }
+
+    if (vpName === 'desktop') {
       const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       const bad = res.violations.filter(v => ['serious', 'critical'].includes(v.impact));
       if (bad.length) bad.forEach(v => fail(p, `axe ${v.id} (${v.impact}) em ${v.nodes.length} nó(s): ${v.nodes[0].target.join(' ')}`));
