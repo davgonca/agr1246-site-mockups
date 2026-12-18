@@ -1,55 +1,55 @@
 const SECTIONS = {
   alcateia: {
     badge: 'I Secção · 6–10 anos',
-    badgeBg: '#FEF9E3',
-    badgeInk: '#6A5000',
-    badgeBorder: '#F1CB41',
+    badgeBg: AGR1246.SECTIONS.alcateia.cor.bg,
+    badgeInk: AGR1246.SECTIONS.alcateia.cor.ink,
+    badgeBorder: AGR1246.SECTIONS.alcateia.cor.border,
     motto: 'Divisa: «Da Melhor Vontade»',
     title: 'Alcateia — Lobitos',
     desc: 'Inspirada no Livro da Selva, a Alcateia acolhe os mais novos em Bandos. Através do jogo, da descoberta na natureza e da entreajuda, cada Lobito aprende a dar o seu melhor com alegria e autonomia.',
     org: 'Bandos · Covil',
     time: 'Sábados, 15h00–17h30',
-    email: 'alcateia.1246@escutismo.pt',
-    stages: ['1. Pata-Tenra', '2. Lobo Valente', '3. Lobo Cortês', '4. Lobo Amigo']
+    email: AGR1246.SECTIONS.alcateia.email,
+    stages: AGR1246.SECTIONS.alcateia.etapas.map((e, i) => `${i + 1}. ${e}`)
   },
   expedicao: {
     badge: 'II Secção · 10–14 anos',
-    badgeBg: '#E8F6F3',
-    badgeInk: '#135A4E',
-    badgeBorder: '#46AD9B',
+    badgeBg: AGR1246.SECTIONS.expedicao.cor.bg,
+    badgeInk: AGR1246.SECTIONS.expedicao.cor.ink,
+    badgeBorder: AGR1246.SECTIONS.expedicao.cor.border,
     motto: 'Divisa: «Sempre Alerta»',
     title: 'Expedição — Exploradores',
     desc: 'Organizados em Patrulhas com o imaginário das Grandes Viagens, os Exploradores assumem cargos reais na equipa, montam o seu próprio campo e desenvolvem técnica escutista, orientação e espírito de aventura.',
     org: 'Patrulhas · Base',
     time: 'Sábados, 15h00–18h00',
-    email: 'expedicao.1246@escutismo.pt',
-    stages: ['1. Apelo', '2. Aliança', '3. Rumo', '4. Descoberta']
+    email: AGR1246.SECTIONS.expedicao.email,
+    stages: AGR1246.SECTIONS.expedicao.etapas.map((e, i) => `${i + 1}. ${e}`)
   },
   comunidade: {
     badge: 'III Secção · 14–18 anos',
-    badgeBg: '#E8F1F6',
-    badgeInk: '#1E5A75',
-    badgeBorder: '#1E5A75',
+    badgeBg: AGR1246.SECTIONS.comunidade.cor.bg,
+    badgeInk: AGR1246.SECTIONS.comunidade.cor.ink,
+    badgeBorder: AGR1246.SECTIONS.comunidade.cor.border,
     motto: 'Divisa: «Sempre Alerta» · Redação do Jornal',
     title: 'Comunidade — Pioneiros',
     desc: 'Em Equipas, os Pioneiros sonham e executam Empreendimentos de impacto comunitário — incluindo o Jornal «A Bússola do 1246», onde escrevem sobre a vida do Agrupamento com revisão E:MS dos animadores.',
     org: 'Equipas · Abrigo',
     time: 'Sábados, 15h00–18h00',
-    email: 'comunidade.1246@escutismo.pt',
-    stages: ['1. Desprendimento', '2. Conhecimento', '3. Vontade', '4. Construção']
+    email: AGR1246.SECTIONS.comunidade.email,
+    stages: AGR1246.SECTIONS.comunidade.etapas.map((e, i) => `${i + 1}. ${e}`)
   },
   cla: {
     badge: 'IV Secção · 18–22 anos',
-    badgeBg: '#FDECEC',
-    badgeInk: '#A32224',
-    badgeBorder: '#DB3E3F',
+    badgeBg: AGR1246.SECTIONS.cla.cor.bg,
+    badgeInk: AGR1246.SECTIONS.cla.cor.ink,
+    badgeBorder: AGR1246.SECTIONS.cla.cor.border,
     motto: 'Divisa: «Servir»',
     title: 'Clã — Caminheiros',
     desc: 'Os jovens adultos do 1246 vivem em Tribos centradas no serviço à comunidade local e no projeto de vida pessoal, culminando na Partida enquanto cidadãos ativos e solidários.',
     org: 'Tribos · Clã',
     time: 'Sábados, 15h30–18h30',
-    email: 'cla.1246@escutismo.pt',
-    stages: ['1. Caminho', '2. Comunidade', '3. Serviço', '4. Partida']
+    email: AGR1246.SECTIONS.cla.email,
+    stages: AGR1246.SECTIONS.cla.etapas.map((e, i) => `${i + 1}. ${e}`)
   }
 };
 

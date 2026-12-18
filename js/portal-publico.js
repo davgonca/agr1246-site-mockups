@@ -48,49 +48,49 @@ const sectionData = {
     badge: 'I Secção · Alcateia',
     badgeBg: 'var(--alcateia-tint)',
     badgeInk: 'var(--alcateia-ink)',
-    borderColor: '#F1CB41',
+    borderColor: AGR1246.SECTIONS.alcateia.cor.border,
     lema: 'Lema: «Da Melhor Vontade»',
     titulo: 'Alcateia (Lobitos · 6 aos 10 anos)',
     desc: 'Inspirados no Livro da Selva e em São Francisco de Assis, os Lobitos descobrem o mundo em bandos, através do jogo, da alegria e da descoberta da natureza. É no Covil da Alcateia que nascem as primeiras amizades e a vontade de fazer «da melhor vontade».',
     horario: 'Sábados · 15h00 – 17h30 (Covil · Sede)',
     patrono: 'São Francisco de Assis · A Selva',
-    contacto: 'alcateia.1246@escutismo.pt'
+    contacto: AGR1246.SECTIONS.alcateia.email
   },
   expedicao: {
     badge: 'II Secção · Expedição',
     badgeBg: 'var(--expedicao-tint)',
     badgeInk: 'var(--expedicao-ink)',
-    borderColor: '#46AD9B',
+    borderColor: AGR1246.SECTIONS.expedicao.cor.border,
     lema: 'Lema: «Sempre Alerta»',
     titulo: 'Expedição (Exploradores · 10 aos 14 anos)',
     desc: 'Organizados em patrulhas com Guia e Subguia, os Exploradores lançam-se na aventura em campo, no pioneirismo e na descoberta da autonomia. Aprende-se fazendo, em equipa e ao ar livre.',
     horario: 'Sábados · 15h00 – 18h00 (Base · Sede)',
     patrono: 'São Tiago Maior · A Aventura e a Terra Prometida',
-    contacto: 'expedicao.1246@escutismo.pt'
+    contacto: AGR1246.SECTIONS.expedicao.email
   },
   comunidade: {
     badge: 'III Secção · Comunidade',
     badgeBg: 'var(--comunidade-tint)',
     badgeInk: 'var(--comunidade)',
-    borderColor: '#1E5A75',
+    borderColor: AGR1246.SECTIONS.comunidade.cor.border,
     lema: 'Lema: «Sempre Alerta»',
     titulo: 'Comunidade (Pioneiros · 14 aos 18 anos)',
     desc: 'Os Pioneiros constroem empreendimentos concretos em equipas — da conceção à execução — colocando o seu talento ao serviço da comunidade local e preparando a passagem para o Clã.',
     horario: 'Sábados · 15h00 – 18h30 (Abrigo · Sede)',
     patrono: 'São Pedro · A Construção e o Empreendimento',
-    contacto: 'comunidade.1246@escutismo.pt'
+    contacto: AGR1246.SECTIONS.comunidade.email
   },
   cla: {
     badge: 'IV Secção · Clã',
     badgeBg: 'var(--cla-tint)',
     badgeInk: 'var(--cla-ink)',
-    borderColor: '#DB3E3F',
+    borderColor: AGR1246.SECTIONS.cla.cor.border,
     lema: 'Lema: «Servir» · Nova geração em 2027',
     titulo: 'Clã (Caminheiros · 18 aos 22 anos)',
     desc: 'O Clã é o tempo do serviço, da estrada e da escolha de vida, vividos em tribos com o seu Projeto Pessoal de Vida. Depois da Partida da última geração em 2025/26, o Agrupamento prepara em 2027 a entrada de 7 novos Caminheiros vindos da Comunidade.',
     horario: 'Encontros quinzenais e caminhadas (Clã · em preparação 2027)',
     patrono: 'São Paulo · A Caminhada e o Serviço',
-    contacto: 'cla.1246@escutismo.pt'
+    contacto: AGR1246.SECTIONS.cla.email
   }
 };
 
@@ -161,10 +161,10 @@ calFilters.forEach(btn => {
       const active = b === btn;
       b.setAttribute('aria-pressed', String(active));
       if (active) {
-        b.style.background = '#1E6042';
-        b.style.color = '#FFFFFF';
+        b.style.background = 'var(--cne-green-dark)';
+        b.style.color = 'var(--white)';
       } else {
-        b.style.background = '#FFFFFF';
+        b.style.background = 'var(--white)';
         b.style.color = '';
       }
     });

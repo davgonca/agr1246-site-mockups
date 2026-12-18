@@ -3,32 +3,32 @@ const SEC_DETAILS = {
     meta: 'I Secção · 6 aos 10 anos · Covil · Bandos',
     title: 'Alcateia — Lobitos («Da Melhor Vontade»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Pata-Tenra → 2. Lobo Valente → 3. Lobo Cortês → 4. Lobo Amigo.',
-      'Reuniões aos sábados (15h00–17h30). Contacto: alcateia.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('alcateia') + '.',
+      'Reuniões aos sábados (15h00–17h30). Contacto: ' + AGR1246.SECTIONS.alcateia.email + '.'
     ]
   },
   expedicao: {
     meta: 'II Secção · 10 aos 14 anos · Base · Patrulhas',
     title: 'Expedição — Exploradores («Sempre Alerta»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Apelo → 2. Aliança → 3. Rumo → 4. Descoberta.',
-      'Reuniões aos sábados (15h00–18h00). Contacto: expedicao.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('expedicao') + '.',
+      'Reuniões aos sábados (15h00–18h00). Contacto: ' + AGR1246.SECTIONS.expedicao.email + '.'
     ]
   },
   comunidade: {
     meta: 'III Secção · 14 aos 18 anos · Abrigo · Equipas',
     title: 'Comunidade — Pioneiros («Sempre Alerta»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Desprendimento → 2. Conhecimento → 3. Vontade → 4. Construção.',
-      'Inclui a redação do Jornal da Comunidade (Google Docs → validação E:MS). Contacto: comunidade.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('comunidade') + '.',
+      'Inclui a redação do Jornal da Comunidade (Google Docs → validação E:MS). Contacto: ' + AGR1246.SECTIONS.comunidade.email + '.'
     ]
   },
   cla: {
     meta: 'IV Secção · 18 aos 22 anos · Clã · Tribos',
     title: 'Clã — Caminheiros («Servir»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Caminho → 2. Comunidade → 3. Serviço → 4. Partida.',
-      'Serviço comunitário e projeto pessoal de vida em Tribo e Clã. Contacto: cla.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('cla') + '.',
+      'Serviço comunitário e projeto pessoal de vida em Tribo e Clã. Contacto: ' + AGR1246.SECTIONS.cla.email + '.'
     ]
   }
 };

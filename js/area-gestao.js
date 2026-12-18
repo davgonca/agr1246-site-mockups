@@ -1,10 +1,8 @@
 // === METADADOS DAS SECÇÕES (Paleta e 4 Etapas Oficiais CNE 2025) ===
-const SECTIONS = {
-  alcateia:   { label: 'I · Alcateia',   short: 'Alcateia',   bg: '#FEF9E3', ink: '#6A5000', border: '#F1CB41', stages: ['Pata-Tenra', 'Lobo Valente', 'Lobo Cortês', 'Lobo Amigo'] },
-  expedicao:  { label: 'II · Expedição', short: 'Expedição',  bg: '#E8F6F3', ink: '#135A4E', border: '#46AD9B', stages: ['Apelo', 'Aliança', 'Rumo', 'Descoberta'] },
-  comunidade: { label: 'III · Comunidade', short: 'Comunidade', bg: '#E8F1F6', ink: '#1E5A75', border: '#1E5A75', stages: ['Desprendimento', 'Conhecimento', 'Vontade', 'Construção'] },
-  cla:        { label: 'IV · Clã',       short: 'Clã',        bg: '#FDECEC', ink: '#A32224', border: '#DB3E3F', stages: ['Caminho', 'Comunidade', 'Serviço', 'Partida'] }
-};
+const SECTIONS = Object.fromEntries(AGR1246.SECTION_IDS.map(id => {
+  const d = AGR1246.SECTIONS[id];
+  return [id, { label: `${d.ordinal} · ${d.nome}`, short: d.nome, bg: d.cor.bg, ink: d.cor.ink, border: d.cor.border, stages: d.etapas }];
+}));
 
 const ROLES = {
   direcao:         { name: 'Chefe de Agrupamento (Demo)', initials: 'CA', email: 'ca.demo@escutismo.pt', scope: 'todas', label: 'Direção · Todas as secções', isAdmin: true, canReviewJournal: true },

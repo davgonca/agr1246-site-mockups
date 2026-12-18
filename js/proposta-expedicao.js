@@ -3,32 +3,32 @@ const SEC_DETAILS = {
     meta: 'I Secção · 6 aos 10 anos · Covil · Bandos',
     title: 'Alcateia — Lobitos («Da Melhor Vontade»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Pata-Tenra → 2. Lobo Valente → 3. Lobo Cortês → 4. Lobo Amigo.',
-      'A descoberta pelo imaginário do Livro da Selva, jogos ao ar livre e primeiros acampamentos em Bando. Contacto: alcateia.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('alcateia') + '.',
+      'A descoberta pelo imaginário do Livro da Selva, jogos ao ar livre e primeiros acampamentos em Bando. Contacto: ' + AGR1246.SECTIONS.alcateia.email + '.'
     ]
   },
   expedicao: {
     meta: 'II Secção · 10 aos 14 anos · Base · Patrulhas',
     title: 'Expedição — Exploradores («Sempre Alerta»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Apelo → 2. Aliança → 3. Rumo → 4. Descoberta.',
-      'Aventura em Patrulha: pioneirismo, orientação com bússola, cozinha de campo e autonomia. Contacto: expedicao.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('expedicao') + '.',
+      'Aventura em Patrulha: pioneirismo, orientação com bússola, cozinha de campo e autonomia. Contacto: ' + AGR1246.SECTIONS.expedicao.email + '.'
     ]
   },
   comunidade: {
     meta: 'III Secção · 14 aos 18 anos · Abrigo · Equipas',
     title: 'Comunidade — Pioneiros («Sempre Alerta»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Desprendimento → 2. Conhecimento → 3. Vontade → 4. Construção.',
-      'Empreendimentos reais em Equipa, incluindo a redação do Jornal da Comunidade (Google Docs → revisão E:MS). Contacto: comunidade.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('comunidade') + '.',
+      'Empreendimentos reais em Equipa, incluindo a redação do Jornal da Comunidade (Google Docs → revisão E:MS). Contacto: ' + AGR1246.SECTIONS.comunidade.email + '.'
     ]
   },
   cla: {
     meta: 'IV Secção · 18 aos 22 anos · Clã · Tribos',
     title: 'Clã — Caminheiros («Servir»)',
     paragraphs: [
-      '4 Etapas Oficiais CNE: 1. Caminho → 2. Comunidade → 3. Serviço → 4. Partida.',
-      'Serviço exigente à comunidade do Estoril e projeto de vida em Tribo e Clã. Contacto: cla.1246@escutismo.pt.'
+      '4 Etapas Oficiais CNE: ' + AGR1246.etapasEmTexto('cla') + '.',
+      'Serviço exigente à comunidade do Estoril e projeto de vida em Tribo e Clã. Contacto: ' + AGR1246.SECTIONS.cla.email + '.'
     ]
   }
 };
@@ -219,7 +219,7 @@ document.getElementById('open-jornal-info').addEventListener('click', () => {
 
 document.getElementById('open-families-info').addEventListener('click', () => {
   openModal('Guia para Famílias · Agr. 1246', 'Pré-Inscrições e Saúde (SIIE)', [
-    'As pré-inscrições abrem em setembro para cada ano escutista através de geral.1246@escutismo.pt (indicar apenas o ano de nascimento — nunca enviar dados clínicos nem CC por email).',
+    'As pré-inscrições abrem em setembro para cada ano escutista através de ' + AGR1246.SECTIONS.cla.email + ' (indicar apenas o ano de nascimento — nunca enviar dados clínicos nem CC por email).',
     'A ficha de saúde é gerida exclusivamente no SIIE e o consentimento de imagem é sempre separado da autorização de atividades.'
   ]);
 });

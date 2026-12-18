@@ -1,31 +1,31 @@
 const SECTIONS = {
   alcateia: {
-    pill: 'I Secção · 6 aos 10 anos', pillBg: '#FEF9E3', pillInk: '#6A5000',
+    pill: 'I Secção · 6 aos 10 anos', pillBg: AGR1246.SECTIONS.alcateia.cor.bg, pillInk: AGR1246.SECTIONS.alcateia.cor.ink,
     lema: '«Da Melhor Vontade»', title: 'Alcateia — Lobitos',
     desc: 'Na Alcateia, o Livro da Selva guia a descoberta em Bandos: brincar ao ar livre, ganhar autonomia no Covil e dar os primeiros passos no serviço aos outros.',
-    stages: ['Pata-Tenra', 'Lobo Valente', 'Lobo Cortês', 'Lobo Amigo'],
-    org: 'Covil · Bandos de 5 a 7 Lobitos', horario: 'Sábados · 15h00 às 17h30', contacto: 'alcateia.1246@escutismo.pt'
+    stages: AGR1246.SECTIONS.alcateia.etapas,
+    org: 'Covil · Bandos de 5 a 7 Lobitos', horario: 'Sábados · 15h00 às 17h30', contacto: AGR1246.SECTIONS.alcateia.email
   },
   expedicao: {
-    pill: 'II Secção · 10 aos 14 anos', pillBg: '#E8F6F3', pillInk: '#135A4E',
+    pill: 'II Secção · 10 aos 14 anos', pillBg: AGR1246.SECTIONS.expedicao.cor.bg, pillInk: AGR1246.SECTIONS.expedicao.cor.ink,
     lema: '«Sempre Alerta»', title: 'Expedição — Exploradores',
     desc: 'Na Expedição, cada Patrulha planeia e constrói as suas aventuras na Base e em campo: pioneirismo, orientação, cozinha de campo e espírito de equipa.',
-    stages: ['Apelo', 'Aliança', 'Rumo', 'Descoberta'],
-    org: 'Base · Patrulhas de 5 a 7 Exploradores', horario: 'Sábados · 15h00 às 18h00', contacto: 'expedicao.1246@escutismo.pt'
+    stages: AGR1246.SECTIONS.expedicao.etapas,
+    org: 'Base · Patrulhas de 5 a 7 Exploradores', horario: 'Sábados · 15h00 às 18h00', contacto: AGR1246.SECTIONS.expedicao.email
   },
   comunidade: {
-    pill: 'III Secção · 14 aos 18 anos', pillBg: '#E8F1F6', pillInk: '#1E5A75',
+    pill: 'III Secção · 14 aos 18 anos', pillBg: AGR1246.SECTIONS.comunidade.cor.bg, pillInk: AGR1246.SECTIONS.comunidade.cor.ink,
     lema: '«Sempre Alerta»', title: 'Comunidade — Pioneiros',
     desc: 'Na Comunidade, as Equipas transformam ideias em empreendimentos reais a partir do Abrigo — incluindo a redação do Jornal da Comunidade para todo o Estoril.',
-    stages: ['Desprendimento', 'Conhecimento', 'Vontade', 'Construção'],
-    org: 'Abrigo · Equipas de Pioneiros', horario: 'Sábados · 15h00 às 18h00', contacto: 'comunidade.1246@escutismo.pt'
+    stages: AGR1246.SECTIONS.comunidade.etapas,
+    org: 'Abrigo · Equipas de Pioneiros', horario: 'Sábados · 15h00 às 18h00', contacto: AGR1246.SECTIONS.comunidade.email
   },
   cla: {
-    pill: 'IV Secção · 18 aos 22 anos', pillBg: '#FDECEC', pillInk: '#A32224',
+    pill: 'IV Secção · 18 aos 22 anos', pillBg: AGR1246.SECTIONS.cla.cor.bg, pillInk: AGR1246.SECTIONS.cla.cor.ink,
     lema: '«Servir»', title: 'Clã — Caminheiros',
     desc: 'No Clã, jovens adultos organizam-se em Tribos para viver a cidadania ativa, o serviço exigente à comunidade local e o caminho rumo à Partida.',
-    stages: ['Caminho', 'Comunidade', 'Serviço', 'Partida'],
-    org: 'Clã · Tribos de Caminheiros', horario: 'Reuniões de Tribo e Clã', contacto: 'cla.1246@escutismo.pt'
+    stages: AGR1246.SECTIONS.cla.etapas,
+    org: 'Clã · Tribos de Caminheiros', horario: 'Reuniões de Tribo e Clã', contacto: AGR1246.SECTIONS.cla.email
   }
 };
 
@@ -102,7 +102,7 @@ function selectSection(key, moveFocus = false) {
     li.className = 'px-3 py-1.5 rounded-lg border';
     li.style.background = s.pillBg;
     li.style.color = s.pillInk;
-    li.style.borderColor = s.pillInk + '33';
+    li.style.borderColor = `color-mix(in srgb, ${s.pillInk} 20%, transparent)`;
     li.textContent = `${idx + 1}. ${st}`;
     return li;
   }));
@@ -141,8 +141,8 @@ calBtns.forEach(btn => {
     calBtns.forEach(b => {
       const active = b === btn;
       b.setAttribute('aria-pressed', String(active));
-      b.style.background = active ? '#1E6042' : '#FFFFFF';
-      b.style.color = active ? '#FFFFFF' : '';
+      b.style.background = active ? 'var(--cne-green-dark)' : 'var(--white)';
+      b.style.color = active ? 'var(--white)' : '';
     });
     calItems.forEach(item => {
       item.hidden = target !== 'todas' && item.dataset.calSec !== target && item.dataset.calSec !== 'todas';
