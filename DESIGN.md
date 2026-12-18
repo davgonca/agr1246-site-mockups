@@ -1,6 +1,6 @@
 ---
 name: Agrupamento 1246 — CNE 2025 Design System
-version: 1.1.0
+version: 1.2.0
 source: Manual de Identidade CNE v2.4 (Outubro 2025)
 accessibility: WCAG 2.1 AA
 colors:
@@ -109,9 +109,19 @@ As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas,
   - Autorização de participação e autorização de imagem geridas separadamente.
   - **Minimização:** zero dados clínicos (Art. 9.º) ou registos criminais (Art. 10.º) na plataforma — esses mantêm-se exclusivamente no **SIIE**.
 
-## 6. Mapeamento para a Abordagem 1 (`escutismo.pt`)
+## 6. Jornal da Comunidade (Pioneiros) e Ecossistema CNE
+
+- **Jornal da Comunidade (III Secção · Pioneiros):**
+  - Os Pioneiros são donos da redação do jornal online, escrevendo em equipa em **Google Docs partilhados** (sem contas na Área de Gestão e sem acesso a dados internos).
+  - Um animador da Comunidade ou a Direção revê cada rascunho na fila editorial **Jornal dos Pioneiros** na Área de Gestão, validando três regras obrigatórias **E:MS**: (1) apenas primeiro nome de menores, (2) fotografias com consentimento de imagem verificado e (3) publicação sempre pós-atividade (sem localização em tempo real).
+  - Após aprovação, o artigo é publicado no Portal Público com autoria da Equipa de Pioneiros e registo imutável em auditoria.
+- **Redes Sociais e Ferramentas Oficiais CNE:**
+  - **Portal Público (rodapé):** Redes Sociais do Agrupamento (Instagram, Facebook, YouTube — a configurar pela Direção no lançamento) + ligações diretas para **Escutismo.pt** (`https://escutismo.pt/`), **mySIIE** (`https://mysiie.escutismo.pt/`), **SIIE** (`https://siie.escutismo.pt/`) e **E:MS · Movimento Seguro** (`https://movimento-seguro.escutismo.pt/`, incluindo reporte de ocorrências).
+  - **Área de Gestão (Visão Geral):** painel de acesso rápido para dirigentes e animadores com **SIIE**, **SIIC** (`https://siic.escutismo.pt/`), **GeoScouts** (`https://protecaocivil.escutismo.pt/geoscouts/`), **E:MS** e **Escutismo.pt**.
+
+## 7. Mapeamento para a Abordagem 1 (`escutismo.pt`)
 
 | Superfície | Tecnologia | O que controlamos |
 |---|---|---|
-| **Portal Público** | Google Sites (`escutismo.pt`) | Tema com cores oficiais `#1E6042`/`#2B966C`, cabeçalhos com banners `AGR.1246`, páginas e Google Calendar público nativos do Google Sites, mais blocos HTML autónomos acessíveis para secções interativas e cartões. |
-| **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado com `HtmlService.XFrameOptionsMode.DEFAULT` (bloqueio nativo de `iframe` contra *clickjacking*), acesso exclusivo a dirigentes e animadores `@escutismo.pt` (auxiliares não acedem), controlo de acesso no servidor por secção sobre Sheets na Drive Partilhada, proteção anti-*Formula Injection* e sincronização com Google Calendar. |
+| **Portal Público** | Google Sites (`escutismo.pt`) | Tema com cores oficiais `#1E6042`/`#2B966C`, cabeçalhos com banners `AGR.1246`, Jornal da Comunidade dos Pioneiros, páginas e Google Calendar público nativos do Google Sites, mais blocos HTML autónomos acessíveis para secções interativas e cartões. |
+| **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado com `HtmlService.XFrameOptionsMode.DEFAULT` (bloqueio nativo de `iframe` contra *clickjacking*), acesso exclusivo a dirigentes e animadores `@escutismo.pt` (auxiliares não acedem), controlo de acesso no servidor por secção sobre Sheets na Drive Partilhada, fila editorial do Jornal dos Pioneiros (Docs → E:MS → Portal), proteção anti-*Formula Injection* e sincronização com Google Calendar. |

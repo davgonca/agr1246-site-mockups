@@ -524,28 +524,96 @@
         </div>
       </section>
 
-      <!-- + HISTÓRIAS E NOTÍCIAS -->
+      <!-- + JORNAL DOS PIONEIROS E NOTÍCIAS -->
       <section id="historias" class="bg-white border-y border-[var(--border-soft)] cne-pattern-light">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <div class="arch-note mb-2 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E7F4EE] text-[#1E6042] border border-[#2B966C]/30 text-xs font-semibold">
-                Publicação simples pela equipa de comunicação no Google Sites · Sem identificação de menores
+              <div class="arch-note mb-2 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8F1F6] text-[#1E5A75] border border-[#1E5A75]/30 text-xs font-semibold">
+                Jornal redigido pelos Pioneiros (Google Docs) · Revisão de Animador (E:MS) antes da publicação
               </div>
               <h2 class="font-brand font-extrabold text-2xl sm:text-3xl tracking-cne text-[#1E6042] uppercase m-0 flex items-center gap-2">
-                <span class="text-[#2B966C]" aria-hidden="true">+</span> HISTÓRIAS E NOTÍCIAS
+                <span class="text-[#2B966C]" aria-hidden="true">+</span> JORNAL E NOTÍCIAS
               </h2>
               <p class="text-[var(--ink-secondary)] mt-2 mb-0">
-                Memórias de campo, avisos importantes e o caminho que fazemos juntos no Estoril.
+                O jornal online da comunidade escrito pelos Pioneiros (III Secção), memórias de campo e avisos do Agrupamento.
               </p>
             </div>
 
             <!-- Category filter chips -->
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar histórias por categoria">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar artigos e histórias por categoria">
               <button type="button" data-filter="todas" aria-pressed="true" class="story-filter btn-press px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold bg-[#1E6042] text-white cursor-pointer border border-transparent">Todas</button>
+              <button type="button" data-filter="pioneiros" aria-pressed="false" class="story-filter btn-press px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold bg-white text-[#1E5A75] hover:border-[#1E5A75] cursor-pointer border border-[#1E5A75]/40">Jornal dos Pioneiros</button>
               <button type="button" data-filter="agrupamento" aria-pressed="false" class="story-filter btn-press px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold bg-white text-[var(--ink-secondary)] hover:border-[#1E6042] cursor-pointer border border-[var(--border-strong)]">Agrupamento</button>
               <button type="button" data-filter="familias" aria-pressed="false" class="story-filter btn-press px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold bg-white text-[var(--ink-secondary)] hover:border-[#1E6042] cursor-pointer border border-[var(--border-strong)]">Famílias</button>
               <button type="button" data-filter="campo" aria-pressed="false" class="story-filter btn-press px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold bg-white text-[var(--ink-secondary)] hover:border-[#1E6042] cursor-pointer border border-[var(--border-strong)]">Vida em Campo</button>
+            </div>
+          </div>
+
+          <!-- Faixa Editorial: Jornal da Comunidade (Pioneiros · III Secção) -->
+          <div data-cat="pioneiros campo familias" class="story-card rounded-2xl bg-[#E8F1F6] border border-[#1E5A75]/25 p-5 sm:p-6 mb-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#1E5A75]/15">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#1E5A75] text-white text-xs font-bold uppercase tracking-wider">III Secção · Comunidade</span>
+                  <span class="text-xs font-bold text-[#1E5A75]">Edição #04 · 2026/27</span>
+                </div>
+                <h3 class="font-brand font-extrabold text-xl sm:text-2xl text-[#13241C] mt-2 mb-1">
+                  Jornal da Comunidade — Redação dos Pioneiros
+                </h3>
+                <p class="text-sm text-[var(--ink-secondary)] m-0 max-w-2xl">
+                  As Equipas de Pioneiros são donas desta redação: escrevem em equipa no Google Docs e submetem à Equipa de Animação para publicação no portal, respeitando o <strong>E:MS</strong> (só primeiro nome, fotos com consentimento de imagem e sempre pós-atividade).
+                </p>
+              </div>
+              <button type="button" id="open-jornal-info" class="btn-press inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-white text-[#1E5A75] border border-[#1E5A75]/35 hover:bg-[#1E5A75] hover:text-white text-xs font-bold cursor-pointer shrink-0">
+                Como funciona a redação →
+              </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mt-4">
+              <article data-cat="pioneiros campo" class="story-card card-surface rounded-xl bg-white border border-[#1E5A75]/20 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#1E5A75]">
+                    <span>Jornal dos Pioneiros</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-12-10" class="text-[var(--ink-muted)] font-semibold">10 dez 2026</time>
+                  </div>
+                  <h4 class="font-brand font-bold text-lg text-[#13241C] mt-2 mb-1.5 leading-snug">
+                    Bastidores do novo Abrigo: o que construímos no fim de semana
+                  </h4>
+                  <p class="text-sm text-[var(--ink-secondary)] m-0">
+                    Do projeto em papel às estantes de madeira reutilizada — como as Equipas da Comunidade organizaram o espaço para o ano escutista.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[var(--border-soft)] flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs text-[var(--ink-muted)]">Por <strong>Sofia e Miguel</strong> (Equipa Atlântico) · Revisto por Animador</span>
+                  <button type="button" data-story="jornal_abrigo" class="open-story btn-press inline-flex items-center gap-1 min-h-[38px] px-2.5 py-1.5 -mr-2.5 rounded-lg text-xs font-bold text-[#1E5A75] hover:bg-[#E8F1F6] bg-transparent border-0 cursor-pointer">
+                    Ler artigo <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+
+              <article data-cat="pioneiros familias" class="story-card card-surface rounded-xl bg-white border border-[#1E5A75]/20 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#1E5A75]">
+                    <span>Jornal dos Pioneiros</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-11-28" class="text-[var(--ink-muted)] font-semibold">28 nov 2026</time>
+                  </div>
+                  <h4 class="font-brand font-bold text-lg text-[#13241C] mt-2 mb-1.5 leading-snug">
+                    Limpeza da Praia de São Pedro: 14 sacos recolhidos e desafio às famílias
+                  </h4>
+                  <p class="text-sm text-[var(--ink-secondary)] m-0">
+                    A nossa crónica da manhã de serviço na costa do Estoril, o que mais encontrámos na areia e três gestos simples para levar para casa.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[var(--border-soft)] flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs text-[var(--ink-muted)]">Por <strong>Mariana e Duarte</strong> (Equipa Farol) · Revisto por Animador</span>
+                  <button type="button" data-story="jornal_praia" class="open-story btn-press inline-flex items-center gap-1 min-h-[38px] px-2.5 py-1.5 -mr-2.5 rounded-lg text-xs font-bold text-[#1E5A75] hover:bg-[#E8F1F6] bg-transparent border-0 cursor-pointer">
+                    Ler artigo <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
             </div>
           </div>
 
@@ -855,7 +923,7 @@
     <footer class="on-dark bg-[#1E6042] text-white cne-pattern">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
-          <div class="md:col-span-5">
+          <div class="md:col-span-4">
             <div class="inline-flex items-center gap-3">
               <!-- Flor-de-Lis negativa vetorial oficial extraída do Manual CNE 2025 v2.4 (pág. 13) -->
               <svg width="44" height="48" viewBox="0 0 120.53 132.07" fill="none" role="img" aria-label="Flor-de-Lis do Corpo Nacional de Escutas em versão negativa" class="shrink-0">
@@ -880,25 +948,55 @@
             <p class="text-sm text-white/85 mt-2 mb-0 max-w-sm">
               Sempre Alerta para Servir. Boa Caça, Boa Pesca e Bons Voos.
             </p>
+
+            <!-- Redes Sociais do Agrupamento -->
+            <div class="mt-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#FDF7B9] m-0 mb-2">Redes Sociais · Agr. 1246</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-social="Instagram" class="social-link btn-press inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold cursor-pointer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                  <span>Instagram</span>
+                </button>
+                <button type="button" data-social="Facebook" class="social-link btn-press inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold cursor-pointer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <span>Facebook</span>
+                </button>
+                <button type="button" data-social="YouTube" class="social-link btn-press inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold cursor-pointer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" stroke-width="2"/><path d="M10 9.5l5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>
+                  <span>YouTube</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="md:col-span-3">
+          <div class="md:col-span-2">
             <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#FDF7B9] m-0 mb-2">Portal</h3>
             <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
               <li><a href="#seccoes" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">As 4 Secções</a></li>
-              <li><a href="#historias" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">Notícias e Histórias</a></li>
+              <li><a href="#historias" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">Jornal e Notícias</a></li>
               <li><a href="#familias" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">Guia para Famílias</a></li>
               <li><a href="#calendario" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">Calendário Público</a></li>
             </ul>
           </div>
 
-          <div class="md:col-span-4">
+          <div class="md:col-span-3">
+            <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#FDF7B9] m-0 mb-2">Ferramentas CNE</h3>
+            <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
+              <li><a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">Escutismo.pt <span class="text-xs text-[#FDF7B9]" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://mysiie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">mySIIE (Famílias e Jovens) <span class="text-xs text-[#FDF7B9]" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://siie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">SIIE (Informação Escutista) <span class="text-xs text-[#FDF7B9]" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://movimento-seguro.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] no-underline">E:MS · Movimento Seguro <span class="text-xs text-[#FDF7B9]" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="text-xs text-white/75 m-0 mt-2">SIIC e GeoScouts disponíveis no painel da Área de Gestão (dirigentes).</p>
+          </div>
+
+          <div class="md:col-span-3">
             <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#FDF7B9] m-0 mb-2">Conformidade e Segurança</h3>
             <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
               <li><button type="button" id="open-rgpd-footer" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] underline bg-transparent border-0 p-0 cursor-pointer text-left">Política de Privacidade e RGPD (UE 2016/679)</button></li>
               <li><button type="button" id="open-a11y-footer" class="inline-flex items-center min-h-[36px] py-1.5 text-white/90 hover:text-[#FDF7B9] underline bg-transparent border-0 p-0 cursor-pointer text-left">Declaração de Acessibilidade (WCAG 2.1 AA)</button></li>
               <li class="py-1.5"><span class="text-white/85">EPD do CNE: <code class="text-[#FDF7B9]">epd@escutismo.pt</code></span></li>
-              <li class="py-1"><span class="text-white/85">Escutismo: Movimento Seguro (E:MS)</span></li>
+              <li class="py-1"><a href="https://movimento-seguro.escutismo.pt/reportar-uma-ocorrencia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] underline">Reportar ocorrência (E:MS) <span class="text-xs" aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </div>
@@ -1197,6 +1295,24 @@
 
     // Story modal reader
     const stories = {
+      jornal_abrigo: {
+        meta: 'Jornal dos Pioneiros · III Secção (Comunidade) · Por Sofia e Miguel (Equipa Atlântico) · Revisto por Animador',
+        title: 'Bastidores do novo Abrigo: o que construímos no fim de semana',
+        paragraphs: [
+          'Depois de três sábados a desenhar plantas e a medir prateleiras, as Equipas da Comunidade passaram à ação para reorganizar o nosso Abrigo com madeira reutilizada e caixas identificadas por Equipa.',
+          'O objetivo foi simples: deixar o material de campo pronto a sair em 15 minutos e criar um canto calmo para preparar os empreendimentos e as próximas edições deste jornal.',
+          'Nota editorial (E:MS): artigo redigido em Google Docs pela Equipa Atlântico, identificado apenas pelo primeiro nome e revisto pela Equipa de Animação da Comunidade antes de publicação.'
+        ]
+      },
+      jornal_praia: {
+        meta: 'Jornal dos Pioneiros · III Secção (Comunidade) · Por Mariana e Duarte (Equipa Farol) · Revisto por Animador',
+        title: 'Limpeza da Praia de São Pedro: 14 sacos recolhidos e desafio às famílias',
+        paragraphs: [
+          'No último sábado de manhã, a Comunidade juntou-se na Praia de São Pedro do Estoril para uma ação de serviço costeiro. Em duas horas recolhemos 14 sacos — sobretudo microplásticos, pontas de cigarro e tampas.',
+          'O nosso desafio às famílias do 1246 é simples: levar um saco reutilizável na próxima ida à praia, escolher cantil em vez de garrafa descartável e partilhar connosco ideias para a próxima ação comunitária.',
+          'Nota editorial (E:MS): artigo redigido em Google Docs pela Equipa Farol, revisto pela Equipa de Animação da Comunidade (sem fotografias de menores sem consentimento e sempre pós-atividade).'
+        ]
+      },
       kandersteg: {
         meta: 'Vida em Campo · Setembro 2026',
         title: '58 do 1246 em Kandersteg: o sonho adiado que nos voltou a juntar',
@@ -1233,20 +1349,50 @@
     };
 
     const storyDialog = document.getElementById('story-dialog');
+    function openInfoStory(meta, title, paragraphs) {
+      document.getElementById('story-dialog-meta').textContent = meta;
+      document.getElementById('story-dialog-title').textContent = title;
+      const body = document.getElementById('story-dialog-body');
+      body.replaceChildren(...paragraphs.map(text => {
+        const p = document.createElement('p');
+        p.className = 'm-0';
+        p.textContent = text;
+        return p;
+      }));
+      storyDialog.showModal();
+    }
+
     document.querySelectorAll('.open-story').forEach(btn => {
       btn.addEventListener('click', () => {
         const s = stories[btn.dataset.story];
         if (!s) return;
-        document.getElementById('story-dialog-meta').textContent = s.meta;
-        document.getElementById('story-dialog-title').textContent = s.title;
-        const body = document.getElementById('story-dialog-body');
-        body.replaceChildren(...s.paragraphs.map(text => {
-          const p = document.createElement('p');
-          p.className = 'm-0';
-          p.textContent = text;
-          return p;
-        }));
-        storyDialog.showModal();
+        openInfoStory(s.meta, s.title, s.paragraphs);
+      });
+    });
+
+    document.getElementById('open-jornal-info').addEventListener('click', () => {
+      openInfoStory(
+        'III Secção · Comunidade (Pioneiros) · Fluxo Editorial',
+        'Como funciona o Jornal da Comunidade',
+        [
+          '1. Redação em equipa (Google Docs): os Pioneiros escrevem os artigos em documentos Google Docs partilhados por Equipa, sem precisar de contas de gestão nem acesso a dados internos do Agrupamento.',
+          '2. Revisão na Área de Gestão (E:MS): o animador da Comunidade recebe o rascunho na fila «Jornal dos Pioneiros» da Área de Gestão e confirma três regras obrigatórias — apenas primeiro nome, fotografias com consentimento de imagem verificado e nenhuma localização em tempo real.',
+          '3. Publicação no Portal Público: após aprovação, o artigo é publicado nesta secção com a autoria da Equipa de Pioneiros e registo de auditoria.'
+        ]
+      );
+    });
+
+    document.querySelectorAll('.social-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const network = btn.dataset.social;
+        openInfoStory(
+          'Redes Sociais · Agr. 1246',
+          `${network} do Agrupamento 1246`,
+          [
+            `No Google Sites final, este botão abre diretamente a página oficial de ${network} do Agrupamento 1246 — São Pedro e São João do Estoril.`,
+            'As ligações das redes sociais do Agrupamento são configuradas pela Direção antes da publicação final (e seguem sempre a política de consentimento de imagem pós-atividade do CNE / E:MS).'
+          ]
+        );
       });
     });
 
@@ -1260,18 +1406,14 @@
     document.getElementById('open-rgpd-footer').addEventListener('click', () => rgpdDialog.showModal());
     document.getElementById('open-a11y-footer').addEventListener('click', () => a11yDialog.showModal());
     document.getElementById('open-cal-sync').addEventListener('click', () => {
-      document.getElementById('story-dialog-meta').textContent = 'Google Calendar · escutismo.pt';
-      document.getElementById('story-dialog-title').textContent = 'Subscrever o Calendário Público do 1246';
-      const body = document.getElementById('story-dialog-body');
-      body.replaceChildren();
-      const p1 = document.createElement('p');
-      p1.className = 'm-0';
-      p1.textContent = 'No Google Sites final, este botão liga diretamente ao calendário público do Agrupamento (apenas leitura), compatível com Google Calendar, Apple Calendar e Outlook (.ics).';
-      const p2 = document.createElement('p');
-      p2.className = 'm-0';
-      p2.textContent = 'Sempre que um animador cria uma atividade marcada como «Público» na Área de Gestão, a data surge automaticamente aqui e no telemóvel dos encarregados de educação.';
-      body.append(p1, p2);
-      storyDialog.showModal();
+      openInfoStory(
+        'Google Calendar · escutismo.pt',
+        'Subscrever o Calendário Público do 1246',
+        [
+          'No Google Sites final, este botão liga diretamente ao calendário público do Agrupamento (apenas leitura), compatível com Google Calendar, Apple Calendar e Outlook (.ics).',
+          'Sempre que um animador cria uma atividade marcada como «Público» na Área de Gestão, a data surge automaticamente aqui e no telemóvel dos encarregados de educação.'
+        ]
+      );
     });
 
     // Light-dismiss fallback for browsers without closedby="any" (Modern Web Guidance)

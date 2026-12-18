@@ -233,6 +233,7 @@
         <label for="role-switcher" class="text-white/90 font-semibold">Simular perfil de acesso (OWASP A01):</label>
         <select id="role-switcher" class="bg-[#1E6042] text-white border border-white/30 rounded-md px-2.5 py-1.5 min-h-[36px] text-xs font-semibold cursor-pointer">
           <option value="direcao">Chefe de Agrupamento / Direção (Todas as secções)</option>
+          <option value="anim_comunidade">Animador · III Secção Comunidade (Só Comunidade · Jornal)</option>
           <option value="cu_expedicao">Chefe de Unidade · II Secção Expedição (Só Expedição)</option>
           <option value="anim_alcateia">Animador · I Secção Alcateia (Só Alcateia)</option>
         </select>
@@ -329,6 +330,11 @@
           <span>Especialidades</span>
         </button>
 
+        <button type="button" role="tab" id="tab-jornal" aria-selected="false" tabindex="-1" data-view="jornal" class="app-tab flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm text-[var(--ink-secondary)] hover:bg-[#F4F7F5] text-left border-0 bg-transparent cursor-pointer shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h10l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Jornal dos Pioneiros</span>
+        </button>
+
         <button type="button" role="tab" id="tab-seguranca" aria-selected="false" tabindex="-1" data-view="seguranca" class="app-tab flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm text-[var(--ink-secondary)] hover:bg-[#F4F7F5] text-left border-0 bg-transparent cursor-pointer shrink-0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 3.5V12c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Segurança e RGPD</span>
@@ -398,6 +404,41 @@
                 <button type="button" data-goto="progresso" class="goto-btn inline-flex items-center min-h-[36px] px-2 py-1 -mr-2 rounded-lg text-xs font-bold text-[#1E6042] hover:bg-[#E7F4EE] underline bg-transparent border-0 cursor-pointer">Ver progresso</button>
               </div>
               <ul id="overview-alerts" class="list-none m-0 p-0 space-y-2.5 text-sm"></ul>
+            </div>
+          </div>
+
+          <!-- Ferramentas Oficiais CNE (Dirigentes e Animadores) -->
+          <div class="surface-card rounded-2xl bg-white border border-[var(--border-soft)] p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-brand font-bold text-base uppercase tracking-wider text-[#1E6042] m-0">+ Ferramentas Oficiais CNE</h2>
+                <p class="text-xs text-[var(--ink-muted)] m-0 mt-0.5">Acesso direto às plataformas nacionais usadas pela Direção e Equipas de Animação.</p>
+              </div>
+              <button type="button" data-goto="jornal" class="goto-btn inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-bold text-[#1E5A75] hover:bg-[#E8F1F6] underline bg-transparent border-0 cursor-pointer">
+                Fila do Jornal dos Pioneiros →
+              </button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <a href="https://siie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex flex-col justify-between min-h-[72px] p-3 rounded-xl border border-[var(--border-soft)] bg-[#FAFBF9] hover:border-[#1E6042] hover:bg-[#E7F4EE]/50 no-underline">
+                <span class="font-brand font-bold text-sm text-[#1E6042] flex items-center justify-between">SIIE <span aria-hidden="true">↗</span></span>
+                <span class="text-xs text-[var(--ink-muted)] mt-1">Associados e saúde</span>
+              </a>
+              <a href="https://siic.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex flex-col justify-between min-h-[72px] p-3 rounded-xl border border-[var(--border-soft)] bg-[#FAFBF9] hover:border-[#1E6042] hover:bg-[#E7F4EE]/50 no-underline">
+                <span class="font-brand font-bold text-sm text-[#1E6042] flex items-center justify-between">SIIC <span aria-hidden="true">↗</span></span>
+                <span class="text-xs text-[var(--ink-muted)] mt-1">Gestão financeira</span>
+              </a>
+              <a href="https://protecaocivil.escutismo.pt/geoscouts/" target="_blank" rel="noopener noreferrer" class="btn-press flex flex-col justify-between min-h-[72px] p-3 rounded-xl border border-[var(--border-soft)] bg-[#FAFBF9] hover:border-[#1E6042] hover:bg-[#E7F4EE]/50 no-underline">
+                <span class="font-brand font-bold text-sm text-[#1E6042] flex items-center justify-between">GeoScouts <span aria-hidden="true">↗</span></span>
+                <span class="text-xs text-[var(--ink-muted)] mt-1">Comunicação atividades</span>
+              </a>
+              <a href="https://movimento-seguro.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex flex-col justify-between min-h-[72px] p-3 rounded-xl border border-[var(--border-soft)] bg-[#FAFBF9] hover:border-[#BD242C] hover:bg-[#FDECEC]/40 no-underline">
+                <span class="font-brand font-bold text-sm text-[#A32224] flex items-center justify-between">E:MS <span aria-hidden="true">↗</span></span>
+                <span class="text-xs text-[var(--ink-muted)] mt-1">Movimento Seguro</span>
+              </a>
+              <a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex flex-col justify-between min-h-[72px] p-3 rounded-xl border border-[var(--border-soft)] bg-[#FAFBF9] hover:border-[#1E6042] hover:bg-[#E7F4EE]/50 no-underline">
+                <span class="font-brand font-bold text-sm text-[#1E6042] flex items-center justify-between">Escutismo.pt <span aria-hidden="true">↗</span></span>
+                <span class="text-xs text-[var(--ink-muted)] mt-1">Portal nacional CNE</span>
+              </a>
             </div>
           </div>
         </div>
@@ -535,7 +576,26 @@
         </div>
       </section>
 
-      <!-- VIEW 6: SEGURANÇA, RGPD E AUDITORIA -->
+      <!-- VIEW 6: JORNAL DOS PIONEIROS (REDAÇÃO COMUNIDADE · III SECÇÃO) -->
+      <section id="panel-jornal" role="tabpanel" aria-labelledby="tab-jornal" hidden>
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#E8F1F6] text-[#1E5A75] text-xs font-bold mb-1.5">
+                III Secção · Comunidade (Pioneiros) · Google Docs → Revisão E:MS → Portal
+              </div>
+              <h2 class="font-brand font-extrabold text-2xl text-[#13241C] m-0">Jornal da Comunidade — Fila Editorial</h2>
+              <p class="text-sm text-[var(--ink-secondary)] m-0 mt-1">Os Pioneiros escrevem em equipa em Google Docs partilhados (sem conta de gestão). Um animador da Comunidade ou a Direção valida as regras E:MS antes de publicar no Portal Público.</p>
+            </div>
+          </div>
+
+          <div id="jornal-role-note" class="rounded-xl bg-[#E8F1F6] border border-[#1E5A75]/25 px-4 py-3 text-xs text-[#1E5A75] font-semibold"></div>
+
+          <div id="jornal-queue" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: SEGURANÇA, RGPD E AUDITORIA -->
       <section id="panel-seguranca" role="tabpanel" aria-labelledby="tab-seguranca" hidden>
         <div class="space-y-5">
           <div>
@@ -720,9 +780,10 @@
     };
 
     const ROLES = {
-      direcao:       { name: 'Chefe de Agrupamento (Demo)', initials: 'CA', email: 'ca.demo@escutismo.pt', scope: 'todas', label: 'Direção · Todas as secções', isAdmin: true },
-      cu_expedicao:  { name: 'Chefe de Unidade (Demo)', initials: 'CE', email: 'cu.expedicao@escutismo.pt', scope: 'expedicao', label: 'II Secção · Só Expedição', isAdmin: false },
-      anim_alcateia: { name: 'Animador Alcateia (Demo)', initials: 'AA', email: 'animador.alcateia@escutismo.pt', scope: 'alcateia', label: 'I Secção · Só Alcateia', isAdmin: false }
+      direcao:         { name: 'Chefe de Agrupamento (Demo)', initials: 'CA', email: 'ca.demo@escutismo.pt', scope: 'todas', label: 'Direção · Todas as secções', isAdmin: true, canReviewJournal: true },
+      anim_comunidade: { name: 'Animador Comunidade (Demo)', initials: 'AC', email: 'animador.comunidade@escutismo.pt', scope: 'comunidade', label: 'III Secção · Só Comunidade (Jornal)', isAdmin: false, canReviewJournal: true },
+      cu_expedicao:    { name: 'Chefe de Unidade (Demo)', initials: 'CE', email: 'cu.expedicao@escutismo.pt', scope: 'expedicao', label: 'II Secção · Só Expedição', isAdmin: false, canReviewJournal: false },
+      anim_alcateia:   { name: 'Animador Alcateia (Demo)', initials: 'AA', email: 'animador.alcateia@escutismo.pt', scope: 'alcateia', label: 'I Secção · Só Alcateia', isAdmin: false, canReviewJournal: false }
     };
 
     // === 100% FICTIONAL DEMO STATE (ZERO REAL PERSONAL DATA) ===
@@ -733,6 +794,38 @@
       selectedActivityId: 'act-acagru',
       selectedScoutId: 'E-01',
       badgeFilter: 'todos',
+      journalDrafts: [
+        {
+          id: 'j-01',
+          title: 'Preparação do Acagru 2027: entrevista aos Guias de Bando e Patrulha',
+          authors: 'Sofia e Miguel (Equipa Atlântico)',
+          docLabel: 'Google Docs · Edição #05 — Rascunho Acagru',
+          submittedAt: '17 dez 2026',
+          excerpt: 'Fomos falar com os Guias da Alcateia e da Expedição sobre o que mais esperam das três noites de campo de fevereiro e reunimos dicas práticas para os mais novos.',
+          status: 'Por aprovar',
+          emsChecks: { firstNameOnly: true, imageConsent: false, noLiveLocation: true }
+        },
+        {
+          id: 'j-02',
+          title: 'Receita de campo sem desperdício para o inverno',
+          authors: 'Mariana e Duarte (Equipa Farol)',
+          docLabel: 'Google Docs · Edição #05 — Cozinha de Campo',
+          submittedAt: '16 dez 2026',
+          excerpt: 'Sopa quente de legumes da época e pão torrado em fogão de campo, testados no último fim de semana da Comunidade com embalagens 100% reutilizáveis.',
+          status: 'Por aprovar',
+          emsChecks: { firstNameOnly: true, imageConsent: true, noLiveLocation: true }
+        },
+        {
+          id: 'j-03',
+          title: 'Bastidores do novo Abrigo: o que construímos no fim de semana',
+          authors: 'Sofia e Miguel (Equipa Atlântico)',
+          docLabel: 'Google Docs · Edição #04 — Novo Abrigo',
+          submittedAt: '10 dez 2026',
+          excerpt: 'Do projeto em papel às estantes de madeira reutilizada — como as Equipas da Comunidade organizaram o espaço para o ano escutista.',
+          status: 'Publicado',
+          emsChecks: { firstNameOnly: true, imageConsent: true, noLiveLocation: true }
+        }
+      ],
       scouts: [
         { id: 'L-01', name: 'Inês M. (Demo)', section: 'alcateia', unit: 'Bando Branco', promessa: true, nights: 5, stageIdx: 2, consentAct: true, consentImg: true,
           trilhos: [
@@ -955,6 +1048,7 @@
       renderAttendance(scouts);
       renderProgress(scouts);
       renderBadges(scouts);
+      renderJournal();
       renderRGPD(scouts);
       renderAudit();
     }
@@ -1310,6 +1404,99 @@
                   }, `→ ${BADGE_FLOW[idx + 1]}`)
                 : h('span', { className: 'text-xs font-bold text-[#1E6042]' }, '✓ Concluído')
             )
+          );
+        })
+      );
+    }
+
+    function renderJournal() {
+      const role = ROLES[state.role];
+      const canReview = Boolean(role.canReviewJournal);
+      const pendingCount = state.journalDrafts.filter(d => d.status === 'Por aprovar').length;
+
+      document.getElementById('jornal-role-note').textContent = canReview
+        ? `Perfil autorizado (${role.label}): ${pendingCount} rascunho(s) por aprovar. Confirma as 3 regras E:MS antes de publicar no Portal Público.`
+        : `Modo de consulta (${role.label}): apenas os animadores da III Secção (Comunidade) e a Direção podem aprovar ou devolver artigos do Jornal dos Pioneiros.`;
+
+      const container = document.getElementById('jornal-queue');
+      container.replaceChildren(
+        ...state.journalDrafts.map(draft => {
+          const statusCls = draft.status === 'Publicado'
+            ? 'bg-[#1E6042] text-white'
+            : draft.status === 'Devolvido à Equipa'
+              ? 'bg-[#FEF9E3] text-[#6A5000] border border-[#F1CB41]'
+              : 'bg-[#E8F1F6] text-[#1E5A75] border border-[#1E5A75]/30';
+
+          const allChecked = draft.emsChecks.firstNameOnly && draft.emsChecks.imageConsent && draft.emsChecks.noLiveLocation;
+
+          const makeCheck = (key, labelText) =>
+            h('label', { className: 'inline-flex items-center gap-2 min-h-[36px] px-2.5 py-1 rounded-lg bg-[#FAFBF9] border border-[var(--border-soft)] text-xs text-[#13241C] cursor-pointer' },
+              h('input', {
+                type: 'checkbox',
+                checked: draft.emsChecks[key],
+                disabled: !canReview || draft.status === 'Publicado',
+                className: 'w-4 h-4 accent-[#1E6042] cursor-pointer',
+                onChange: e => {
+                  draft.emsChecks[key] = e.target.checked;
+                  renderJournal();
+                }
+              }),
+              h('span', {}, labelText)
+            );
+
+          const actions = canReview && draft.status !== 'Publicado'
+            ? h('div', { className: 'flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--border-soft)]' },
+                h('button', {
+                  type: 'button',
+                  dataset: { approveDraft: draft.id },
+                  className: `btn-press inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${allChecked ? 'bg-[#1E6042] hover:bg-[#174C34] text-white' : 'bg-[#EFF4F0] text-[var(--ink-muted)] border border-[var(--border-strong)]'}`,
+                  onClick: () => {
+                    if (!allChecked) {
+                      showToast('Confirma as 3 verificações E:MS antes de publicar no Portal.');
+                      return;
+                    }
+                    draft.status = 'Publicado';
+                    logAudit('JORNAL_APROVADO', 'comunidade', `${draft.id} · «${draft.title}» publicado no Portal (E:MS verificado)`);
+                    showToast(`Artigo «${draft.title}» aprovado e publicado no Portal!`);
+                    renderAll();
+                  }
+                }, '✓ Aprovar e publicar no Portal'),
+                h('button', {
+                  type: 'button',
+                  dataset: { returnDraft: draft.id },
+                  className: 'btn-press inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl border border-[var(--border-strong)] bg-white hover:bg-[#FEF9E3] text-xs font-bold text-[#6A5000] cursor-pointer',
+                  onClick: () => {
+                    draft.status = 'Devolvido à Equipa';
+                    logAudit('JORNAL_DEVOLVIDO', 'comunidade', `${draft.id} · devolvido à Equipa no Google Docs para revisão`);
+                    showToast(`Rascunho devolvido à Equipa no Google Docs.`);
+                    renderAll();
+                  }
+                }, 'Devolver à Equipa (Docs)')
+              )
+            : null;
+
+          return h('article', { className: 'surface-card rounded-2xl bg-white border border-[var(--border-soft)] p-5 shadow-sm space-y-3' },
+            h('div', { className: 'flex flex-wrap items-start justify-between gap-2' },
+              h('div', { className: 'min-w-0' },
+                h('div', { className: 'flex flex-wrap items-center gap-2 text-xs' },
+                  h('span', { className: `inline-flex items-center px-2.5 py-0.5 rounded-full font-bold ${statusCls}` }, draft.status),
+                  h('span', { className: 'font-semibold text-[#1E5A75]' }, draft.docLabel),
+                  h('span', { className: 'text-[var(--ink-muted)]' }, `· ${draft.submittedAt}`)
+                ),
+                h('h3', { className: 'font-brand font-extrabold text-lg text-[#13241C] m-0 mt-1.5' }, draft.title),
+                h('p', { className: 'text-xs text-[var(--ink-muted)] m-0 mt-0.5' }, `Autoria: ${draft.authors}`)
+              )
+            ),
+            h('p', { className: 'text-sm text-[var(--ink-secondary)] m-0' }, draft.excerpt),
+            h('div', { className: 'space-y-1.5' },
+              h('p', { className: 'text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] m-0' }, 'Verificação obrigatória E:MS (antes de publicar):'),
+              h('div', { className: 'flex flex-wrap gap-2' },
+                makeCheck('firstNameOnly', 'Apenas primeiro nome (sem apelidos)'),
+                makeCheck('imageConsent', 'Fotos com consentimento de imagem'),
+                makeCheck('noLiveLocation', 'Sem localização em tempo real')
+              )
+            ),
+            actions
           );
         })
       );
