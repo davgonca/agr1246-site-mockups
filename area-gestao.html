@@ -229,9 +229,9 @@
         </span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
         <label for="role-switcher" class="text-white/90 font-semibold">Simular perfil de acesso (OWASP A01):</label>
-        <select id="role-switcher" class="bg-[#1E6042] text-white border border-white/30 rounded-md px-2.5 py-1.5 min-h-[36px] text-xs font-semibold cursor-pointer">
+        <select id="role-switcher" class="max-w-full bg-[#1E6042] text-white border border-white/30 rounded-md px-2.5 py-1.5 min-h-[36px] text-xs font-semibold cursor-pointer">
           <option value="direcao">Chefe de Agrupamento / Direção (Todas as secções)</option>
           <option value="anim_comunidade">Animador · III Secção Comunidade (Só Comunidade · Jornal)</option>
           <option value="cu_expedicao">Chefe de Unidade · II Secção Expedição (Só Expedição)</option>
@@ -303,7 +303,7 @@
   <!-- Main App Layout: Sidebar (lg+) / Scrollable Tabs (mobile) + Workspace -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid lg:grid-cols-12 gap-6 items-start">
     <!-- App Navigation Tablist -->
-    <nav aria-label="Módulos de gestão" class="lg:col-span-3 surface-card rounded-2xl bg-white border border-[var(--border-soft)] p-2 shadow-sm lg:sticky lg:top-[64px]">
+    <nav aria-label="Módulos de gestão" class="lg:col-span-3 min-w-0 surface-card rounded-2xl bg-white border border-[var(--border-soft)] p-2 shadow-sm lg:sticky lg:top-[64px]">
       <div role="tablist" aria-label="Secções da área de gestão" class="flex lg:flex-col gap-1 overflow-x-auto whitespace-nowrap lg:whitespace-normal">
         <button type="button" role="tab" id="tab-visao" aria-selected="true" tabindex="0" data-view="visao" class="app-tab flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm text-[var(--ink-secondary)] hover:bg-[#F4F7F5] text-left border-0 bg-transparent cursor-pointer shrink-0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/></svg>
