@@ -10,18 +10,18 @@
   <title>Proposta Expedição · Agr. 1246 São Pedro e São João do Estoril | CNE</title>
   <link rel="preload" as="image" href="./img/banner-campo.webp" fetchpriority="high">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120.53 132.07'%3E%3Cpath fill='%232B966C' d='M111.89 53.25C105.47 46.25 95.39 44.57 87.23 48.46C87.95 43.31 87.59 38.23 86.12 33.27C81.81 18.79 69.25 8.04 62.78 3.99L60.27 2.5L57.75 3.99C51.28 8.04 38.71 18.79 34.41 33.27C32.94 38.23 32.58 43.31 33.3 48.46C25.14 44.57 15.06 46.25 8.64 53.25C4.26 58.03 2.5 64.3 3.28 70.27L12.16 71.48C10.79 67.27 11.65 62.45 14.86 58.95C17.36 56.22 20.78 54.84 24.21 54.84C27.28 54.84 30.36 55.95 32.79 58.17C32.79 58.17 35.04 60.07 36.68 61.77C37.58 62.7 39.34 64.67 39.83 65.4L46.85 61.26C46.26 60.26 45.72 59.26 45.23 58.27C41.3 50.42 40.38 42.85 42.49 35.71C45.58 25.24 54.51 17.04 60.27 13.1C66.02 17.04 74.95 25.24 78.04 35.71C80.15 42.85 79.22 50.42 75.3 58.27C74.81 59.26 74.27 60.26 73.68 61.26L80.7 65.4C81.19 64.67 82.95 62.7 83.85 61.77C85.5 60.07 87.75 58.17 87.75 58.17C90.18 55.95 93.25 54.84 96.32 54.84C99.75 54.84 103.17 56.22 105.67 58.95C108.88 62.45 109.74 67.27 108.36 71.48L117.25 70.27C118.03 64.3 116.27 58.03 111.89 53.25M37.6 92.29V96.13C37.6 102.27 32.62 107.27 26.49 107.3V115.74C37.27 115.71 46.04 106.93 46.04 96.13V92.29ZM82.93 92.29V96.13C82.93 102.27 87.91 107.27 94.04 107.3V115.74C83.25 115.71 74.49 106.93 74.49 96.13V92.29ZM66.98 115.51C65.13 117.61 62.85 119.33 60.29 120.53C57.7 119.32 55.41 117.59 53.55 115.46L47.08 120.87C51.56 125.54 55.68 128.12 60.29 129.57C64.9 128.12 69.01 125.54 73.45 120.92Z'/%3E%3Cpath fill='%23BD242C' d='M60.33 53.93C57.55 53.93 55.3 56.19 55.3 58.97V72.93H38.74C35.96 72.93 33.71 75.18 33.71 77.96C33.71 80.74 35.96 83 38.74 83H55.3V105.39C55.3 108.17 57.55 110.43 60.33 110.43C63.11 110.43 65.37 108.17 65.37 105.39V83H81.92C84.7 83 86.95 80.74 86.95 77.96C86.95 75.18 84.7 72.93 81.92 72.93H65.37V58.97C65.37 56.19 63.11 53.93 60.33 53.93'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./styles.css">
   <style>
     :root {
-      --cne-dark: #1E6042;
-      --cne-dark-hover: #174C34;
-      --cne-primary: #2B966C;
-      --cne-soft: #E7F4EE;
-      --cne-red: #BD242C;
-      --cne-cream: #FDF7B9;
-      --ink-primary: #13241C;
-      --ink-secondary: #3B5045;
-      --ink-muted: #50655A;
+      --cne-dark: var(--cne-green-dark);
+      --cne-dark-hover: var(--green-deep);
+      --cne-primary: var(--cne-green);
+      --cne-soft: var(--cne-green-soft);
+      --cne-red: var(--cne-red-cross);
+      --ink-primary: var(--ink);
+      --ink-secondary: var(--ink-2);
+      --ink-muted: var(--muted);
       --border-soft: rgba(30, 96, 66, 0.14);
       --border-strong: rgba(30, 96, 66, 0.28);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -31,7 +31,7 @@
     html {
       font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: var(--ink-primary);
-      background: #FFFFFF;
+      background: var(--white);
       scroll-behavior: smooth;
     }
     body { margin: 0; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -43,7 +43,7 @@
       inset-inline-start: 16px;
       z-index: 100;
       background: var(--cne-dark);
-      color: #FFFFFF;
+      color: var(--white);
       padding: 12px 18px;
       border-radius: 8px;
       font-weight: 700;
@@ -56,7 +56,7 @@
     }
 
     :where(a, button, [tabindex="0"]):focus-visible {
-      outline: 3px solid #BD242C;
+      outline: 3px solid var(--cne-red-cross);
       outline-offset: 2px;
       border-radius: 6px;
     }
@@ -115,8 +115,8 @@
     }
     .carousel-marker[aria-current="true"]::before {
       width: 24px;
-      background: #1E6042;
-      border-color: #1E6042;
+      background: var(--cne-green-dark);
+      border-color: var(--cne-green-dark);
     }
 
     dialog {
@@ -125,7 +125,7 @@
       padding: 0;
       max-inline-size: min(640px, calc(100vw - 32px));
       max-block-size: calc(100dvh - 48px);
-      background: #FFFFFF;
+      background: var(--white);
       color: var(--ink-primary);
       box-shadow: 0 24px 64px rgba(19, 36, 28, 0.28);
     }
@@ -145,14 +145,14 @@
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
 
   <!-- Barra de Comparação de Propostas (1 linha compacta; sticky apenas em computador) -->
-  <div role="region" aria-label="Comparador de propostas visuais" class="on-dark lg:sticky lg:top-0 z-50 bg-[#13241C] text-white border-b border-white/15 px-3 sm:px-4 py-1.5 text-xs">
+  <div role="region" aria-label="Comparador de propostas visuais" class="on-dark lg:sticky lg:top-0 z-50 bg-ink text-white border-b border-white/15 px-3 sm:px-4 py-1.5 text-xs">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="./index.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/90 hover:text-[#FDF7B9] hover:bg-white/10 no-underline font-semibold">← Índice</a>
+        <a href="./index.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/90 hover:text-cne-cream hover:bg-white/10 no-underline font-semibold">← Índice</a>
         <span class="text-white/35" aria-hidden="true">|</span>
         <a href="./portal-publico.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">1 · Editorial</a>
         <a href="./proposta-campo.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">2 · Campo</a>
-        <span aria-current="page" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md bg-[#1E6042] text-[#FDF7B9] font-bold border border-[#FDF7B9]/30">3 · Expedição</span>
+        <span aria-current="page" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md bg-cne-green-dark text-cne-cream font-bold border border-cne-cream/30">3 · Expedição</span>
         <a href="./proposta-institucional.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">4 · Institucional</a>
         <a href="./proposta-caderno.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">5 · Caderno</a>
       </div>
@@ -161,9 +161,9 @@
   </div>
 
   <!-- HERO FOTOGRÁFICO IMERSIVO (Referência: responsive-travel-website em Identidade CNE 2025) -->
-  <section id="inicio" class="on-dark relative min-h-[600px] lg:min-h-[680px] bg-[#13241C] text-white flex flex-col justify-between overflow-hidden">
+  <section id="inicio" class="on-dark relative min-h-[600px] lg:min-h-[680px] bg-ink text-white flex flex-col justify-between overflow-hidden">
     <img src="./img/banner-campo.webp" alt="" fetchpriority="high" decoding="async" width="1280" height="720" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0" style="background: linear-gradient(108deg, rgba(14,34,26,0.9) 0%, rgba(30,96,66,0.62) 52%, rgba(14,34,26,0.52) 100%);" aria-hidden="true"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(108deg, rgba(14,34,26,0.9) 0%, color-mix(in srgb,var(--cne-green-dark) 62%,transparent) 52%, rgba(14,34,26,0.52) 100%);" aria-hidden="true"></div>
 
     <!-- Cabeçalho transparente sobre a fotografia -->
     <header class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-4">
@@ -178,15 +178,15 @@
         </svg>
         <div class="min-w-0 leading-tight">
           <span class="block font-brand font-extrabold text-[11px] sm:text-sm tracking-[0.06em] uppercase">AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL</span>
-          <span class="block font-brand font-semibold text-[11px] sm:text-xs tracking-[0.12em] text-[#FDF7B9] uppercase mt-0.5">CORPO NACIONAL DE ESCUTAS</span>
+          <span class="block font-brand font-semibold text-[11px] sm:text-xs tracking-[0.12em] text-cne-cream uppercase mt-0.5">CORPO NACIONAL DE ESCUTAS</span>
         </div>
       </a>
 
       <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-1">
-        <a href="#sobre" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-[#FDF7B9] hover:bg-white/10 no-underline">Sobre</a>
-        <a href="#descobrir" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-[#FDF7B9] hover:bg-white/10 no-underline">Secções</a>
-        <a href="#jornal-pioneiros" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-[#FDF7B9] hover:bg-white/10 no-underline">Jornal</a>
-        <a href="#aventuras" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-[#FDF7B9] hover:bg-white/10 no-underline">Atividades</a>
+        <a href="#sobre" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-cne-cream hover:bg-white/10 no-underline">Sobre</a>
+        <a href="#descobrir" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-cne-cream hover:bg-white/10 no-underline">Secções</a>
+        <a href="#jornal-pioneiros" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-cne-cream hover:bg-white/10 no-underline">Jornal</a>
+        <a href="#aventuras" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-lg text-sm font-semibold text-white/90 hover:text-cne-cream hover:bg-white/10 no-underline">Atividades</a>
         <button type="button" id="open-admin-info" class="btn-press inline-flex items-center min-h-[38px] px-3.5 py-1.5 rounded-lg text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer ml-1">Animadores</button>
       </nav>
 
@@ -195,26 +195,26 @@
       </button>
     </header>
 
-    <nav id="trav-mobile-nav" aria-label="Menu móvel" hidden class="relative z-20 lg:hidden mx-4 rounded-2xl bg-[#13241C]/95 border border-white/15 p-3 space-y-1">
+    <nav id="trav-mobile-nav" aria-label="Menu móvel" hidden class="relative z-20 lg:hidden mx-4 rounded-2xl bg-ink/95 border border-white/15 p-3 space-y-1">
       <a href="#sobre" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-white no-underline hover:bg-white/10">Sobre o 1246</a>
       <a href="#descobrir" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-white no-underline hover:bg-white/10">Descobrir as 4 Secções</a>
       <a href="#jornal-pioneiros" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-white no-underline hover:bg-white/10">Jornal dos Pioneiros</a>
       <a href="#aventuras" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-white no-underline hover:bg-white/10">Atividades e Histórias</a>
-      <button type="button" id="open-admin-mobile" class="w-full text-left px-3 py-2.5 min-h-[44px] rounded-lg font-bold text-[#FDF7B9] bg-white/10 border border-white/20 cursor-pointer">Área de Gestão (@escutismo.pt)</button>
+      <button type="button" id="open-admin-mobile" class="w-full text-left px-3 py-2.5 min-h-[44px] rounded-lg font-bold text-cne-cream bg-white/10 border border-white/20 cursor-pointer">Área de Gestão (@escutismo.pt)</button>
     </nav>
 
     <!-- Conteúdo Central + Cartão Flutuante Inferior Direito (assinatura do Travel Website) -->
     <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 grid lg:grid-cols-12 gap-8 items-end">
       <div class="lg:col-span-7 space-y-5">
-        <p class="font-brand font-bold text-xs uppercase tracking-[0.2em] text-[#FDF7B9] m-0">Descobre o teu lugar no Estoril</p>
+        <p class="font-brand font-bold text-xs uppercase tracking-[0.2em] text-cne-cream m-0">Descobre o teu lugar no Estoril</p>
         <h1 class="font-brand font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight m-0">
-          Explora o Melhor<br>do Escutismo no <span class="text-[#FDF7B9]">1246</span>
+          Explora o Melhor<br>do Escutismo no <span class="text-cne-cream">1246</span>
         </h1>
         <p class="text-base text-white/90 max-w-lg m-0">
           São Pedro e São João do Estoril · Núcleo da Barra · Quase 100 jovens, quatro secções e uma comunidade que cresce ao ar livre.
         </p>
         <div class="pt-1 flex flex-wrap gap-3">
-          <a href="#descobrir" class="btn-press inline-flex items-center gap-2 min-h-[48px] px-7 py-3 bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline border border-white/20 shadow-lg">
+          <a href="#descobrir" class="btn-press inline-flex items-center gap-2 min-h-[48px] px-7 py-3 bg-cne-green-dark hover:bg-green-deep text-white font-bold text-sm no-underline border border-white/20 shadow-lg">
             Explorar Secções
           </a>
         </div>
@@ -229,15 +229,15 @@
 
       <!-- Cartão Flutuante inferior direito (Jornal dos Pioneiros) -->
       <div class="lg:col-span-5 lg:justify-self-end w-full max-w-sm">
-        <div class="bg-[#1E6042] border border-white/20 p-4 flex items-center gap-4 shadow-2xl">
+        <div class="bg-cne-green-dark border border-white/20 p-4 flex items-center gap-4 shadow-2xl">
           <div class="flex-1 min-w-0">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#FDF7B9] m-0">Jornal dos Pioneiros</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-cne-cream m-0">Jornal dos Pioneiros</p>
             <p class="font-brand font-bold text-sm text-white m-0 mt-1">Edição #04 · Escrito pela Comunidade</p>
-            <a href="#jornal-pioneiros" class="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-bold text-[#FDF7B9] hover:text-white no-underline mt-2">
+            <a href="#jornal-pioneiros" class="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-bold text-cne-cream hover:text-white no-underline mt-2">
               Ler edição <span aria-hidden="true">→</span>
             </a>
           </div>
-          <div class="w-24 h-20 overflow-hidden shrink-0 bg-[#13241C]">
+          <div class="w-24 h-20 overflow-hidden shrink-0 bg-ink">
             <img src="./img/costa-estoril.webp" alt="Pioneiros de costas num trilho costeiro de São Pedro do Estoril" decoding="async" width="820" height="1093" class="w-full h-full object-cover">
           </div>
         </div>
@@ -249,15 +249,15 @@
     <!-- SOBRE NÓS + COLAGEM ASSIMÉTRICA DE 2 FOTOGRAFIAS (estilo Travel About) -->
     <section id="sobre" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5 space-y-4">
-        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ QUEM SOMOS</p>
-        <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-[#13241C] leading-tight m-0">
+        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ QUEM SOMOS</p>
+        <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-ink leading-tight m-0">
           Mais Informação Sobre o Agrupamento 1246
         </h2>
         <p class="text-sm sm:text-base text-[var(--ink-secondary)] m-0 leading-relaxed">
           Desde outubro de 2003, acompanhamos crianças e jovens de São Pedro e São João do Estoril num caminho de educação não formal através do método escutista — com transparência total para as famílias, proteção E:MS e zero dados clínicos fora do SIIE.
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
-          <button type="button" id="open-families-info" class="btn-press inline-flex items-center min-h-[44px] px-6 py-2.5 bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm border-0 cursor-pointer">
+          <button type="button" id="open-families-info" class="btn-press inline-flex items-center min-h-[44px] px-6 py-2.5 bg-cne-green-dark hover:bg-green-deep text-white font-bold text-sm border-0 cursor-pointer">
             Guia e Pré-Inscrições
           </button>
         </div>
@@ -265,89 +265,89 @@
 
       <!-- Colagem vertical assimétrica de 2 fotografias -->
       <div class="lg:col-span-7 grid grid-cols-12 gap-4 items-center">
-        <div class="col-span-5 zoom-wrap overflow-hidden shadow-md bg-[#13241C]">
+        <div class="col-span-5 zoom-wrap overflow-hidden shadow-md bg-ink">
           <img src="./img/costa-estoril.webp" alt="Escuteiros de costas no trilho costeiro de São Pedro do Estoril" loading="lazy" decoding="async" width="820" height="1093" class="zoom-img w-full aspect-[3/4] object-cover block">
         </div>
-        <div class="col-span-7 zoom-wrap overflow-hidden shadow-xl bg-[#13241C]">
+        <div class="col-span-7 zoom-wrap overflow-hidden shadow-xl bg-ink">
           <img src="./img/fogo-conselho.webp" alt="Fogo de conselho aceso entre pinheiros mansos com tendas ao fundo" loading="lazy" decoding="async" width="820" height="1093" class="zoom-img w-full aspect-[4/5] object-cover block">
         </div>
       </div>
     </section>
 
     <!-- DESCOBRE AS 4 SECÇÕES — CARROSSEL NATIVO SCROLL-SNAP (Modern Web Guidance) -->
-    <section id="descobrir" aria-roledescription="carousel" aria-label="As 4 Secções do Agrupamento 1246" class="bg-[#F7F9F7] border-y border-[var(--border-soft)] py-16 sm:py-20">
+    <section id="descobrir" aria-roledescription="carousel" aria-label="As 4 Secções do Agrupamento 1246" class="bg-canvas border-y border-[var(--border-soft)] py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ SISTEMA DE PROGRESSO CNE</p>
-            <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-[#13241C] mt-2 mb-0">Descobre as 4 Secções</h2>
+            <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ SISTEMA DE PROGRESSO CNE</p>
+            <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-ink mt-2 mb-0">Descobre as 4 Secções</h2>
           </div>
 
           <!-- Controlos Anterior / Seguinte antes da pista no DOM -->
           <div class="flex items-center gap-2">
-            <button type="button" data-dir="prev" aria-label="Secção anterior" class="carousel-btn btn-press inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-white border border-[var(--border-strong)] text-[#1E6042] hover:bg-[#1E6042] hover:text-white font-bold cursor-pointer">←</button>
-            <button type="button" data-dir="next" aria-label="Secção seguinte" class="carousel-btn btn-press inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-white border border-[var(--border-strong)] text-[#1E6042] hover:bg-[#1E6042] hover:text-white font-bold cursor-pointer">→</button>
+            <button type="button" data-dir="prev" aria-label="Secção anterior" class="carousel-btn btn-press inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-white border border-[var(--border-strong)] text-cne-green-dark hover:bg-cne-green-dark hover:text-white font-bold cursor-pointer">←</button>
+            <button type="button" data-dir="next" aria-label="Secção seguinte" class="carousel-btn btn-press inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-white border border-[var(--border-strong)] text-cne-green-dark hover:bg-cne-green-dark hover:text-white font-bold cursor-pointer">→</button>
           </div>
         </div>
 
         <div id="sec-track" class="discover-track" tabindex="0" role="group" aria-label="Cartões das 4 secções">
           <!-- Slide 1: Alcateia -->
-          <div role="group" aria-roledescription="slide" aria-label="1 de 4 · Alcateia" data-marker-name="Ir para I Secção · Alcateia" class="discover-slide zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
+          <div role="group" aria-roledescription="slide" aria-label="1 de 4 · Alcateia" data-marker-name="Ir para I Secção · Alcateia" class="discover-slide zoom-wrap relative overflow-hidden bg-ink text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
             <img src="./img/banner-campo.webp" alt="" loading="lazy" decoding="async" width="1280" height="720" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-70">
-            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,36,28,0.25) 0%, rgba(19,36,28,0.88) 100%);" aria-hidden="true"></div>
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in srgb,var(--ink) 25%,transparent) 0%, color-mix(in srgb,var(--ink) 88%,transparent) 100%);" aria-hidden="true"></div>
             <div class="relative z-10 flex items-center justify-between">
-              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-[#F1CB41] text-[#13241C]">I Secção · 6–10</span>
-              <span class="text-xs font-bold text-[#FDF7B9]">Covil</span>
+              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-alcateia text-ink">I Secção · 6–10</span>
+              <span class="text-xs font-bold text-cne-cream">Covil</span>
             </div>
             <div class="relative z-10 space-y-2">
               <h3 class="font-brand font-extrabold text-2xl m-0">Alcateia</h3>
               <p class="text-xs text-white/90 m-0">Lobitos · Pata-Tenra → Lobo Amigo</p>
-              <button type="button" data-sec-modal="alcateia" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-[#13241C] font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
+              <button type="button" data-sec-modal="alcateia" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-ink font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
             </div>
           </div>
 
           <!-- Slide 2: Expedição -->
-          <div role="group" aria-roledescription="slide" aria-label="2 de 4 · Expedição" data-marker-name="Ir para II Secção · Expedição" class="discover-slide zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
+          <div role="group" aria-roledescription="slide" aria-label="2 de 4 · Expedição" data-marker-name="Ir para II Secção · Expedição" class="discover-slide zoom-wrap relative overflow-hidden bg-ink text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
             <img src="./img/fogo-conselho.webp" alt="" loading="lazy" decoding="async" width="820" height="1093" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-75">
-            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(14,42,37,0.2) 0%, rgba(14,42,37,0.9) 100%);" aria-hidden="true"></div>
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in srgb,var(--expedicao-icon-ink) 20%,transparent) 0%, color-mix(in srgb,var(--expedicao-icon-ink) 90%,transparent) 100%);" aria-hidden="true"></div>
             <div class="relative z-10 flex items-center justify-between">
-              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-[#46AD9B] text-[#0E2A25]">II Secção · 10–14</span>
-              <span class="text-xs font-bold text-[#FDF7B9]">Base</span>
+              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-expedicao text-expedicao-icon-ink">II Secção · 10–14</span>
+              <span class="text-xs font-bold text-cne-cream">Base</span>
             </div>
             <div class="relative z-10 space-y-2">
               <h3 class="font-brand font-extrabold text-2xl m-0">Expedição</h3>
               <p class="text-xs text-white/90 m-0">Exploradores · Apelo → Descoberta</p>
-              <button type="button" data-sec-modal="expedicao" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-[#13241C] font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
+              <button type="button" data-sec-modal="expedicao" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-ink font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
             </div>
           </div>
 
           <!-- Slide 3: Comunidade -->
-          <div role="group" aria-roledescription="slide" aria-label="3 de 4 · Comunidade" data-marker-name="Ir para III Secção · Comunidade" class="discover-slide zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
+          <div role="group" aria-roledescription="slide" aria-label="3 de 4 · Comunidade" data-marker-name="Ir para III Secção · Comunidade" class="discover-slide zoom-wrap relative overflow-hidden bg-ink text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
             <img src="./img/costa-estoril.webp" alt="" loading="lazy" decoding="async" width="820" height="1093" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-75">
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(20,56,74,0.22) 0%, rgba(16,42,56,0.92) 100%);" aria-hidden="true"></div>
             <div class="relative z-10 flex items-center justify-between">
-              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-[#1E5A75] text-white border border-white/30">III Secção · 14–18</span>
-              <span class="text-xs font-bold text-[#FDF7B9]">Abrigo</span>
+              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-comunidade text-white border border-white/30">III Secção · 14–18</span>
+              <span class="text-xs font-bold text-cne-cream">Abrigo</span>
             </div>
             <div class="relative z-10 space-y-2">
               <h3 class="font-brand font-extrabold text-2xl m-0">Comunidade</h3>
               <p class="text-xs text-white/90 m-0">Pioneiros · Desprendimento → Construção</p>
-              <button type="button" data-sec-modal="comunidade" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-[#13241C] font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
+              <button type="button" data-sec-modal="comunidade" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-ink font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
             </div>
           </div>
 
           <!-- Slide 4: Clã -->
-          <div role="group" aria-roledescription="slide" aria-label="4 de 4 · Clã" data-marker-name="Ir para IV Secção · Clã" class="discover-slide zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
+          <div role="group" aria-roledescription="slide" aria-label="4 de 4 · Clã" data-marker-name="Ir para IV Secção · Clã" class="discover-slide zoom-wrap relative overflow-hidden bg-ink text-white min-h-[370px] flex flex-col justify-between p-5 shadow-md">
             <img src="./img/kandersteg.webp" alt="" loading="lazy" decoding="async" width="1080" height="607" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-75">
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(84,18,22,0.25) 0%, rgba(56,14,17,0.92) 100%);" aria-hidden="true"></div>
             <div class="relative z-10 flex items-center justify-between">
-              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-[#A32224] text-white border border-white/25">IV Secção · 18–22</span>
-              <span class="text-xs font-bold text-[#FDF7B9]">Clã</span>
+              <span class="px-2.5 py-1 text-xs font-extrabold uppercase bg-cla-ink text-white border border-white/25">IV Secção · 18–22</span>
+              <span class="text-xs font-bold text-cne-cream">Clã</span>
             </div>
             <div class="relative z-10 space-y-2">
               <h3 class="font-brand font-extrabold text-2xl m-0">Clã</h3>
               <p class="text-xs text-white/90 m-0">Caminheiros · Caminho → Partida</p>
-              <button type="button" data-sec-modal="cla" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-[#13241C] font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
+              <button type="button" data-sec-modal="cla" class="open-sec btn-press inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 bg-white text-ink font-bold text-xs border-0 cursor-pointer mt-1">Ver 4 etapas →</button>
             </div>
           </div>
         </div>
@@ -359,66 +359,66 @@
 
     <!-- EXPERIÊNCIA: 3 NÚMEROS + COLAGEM SOBREPOSTA (assinatura do Travel Website) -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
-      <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ CAMINHO NO ESTORIL</p>
-      <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-[#13241C] mt-2 mb-8">Com Mais de 20 Anos<br>a Servir a Comunidade</h2>
+      <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ CAMINHO NO ESTORIL</p>
+      <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-ink mt-2 mb-8">Com Mais de 20 Anos<br>a Servir a Comunidade</h2>
 
       <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mb-12">
         <div>
-          <p class="font-brand font-extrabold text-3xl sm:text-4xl text-[#1E6042] m-0">23+</p>
+          <p class="font-brand font-extrabold text-3xl sm:text-4xl text-cne-green-dark m-0">23+</p>
           <p class="text-xs text-[var(--ink-secondary)] m-0 mt-1">Anos no<br>Estoril</p>
         </div>
         <div>
-          <p class="font-brand font-extrabold text-3xl sm:text-4xl text-[#1E6042] m-0">~100</p>
+          <p class="font-brand font-extrabold text-3xl sm:text-4xl text-cne-green-dark m-0">~100</p>
           <p class="text-xs text-[var(--ink-secondary)] m-0 mt-1">Elementos<br>ativos</p>
         </div>
         <div>
-          <p class="font-brand font-extrabold text-3xl sm:text-4xl text-[#1E6042] m-0">58</p>
+          <p class="font-brand font-extrabold text-3xl sm:text-4xl text-cne-green-dark m-0">58</p>
           <p class="text-xs text-[var(--ink-secondary)] m-0 mt-1">Em Kandersteg<br>2026</p>
         </div>
       </div>
 
       <!-- Composição fotográfica sobreposta -->
       <div class="relative max-w-3xl mx-auto pb-10 sm:pb-14">
-        <div class="w-10/12 overflow-hidden shadow-lg bg-[#13241C]">
+        <div class="w-10/12 overflow-hidden shadow-lg bg-ink">
           <img src="./img/kandersteg.webp" alt="Caminhada do Agrupamento 1246 nos Alpes em Kandersteg" loading="lazy" decoding="async" width="1080" height="607" class="w-full aspect-[16/10] object-cover block">
         </div>
-        <div class="w-5/12 sm:w-4/12 absolute right-0 bottom-0 border-4 sm:border-8 border-white shadow-2xl overflow-hidden bg-[#13241C]">
+        <div class="w-5/12 sm:w-4/12 absolute right-0 bottom-0 border-4 sm:border-8 border-white shadow-2xl overflow-hidden bg-ink">
           <img src="./img/arraial.webp" alt="Arraial comunitário do Agrupamento 1246 ao anoitecer" loading="lazy" decoding="async" width="1080" height="607" class="w-full aspect-[4/3] object-cover block">
         </div>
       </div>
     </section>
 
     <!-- JORNAL DOS PIONEIROS (destaque editorial no lugar de Video Tour) -->
-    <section id="jornal-pioneiros" class="bg-[#E8F1F6] border-y border-[#1E5A75]/20 py-16">
+    <section id="jornal-pioneiros" class="bg-comunidade-tint border-y border-comunidade/20 py-16">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-4">
-        <span class="inline-flex px-3 py-1 rounded-full bg-[#1E5A75] text-white text-xs font-bold uppercase tracking-wider">III Secção · Comunidade (Pioneiros)</span>
-        <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-[#13241C] m-0">Jornal da Comunidade</h2>
+        <span class="inline-flex px-3 py-1 rounded-full bg-comunidade text-white text-xs font-bold uppercase tracking-wider">III Secção · Comunidade (Pioneiros)</span>
+        <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-ink m-0">Jornal da Comunidade</h2>
         <p class="text-sm sm:text-base text-[var(--ink-secondary)] max-w-2xl mx-auto m-0">
           As Equipas de Pioneiros são donas desta redação: escrevem em Google Docs partilhados e submetem à Equipa de Animação para validação E:MS (só primeiro nome, fotos com consentimento de imagem e publicação pós-atividade).
         </p>
 
         <div class="grid md:grid-cols-2 gap-5 text-left pt-4">
-          <article class="bg-white border border-[#1E5A75]/20 p-6 shadow-sm flex flex-col justify-between">
+          <article class="bg-white border border-comunidade/20 p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <p class="text-xs font-bold text-[#1E5A75] m-0">Edição #04 · 10 dez 2026</p>
-              <h3 class="font-brand font-extrabold text-xl text-[#13241C] mt-2 mb-2">Bastidores do novo Abrigo: o que construímos no fim de semana</h3>
+              <p class="text-xs font-bold text-comunidade m-0">Edição #04 · 10 dez 2026</p>
+              <h3 class="font-brand font-extrabold text-xl text-ink mt-2 mb-2">Bastidores do novo Abrigo: o que construímos no fim de semana</h3>
               <p class="text-sm text-[var(--ink-secondary)] m-0">Por <strong>Sofia e Miguel</strong> (Equipa Atlântico) · Revisto por Animador</p>
             </div>
-            <button type="button" data-story="jornal_abrigo" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-4 py-2 bg-[#1E5A75] hover:bg-[#15445A] text-white text-xs font-bold border-0 cursor-pointer">Ler artigo →</button>
+            <button type="button" data-story="jornal_abrigo" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-4 py-2 bg-comunidade hover:bg-comunidade-deep text-white text-xs font-bold border-0 cursor-pointer">Ler artigo →</button>
           </article>
 
-          <article class="bg-white border border-[#1E5A75]/20 p-6 shadow-sm flex flex-col justify-between">
+          <article class="bg-white border border-comunidade/20 p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <p class="text-xs font-bold text-[#1E5A75] m-0">Edição #04 · 28 nov 2026</p>
-              <h3 class="font-brand font-extrabold text-xl text-[#13241C] mt-2 mb-2">Limpeza da Praia de São Pedro: 14 sacos recolhidos</h3>
+              <p class="text-xs font-bold text-comunidade m-0">Edição #04 · 28 nov 2026</p>
+              <h3 class="font-brand font-extrabold text-xl text-ink mt-2 mb-2">Limpeza da Praia de São Pedro: 14 sacos recolhidos</h3>
               <p class="text-sm text-[var(--ink-secondary)] m-0">Por <strong>Mariana e Duarte</strong> (Equipa Farol) · Revisto por Animador</p>
             </div>
-            <button type="button" data-story="jornal_praia" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-4 py-2 bg-[#1E5A75] hover:bg-[#15445A] text-white text-xs font-bold border-0 cursor-pointer">Ler artigo →</button>
+            <button type="button" data-story="jornal_praia" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-4 py-2 bg-comunidade hover:bg-comunidade-deep text-white text-xs font-bold border-0 cursor-pointer">Ler artigo →</button>
           </article>
         </div>
 
         <div class="pt-2">
-          <button type="button" id="open-jornal-info" class="btn-press inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 bg-white text-[#1E5A75] border border-[#1E5A75]/35 hover:bg-[#1E5A75] hover:text-white text-xs font-bold cursor-pointer">Como funciona a redação (Docs → E:MS) →</button>
+          <button type="button" id="open-jornal-info" class="btn-press inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 bg-white text-comunidade border border-comunidade/35 hover:bg-comunidade hover:text-white text-xs font-bold cursor-pointer">Como funciona a redação (Docs → E:MS) →</button>
         </div>
       </div>
     </section>
@@ -426,58 +426,58 @@
     <!-- GRELHA COMPACTA DE ATIVIDADES E MEMÓRIAS (assinatura Choose Your Place do Travel) -->
     <section id="aventuras" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <div class="text-center mb-10">
-        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ AGENDA E MEMÓRIAS</p>
-        <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-[#13241C] mt-2 mb-0">Próximas Aventuras e Histórias</h2>
+        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ AGENDA E MEMÓRIAS</p>
+        <h2 class="font-brand font-extrabold text-3xl sm:text-4xl text-ink mt-2 mb-0">Próximas Aventuras e Histórias</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <article class="zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[270px] flex flex-col justify-between p-4 shadow-md">
+        <article class="zoom-wrap relative overflow-hidden bg-ink text-white min-h-[270px] flex flex-col justify-between p-4 shadow-md">
           <img src="./img/fogo-conselho.webp" alt="" loading="lazy" decoding="async" width="820" height="1093" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-80">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,36,28,0.2) 0%, rgba(19,36,28,0.88) 100%);" aria-hidden="true"></div>
-          <span class="relative z-10 self-end px-2.5 py-1 bg-[#FDF7B9] text-[#13241C] text-xs font-extrabold">6–9 fev 2027</span>
+          <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in srgb,var(--ink) 20%,transparent) 0%, color-mix(in srgb,var(--ink) 88%,transparent) 100%);" aria-hidden="true"></div>
+          <span class="relative z-10 self-end px-2.5 py-1 bg-cne-cream text-ink text-xs font-extrabold">6–9 fev 2027</span>
           <div class="relative z-10 pr-12">
             <h3 class="font-brand font-extrabold text-xl m-0">Acagru 2027</h3>
             <p class="text-xs text-white/85 m-0 mt-0.5">Todas as secções · 3 noites</p>
           </div>
-          <button type="button" data-story="acagru" aria-label="Abrir detalhes do Acagru 2027" class="open-story btn-press absolute bottom-0 right-0 z-10 min-w-[44px] min-h-[44px] bg-[#1E6042] hover:bg-[#174C34] text-white border-0 font-bold cursor-pointer">→</button>
+          <button type="button" data-story="acagru" aria-label="Abrir detalhes do Acagru 2027" class="open-story btn-press absolute bottom-0 right-0 z-10 min-w-[44px] min-h-[44px] bg-cne-green-dark hover:bg-green-deep text-white border-0 font-bold cursor-pointer">→</button>
         </article>
 
-        <article class="zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[270px] flex flex-col justify-between p-4 shadow-md">
+        <article class="zoom-wrap relative overflow-hidden bg-ink text-white min-h-[270px] flex flex-col justify-between p-4 shadow-md">
           <img src="./img/arraial.webp" alt="" loading="lazy" decoding="async" width="1080" height="607" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-80">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,36,28,0.2) 0%, rgba(19,36,28,0.88) 100%);" aria-hidden="true"></div>
-          <span class="relative z-10 self-end px-2.5 py-1 bg-white text-[#13241C] text-xs font-extrabold">26–29 mai 2027</span>
+          <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in srgb,var(--ink) 20%,transparent) 0%, color-mix(in srgb,var(--ink) 88%,transparent) 100%);" aria-hidden="true"></div>
+          <span class="relative z-10 self-end px-2.5 py-1 bg-white text-ink text-xs font-extrabold">26–29 mai 2027</span>
           <div class="relative z-10 pr-12">
             <h3 class="font-brand font-extrabold text-xl m-0">Arraial 1246</h3>
             <p class="text-xs text-white/85 m-0 mt-0.5">Freguesia e Famílias</p>
           </div>
-          <button type="button" data-story="arraial" aria-label="Abrir detalhes do Arraial 1246" class="open-story btn-press absolute bottom-0 right-0 z-10 min-w-[44px] min-h-[44px] bg-[#1E6042] hover:bg-[#174C34] text-white border-0 font-bold cursor-pointer">→</button>
+          <button type="button" data-story="arraial" aria-label="Abrir detalhes do Arraial 1246" class="open-story btn-press absolute bottom-0 right-0 z-10 min-w-[44px] min-h-[44px] bg-cne-green-dark hover:bg-green-deep text-white border-0 font-bold cursor-pointer">→</button>
         </article>
 
-        <article class="zoom-wrap relative overflow-hidden bg-[#13241C] text-white min-h-[270px] flex flex-col justify-between p-4 shadow-md">
+        <article class="zoom-wrap relative overflow-hidden bg-ink text-white min-h-[270px] flex flex-col justify-between p-4 shadow-md">
           <img src="./img/kandersteg.webp" alt="" loading="lazy" decoding="async" width="1080" height="607" class="zoom-img absolute inset-0 w-full h-full object-cover opacity-80">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,36,28,0.2) 0%, rgba(19,36,28,0.88) 100%);" aria-hidden="true"></div>
-          <span class="relative z-10 self-end px-2.5 py-1 bg-white text-[#13241C] text-xs font-extrabold">Memória 2026</span>
+          <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in srgb,var(--ink) 20%,transparent) 0%, color-mix(in srgb,var(--ink) 88%,transparent) 100%);" aria-hidden="true"></div>
+          <span class="relative z-10 self-end px-2.5 py-1 bg-white text-ink text-xs font-extrabold">Memória 2026</span>
           <div class="relative z-10 pr-12">
             <h3 class="font-brand font-extrabold text-xl m-0">Kandersteg</h3>
             <p class="text-xs text-white/85 m-0 mt-0.5">58 elementos na Suíça</p>
           </div>
-          <button type="button" data-story="kandersteg" aria-label="Ler história de Kandersteg" class="open-story btn-press absolute bottom-0 right-0 z-10 min-w-[44px] min-h-[44px] bg-[#1E6042] hover:bg-[#174C34] text-white border-0 font-bold cursor-pointer">→</button>
+          <button type="button" data-story="kandersteg" aria-label="Ler história de Kandersteg" class="open-story btn-press absolute bottom-0 right-0 z-10 min-w-[44px] min-h-[44px] bg-cne-green-dark hover:bg-green-deep text-white border-0 font-bold cursor-pointer">→</button>
         </article>
       </div>
     </section>
 
     <!-- BANNER ESCURO CENTRAL (estilo Subscribe do Travel, adaptado a Calendário + Gestão RGPD) -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
-      <div class="on-dark bg-[#1E6042] text-white px-6 py-12 sm:px-12 text-center space-y-4 shadow-lg">
+      <div class="on-dark bg-cne-green-dark text-white px-6 py-12 sm:px-12 text-center space-y-4 shadow-lg">
         <h2 class="font-brand font-extrabold text-2xl sm:text-3xl m-0">Calendário Público e Área de Gestão</h2>
         <p class="text-sm text-white/90 max-w-xl mx-auto m-0">
           As famílias podem subscrever o Google Calendar público (sem cookies de rastreamento). Dirigentes e animadores com conta <code>@escutismo.pt</code> acedem à Área de Gestão dedicada (auxiliares não acedem).
         </p>
         <div class="pt-2 flex flex-wrap justify-center gap-3">
-          <button type="button" id="open-cal-sync" class="btn-press min-h-[44px] px-6 py-2.5 bg-white text-[#13241C] hover:bg-[#FDF7B9] font-bold text-sm border-0 cursor-pointer">
+          <button type="button" id="open-cal-sync" class="btn-press min-h-[44px] px-6 py-2.5 bg-white text-ink hover:bg-cne-cream font-bold text-sm border-0 cursor-pointer">
             Subscrever Calendário (.ics)
           </button>
-          <a href="./area-gestao.html" class="btn-press inline-flex items-center min-h-[44px] px-6 py-2.5 bg-[#13241C] hover:bg-[#0B1611] text-[#FDF7B9] font-bold text-sm no-underline border border-white/25">
+          <a href="./area-gestao.html" class="btn-press inline-flex items-center min-h-[44px] px-6 py-2.5 bg-ink hover:bg-ink-night text-cne-cream font-bold text-sm no-underline border border-white/25">
             Abrir Área de Gestão →
           </a>
         </div>
@@ -485,16 +485,16 @@
     </section>
 
     <!-- FAIXA DE FERRAMENTAS CNE (no lugar de Sponsors do Travel) -->
-    <section aria-label="Ferramentas Oficiais do CNE" class="border-t border-[var(--border-soft)] bg-[#F7F9F7] py-10">
+    <section aria-label="Ferramentas Oficiais do CNE" class="border-t border-[var(--border-soft)] bg-canvas py-10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <p class="text-center text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--ink-muted)] m-0 mb-5">Ecossistema Oficial · Corpo Nacional de Escutas</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-[#1E6042] font-brand font-bold text-sm text-[#1E6042] no-underline">Escutismo.pt ↗</a>
-          <a href="https://mysiie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-[#1E6042] font-brand font-bold text-sm text-[#1E6042] no-underline">mySIIE ↗</a>
-          <a href="https://siie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-[#1E6042] font-brand font-bold text-sm text-[#1E6042] no-underline">SIIE ↗</a>
-          <a href="https://siic.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-[#1E6042] font-brand font-bold text-sm text-[#1E6042] no-underline">SIIC ↗</a>
-          <a href="https://protecaocivil.escutismo.pt/geoscouts/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-[#1E6042] font-brand font-bold text-sm text-[#1E6042] no-underline">GeoScouts ↗</a>
-          <a href="https://movimento-seguro.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[#BD242C]/35 hover:border-[#BD242C] font-brand font-bold text-sm text-[#A32224] no-underline">E:MS ↗</a>
+          <a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-cne-green-dark font-brand font-bold text-sm text-cne-green-dark no-underline">Escutismo.pt ↗</a>
+          <a href="https://mysiie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-cne-green-dark font-brand font-bold text-sm text-cne-green-dark no-underline">mySIIE ↗</a>
+          <a href="https://siie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-cne-green-dark font-brand font-bold text-sm text-cne-green-dark no-underline">SIIE ↗</a>
+          <a href="https://siic.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-cne-green-dark font-brand font-bold text-sm text-cne-green-dark no-underline">SIIC ↗</a>
+          <a href="https://protecaocivil.escutismo.pt/geoscouts/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-[var(--border-soft)] hover:border-cne-green-dark font-brand font-bold text-sm text-cne-green-dark no-underline">GeoScouts ↗</a>
+          <a href="https://movimento-seguro.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-center min-h-[48px] px-3 py-2 bg-white border border-cne-red-cross/35 hover:border-cne-red-cross font-brand font-bold text-sm text-cla-ink no-underline">E:MS ↗</a>
         </div>
       </div>
     </section>
@@ -514,31 +514,31 @@
               <path fill="#BD242C" d="M 60.33 53.93 C 57.55 53.93 55.3 56.19 55.3 58.97 L 55.3 72.93 L 38.74 72.93 C 35.96 72.93 33.71 75.18 33.71 77.96 C 33.71 80.74 35.96 83 38.74 83 L 55.3 83 L 55.3 105.39 C 55.3 108.17 57.55 110.43 60.33 110.43 C 63.11 110.43 65.37 108.17 65.37 105.39 L 65.37 83 L 81.92 83 C 84.7 83 86.95 80.74 86.95 77.96 C 86.95 75.18 84.7 72.93 81.92 72.93 L 65.37 72.93 L 65.37 58.97 C 65.37 56.19 63.11 53.93 60.33 53.93"/>
             </svg>
             <div class="leading-tight">
-              <p class="font-brand font-extrabold text-sm text-[#13241C] tracking-[0.08em] uppercase m-0">AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL</p>
-              <p class="font-brand font-bold text-xs tracking-[0.14em] text-[#1E6042] uppercase m-0 mt-0.5">CORPO NACIONAL DE ESCUTAS</p>
+              <p class="font-brand font-extrabold text-sm text-ink tracking-[0.08em] uppercase m-0">AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL</p>
+              <p class="font-brand font-bold text-xs tracking-[0.14em] text-cne-green-dark uppercase m-0 mt-0.5">CORPO NACIONAL DE ESCUTAS</p>
             </div>
           </div>
           <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mt-4 mb-0">Núcleo da Barra · Região de Lisboa</p>
-          <p class="text-sm m-0 mt-1.5">Sempre Alerta para Servir. Contacto geral: <code class="text-[#1E6042] font-semibold">geral.1246@escutismo.pt</code></p>
+          <p class="text-sm m-0 mt-1.5">Sempre Alerta para Servir. Contacto geral: <code class="text-cne-green-dark font-semibold">geral.1246@escutismo.pt</code></p>
         </div>
 
         <div class="md:col-span-3">
-          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#1E6042] m-0 mb-2">Explorar</h3>
+          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-cne-green-dark m-0 mb-2">Explorar</h3>
           <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
-            <li><a href="#sobre" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-[#1E6042] no-underline">Sobre o 1246</a></li>
-            <li><a href="#descobrir" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-[#1E6042] no-underline">As 4 Secções</a></li>
-            <li><a href="#jornal-pioneiros" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-[#1E6042] no-underline">Jornal dos Pioneiros</a></li>
-            <li><a href="#aventuras" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-[#1E6042] no-underline">Agenda e Memórias</a></li>
+            <li><a href="#sobre" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-cne-green-dark no-underline">Sobre o 1246</a></li>
+            <li><a href="#descobrir" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-cne-green-dark no-underline">As 4 Secções</a></li>
+            <li><a href="#jornal-pioneiros" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-cne-green-dark no-underline">Jornal dos Pioneiros</a></li>
+            <li><a href="#aventuras" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-cne-green-dark no-underline">Agenda e Memórias</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-4">
-          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#1E6042] m-0 mb-2">RGPD, E:MS e Acessibilidade</h3>
+          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-cne-green-dark m-0 mb-2">RGPD, E:MS e Acessibilidade</h3>
           <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
-            <li><button type="button" id="open-rgpd-footer" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-[#1E6042] underline bg-transparent border-0 p-0 cursor-pointer text-left">Política de Privacidade e RGPD (UE 2016/679)</button></li>
-            <li><button type="button" id="open-a11y-footer" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-[#1E6042] underline bg-transparent border-0 p-0 cursor-pointer text-left">Declaração de Acessibilidade (WCAG 2.1 AA)</button></li>
-            <li><a href="https://movimento-seguro.escutismo.pt/reportar-uma-ocorrencia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] text-[#A32224] font-semibold underline">Reportar ocorrência · E:MS ↗</a></li>
-            <li class="py-1 text-xs text-[var(--ink-muted)]">EPD do CNE: <code class="text-[#1E6042] font-semibold">epd@escutismo.pt</code></li>
+            <li><button type="button" id="open-rgpd-footer" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-cne-green-dark underline bg-transparent border-0 p-0 cursor-pointer text-left">Política de Privacidade e RGPD (UE 2016/679)</button></li>
+            <li><button type="button" id="open-a11y-footer" class="inline-flex items-center min-h-[36px] text-[var(--ink-secondary)] hover:text-cne-green-dark underline bg-transparent border-0 p-0 cursor-pointer text-left">Declaração de Acessibilidade (WCAG 2.1 AA)</button></li>
+            <li><a href="https://movimento-seguro.escutismo.pt/reportar-uma-ocorrencia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] text-cla-ink font-semibold underline">Reportar ocorrência · E:MS ↗</a></li>
+            <li class="py-1 text-xs text-[var(--ink-muted)]">EPD do CNE: <code class="text-cne-green-dark font-semibold">epd@escutismo.pt</code></li>
           </ul>
         </div>
       </div>
@@ -555,11 +555,11 @@
     <div class="p-6 sm:p-7">
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-[var(--border-soft)]">
         <div>
-          <p id="dlg-meta" class="text-xs font-bold uppercase tracking-wider text-[#1E6042] m-0"></p>
-          <h2 id="dlg-title" class="font-brand font-extrabold text-xl text-[#13241C] m-0 mt-1"></h2>
+          <p id="dlg-meta" class="text-xs font-bold uppercase tracking-wider text-cne-green-dark m-0"></p>
+          <h2 id="dlg-title" class="font-brand font-extrabold text-xl text-ink m-0 mt-1"></h2>
         </div>
         <form method="dialog">
-          <button type="submit" aria-label="Fechar janela" class="min-w-[40px] min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-white text-[#13241C] font-bold cursor-pointer">✕</button>
+          <button type="submit" aria-label="Fechar janela" class="min-w-[40px] min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-white text-ink font-bold cursor-pointer">✕</button>
         </form>
       </div>
       <div id="dlg-body" class="py-5 text-sm sm:text-base text-[var(--ink-secondary)] space-y-3 leading-relaxed"></div>
@@ -750,7 +750,7 @@
       if (extraAction) {
         const a = document.createElement('a');
         a.href = extraAction.href;
-        a.className = 'btn-press inline-flex items-center min-h-[40px] px-4 py-2 bg-[#1E6042] text-white font-bold text-sm no-underline';
+        a.className = 'btn-press inline-flex items-center min-h-[40px] px-4 py-2 bg-cne-green-dark text-white font-bold text-sm no-underline';
         a.textContent = extraAction.label;
         footer.append(a);
       }
@@ -758,7 +758,7 @@
       form.method = 'dialog';
       const btn = document.createElement('button');
       btn.type = 'submit';
-      btn.className = 'btn-press min-h-[40px] px-4 py-2 border border-[var(--border-strong)] bg-white text-[#13241C] font-semibold text-sm cursor-pointer';
+      btn.className = 'btn-press min-h-[40px] px-4 py-2 border border-[var(--border-strong)] bg-white text-ink font-semibold text-sm cursor-pointer';
       btn.textContent = 'Fechar';
       form.append(btn);
       footer.append(form);
