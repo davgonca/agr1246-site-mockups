@@ -1,0 +1,73 @@
+// Suíte de qualidade: consola limpa, sem overflow, 1 só <h1>, axe, links/âncoras, orçamento de peso.
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { ROOT, PAGES, VIEWPORTS, startServer, launch } from './lib.mjs';
+
+// Orçamento de peso em telemóvel (KB, página + estilos + scripts + imagens).
+const ENFORCE_WEIGHT = false; // passa a true na Tarefa 4 (imagens responsivas)
+const BUDGET_KB = { 'proposta-expedicao': 450, default: 350 };
+
+const { server, base } = await startServer();
+const browser = await launch();
+const failures = [];
+const fail = (page, msg) => { failures.push(`${page}: ${msg}`); console.log(`  ✗ ${msg}`); };
+
+for (const p of PAGES) {
+  console.log(`\n${p}`);
+  for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
+    const ctx = await browser.newContext({ viewport: vp });
+    const page = await ctx.newPage();
+    const errors = []; let bytes = 0;
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));
+    page.on('response', async r => { try { const n = (await r.body()).length; bytes += n; } catch {} });
+    await page.goto(`${base}/${p}.html`, { waitUntil: 'load' });
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 20)); }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForTimeout(300);
+
+    const m = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      h1: document.querySelectorAll('h1').length,
+      noAlt: [...document.images].filter(i => !i.hasAttribute('alt')).length
+    }));
+    const kb = Math.round(bytes / 1024);
+    const ok = [];
+    if (errors.length) fail(p, `${vpName}: erros de consola → ${errors.slice(0, 3).join(' | ')}`); else ok.push('consola');
+    if (m.overflow) fail(p, `${vpName}: overflow horizontal`); else ok.push('overflow');
+    if (m.h1 !== 1) fail(p, `${vpName}: ${m.h1} elementos <h1>`); else ok.push('h1');
+    if (m.noAlt) fail(p, `${vpName}: ${m.noAlt} imagens sem alt`);
+    if (vpName === 'mobile') {
+      const limit = BUDGET_KB[p] ?? BUDGET_KB.default;
+      if (kb > limit) { if (ENFORCE_WEIGHT) fail(p, `mobile: ${kb} KB > orçamento ${limit} KB`); else console.log(`  ! mobile ${kb} KB (orçamento ${limit} KB)`); }
+      else ok.push(`peso ${kb}KB`);
+    }
+    console.log(`  ✓ ${vpName}: ${ok.join(', ')}`);
+
+    if (vpName === 'desktop') {
+      const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const bad = res.violations.filter(v => ['serious', 'critical'].includes(v.impact));
+      if (bad.length) bad.forEach(v => fail(p, `axe ${v.id} (${v.impact}) em ${v.nodes.length} nó(s): ${v.nodes[0].target.join(' ')}`));
+      else console.log(`  ✓ axe: 0 violações graves (${res.violations.length} menores)`);
+    }
+    await ctx.close();
+  }
+
+  // Links locais e âncoras
+  const html = await readFile(join(ROOT, `${p}.html`), 'utf8');
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]));
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+    if (href === '#') continue;
+    if (href.startsWith('#')) { if (!ids.has(href.slice(1))) fail(p, `âncora ${href} sem destino`); continue; }
+    if (/^(https?:|mailto:|tel:|data:)/.test(href)) continue;
+    const file = href.split('#')[0].replace(/^\.\//, '');
+    if (file && !existsSync(join(ROOT, file))) fail(p, `link local partido: ${href}`);
+  }
+}
+await browser.close(); server.close();
+console.log(failures.length ? `\n${failures.length} falha(s)` : '\nTudo OK');
+process.exit(failures.length ? 1 : 0);
