@@ -93,6 +93,11 @@ for (const p of PAGES) {
       else console.log('  ✓ impressão A4 (sem overflow, texto preto, sem botões)');
       await page.emulateMedia({ media: 'screen' });
       await page.setViewportSize(VIEWPORTS.desktop);
+      // A impressão desliga as transições; ao voltar a ecrã as cores transitam. Esperar que acabem,
+      // senão o axe mede cores intermédias (falso positivo de contraste, visto em CI).
+      await page.evaluate(() => Promise.all(document.getAnimations()
+        .filter(a => a.effect && a.effect.getComputedTiming().iterations !== Infinity)
+        .map(a => a.finished.catch(() => {}))));
 
       // Passagem exploratória: clica em todos os controlos visíveis (apanha violações de CSP em código só executado após interação).
       const controls = 'button:visible, [role="tab"]:visible, summary:visible, input[type="checkbox"]:visible';
