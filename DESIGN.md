@@ -1,6 +1,6 @@
 ---
 name: Agrupamento 1246 — CNE 2025 Design System
-version: 1.0.0
+version: 1.1.0
 source: Manual de Identidade CNE v2.4 (Outubro 2025)
 accessibility: WCAG 2.1 AA
 colors:
@@ -12,10 +12,12 @@ colors:
     cne-cream-light: "#FDF7B9"
   sections:
     alcateia-yellow: "#F1CB41"
-    alcateia-ink: "#6E5400"
+    alcateia-ink: "#6A5000"
+    alcateia-icon-ink: "#13241C"
     alcateia-tint: "#FEF9E3"
     expedicao-teal: "#46AD9B"
-    expedicao-ink: "#155D51"
+    expedicao-ink: "#135A4E"
+    expedicao-icon-ink: "#0E2A25"
     expedicao-tint: "#E8F6F3"
     comunidade-navy: "#1E5A75"
     comunidade-tint: "#E8F1F6"
@@ -30,8 +32,8 @@ colors:
     border-strong: "rgba(30, 96, 66, 0.28)"
   text:
     primary: "#13241C"
-    secondary: "#3D5247"
-    muted: "#54695E"
+    secondary: "#3B5045"
+    muted: "#50655A"
     on-dark: "#FFFFFF"
 typography:
   display: "'Brandon Grotesque', 'Avenir Next', 'Century Gothic', system-ui, sans-serif"
@@ -57,52 +59,59 @@ Sistema visual para o **Portal Público (Google Sites · `escutismo.pt`)** e a *
 ## 1. Personalidade Visual
 
 - **Editorial de campo e comunidade:** superfícies limpas em branco-pedra quente (`#F7F9F7` / `#FFFFFF`), verde-floresta profundo (`#1E6042`) como âncora institucional, e cor de secção usada com critério para orientar famílias e animadores sem ruído visual.
-- **Prefixo `+` do Manual CNE:** títulos de grandes blocos usam o sinal `+` (`+ SECÇÕES`, `+ HISTÓRIAS E NOTÍCIAS`, `+ PARA ENCARREGADOS DE EDUCAÇÃO`), ecoando a linguagem *"Ser Mais · + Liberdade · + Orientação"*.
+- **Prefixo `+` do Manual CNE:** títulos de grandes blocos usam o sinal `+` (`+ SECÇÕES`, `+ HISTÓRIAS E NOTÍCIAS`, `+ PARA FAMÍLIAS`), ecoando a linguagem *"Ser Mais · + Liberdade · + Orientação"*.
 - **Padrão geométrico subtil:** marca-d'água de baixa opacidade com os símbolos oficiais CNE (tenda, montanha, chama, bússola, `+`) apenas em faixas de destaque, nunca por baixo de tabelas densas ou texto longo.
 - **Voz humana (Português de Portugal):** direta, calorosa e verdadeira — sem jargão corporativo nem fórmulas genéricas.
 
 ## 2. Regras da Marca e Assinatura Oficial (Manual pp. 9, 13–14, 21)
 
-- **Assinatura oficial do Agrupamento:** Flor-de-Lis minimalista CNE (`#2B966C`) com Cruz Cristã (`#BD242C`) à esquerda; texto em duas linhas à direita (por ser nome longo):
-  - Linha 1–2 (Bold/Black, tracking largo): `AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL`
-  - Sublinha: `CORPO NACIONAL DE ESCUTAS`
-- **Versão negativa (sobre verde escuro `#1E6042` / gradiente):** Flor-de-Lis branca (`#FFFFFF`) com Cruz em amarelo-creme (`#FDF7B9`) ou tudo branco.
-- **Proibições absolutas (p. 21):** nunca misturar a palavra `ESCUTISMO` com `AGR.1246` na mesma assinatura; nunca rodar, distorcer ou alterar proporções/cores da marca; respeitar sempre margem de proteção (`1/3 X` horizontal).
+- **Assinatura oficial do Agrupamento:** Flor-de-Lis minimalista CNE (`#2B966C`) com Cruz Cristã (`#BD242C`) à esquerda (extraída vetorialmente do Manual oficial); texto em duas linhas à direita:
+  - Linha 1–2 (Bold/Black, *tracking* largo): `AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL`
+  - Sublinha exclusiva: `CORPO NACIONAL DE ESCUTAS`
+- **Versão negativa (sobre verde escuro `#1E6042` / gradiente):** Flor-de-Lis branca (`#FFFFFF`) com Cruz em amarelo-creme (`#FDF7B9`).
+- **Proibições absolutas (pág. 21):** nunca misturar a palavra `ESCUTISMO` com `AGR.1246` na mesma assinatura; nunca acrescentar informação extra (como Região, Núcleo ou etiqueta de protótipo) dentro da assinatura — esse contexto deve ficar fora da área de proteção (`1/3 X` horizontal); nunca rodar, distorcer ou alterar proporções da marca.
 
 ## 3. Paleta e Pares de Contraste WCAG 2.1 AA
 
-As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas, mas **em texto pequeno (`< 18px`) e botões** aplicam-se pares verificados para atingir `>= 4.5:1`:
+As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas, aplicando pares verificados para atingir `>= 4.5:1` em texto e `>= 3:1` em elementos gráficos (WCAG 1.4.3 e 1.4.11):
 
 | Uso | Cor Oficial CNE | Regra de Contraste WCAG AA |
 |---|---|---|
-| Botões primários e texto sobre branco | `#1E6042` (Verde Escuro) | `7.4:1` (AAA) com texto branco `#FFFFFF` |
-| Acentos, ícones, bordas e gradientes | `#2B966C` (Verde CNE) | `3.6:1` sobre branco → usar apenas em ícones, títulos grandes (`>= 24px`) ou com texto escuro `#13241C` |
-| I Secção — Alcateia (Lobitos) | `#F1CB41` (Amarelo) | Nunca texto branco em cima; usar `#13241C` sobre `#F1CB41`, ou texto `#6E5400` sobre `#FEF9E3` |
-| II Secção — Expedição (Exploradores) | `#46AD9B` (Verde-Água) | Usar `#0F2D27` sobre `#46AD9B`, ou texto `#155D51` sobre `#E8F6F3` |
-| III Secção — Comunidade (Pioneiros) | `#1E5A75` (Azul-Marinho) | `7.6:1` (AAA) com texto branco `#FFFFFF` |
-| IV Secção — Clã (Caminheiros) | `#DB3E3F` (Vermelho-Coral) | Usar `#BD242C` (`6.0:1`) ou `#A32224` para texto pequeno/botões com texto branco |
+| Botões primários e texto sobre branco (incl. sublinha do cabeçalho) | `#1E6042` (Verde Escuro) | `7.48:1` (AAA) com texto branco `#FFFFFF` |
+| Acentos, Flor-de-Lis e gradientes | `#2B966C` (Verde CNE) | `3.70:1` sobre branco → usar na marca gráfica, títulos grandes (`>= 24px`) ou bordas, nunca em texto pequeno |
+| I Secção — Alcateia (Lobitos · Covil) | `#F1CB41` (Amarelo) | Caixa de ícone `#F1CB41` com traço `#13241C` (`11.1:1`), ou texto `#6A5000` sobre `#FEF9E3` (`7.20:1`) |
+| II Secção — Expedição (Exploradores · Base) | `#46AD9B` (Verde-Água) | Caixa de ícone `#46AD9B` com traço `#0E2A25` (`6.2:1`), ou texto `#135A4E` sobre `#E8F6F3` (`7.27:1`) |
+| III Secção — Comunidade (Pioneiros · Abrigo) | `#1E5A75` (Azul-Marinho) | `7.57:1` (AAA) com texto branco `#FFFFFF`; `6.61:1` sobre `#E8F1F6` |
+| IV Secção — Clã (Caminheiros · Clã) | `#DB3E3F` (Vermelho-Coral) | Ícone `#BD242C`/`#DB3E3F` (`>= 3.85:1` sobre `#FDECEC`); texto `#A32224` sobre `#FDECEC` (`6.54:1`) |
 
 ## 4. Tipografia e Acessibilidade
 
 - **Hierarquia:** um único `<h1>` por ecrã, sequência lógica `<h1> → <h2> → <h3>`, sem saltar níveis.
-- **Fonte:** o Manual define *Brandon Grotesque* (comercial). Na web usa-se `'Brandon Grotesque'` quando licenciada, com *fallback* geométrico limpo (`'Avenir Next', 'Century Gothic', system-ui`) e tracking generoso nos títulos de marca (`0.14em–0.18em`).
+- **Fonte:** o Manual define *Brandon Grotesque* (comercial). Na web usa-se `'Brandon Grotesque'` quando licenciada, com *fallback* geométrico limpo (`'Avenir Next', 'Century Gothic', system-ui`), *tracking* generoso nos títulos de marca (`0.14em–0.18em`) e tamanho mínimo absoluto de `12px` (`text-xs`) em todo o DOM.
 - **Interação acessível:**
-  - Link `Saltar para o conteúdo` no topo de cada página.
+  - Ligação `Saltar para o conteúdo` no topo de cada página.
   - Foco visível de alto contraste (`:focus-visible` com `outline: 3px solid` + `outline-offset: 2px`).
-  - Alvos tácteis mínimos de `40×40px` (acima do mínimo WCAG `24×24px`).
-  - Indicadores de estado nunca dependem só da cor (separadores ativos levam sublinhado em `border-block-end`; estados de presença levam rótulo explícito + ícone).
+  - Alvos tácteis confortáveis (`>= 36px–40px`, nunca abaixo do mínimo WCAG `24×24px`).
+  - Indicadores de estado nunca dependem só da cor (separadores ativos levam sublinhado/barra em `border`; estados de presença levam rótulo explícito + ícone).
+  - Separadores (`role="tab"`) com `tabindex="0"` no ativo e `tabindex="-1"` nos inativos desde o HTML inicial.
   - Suporte para `prefers-reduced-motion: reduce` e `forced-colors: active`.
 
-## 5. Fotografia e RGPD (Normas CNE)
+## 5. Pedagogia CNE, Fotografia e RGPD
 
-- Fotografias de atividades publicadas **sempre depois** da atividade, nunca em tempo real.
-- Preferir enquadramentos abertos, de costas ou focados na ação e na paisagem, **sem identificação nominal de menores**.
-- Autorização de participação e autorização de imagem geridas separadamente na Área de Gestão.
-- **Minimização:** zero dados clínicos (Art. 9.º) ou registos criminais (Art. 10.º) na plataforma — esses mantêm-se exclusivamente no SIIE.
+- **Sistema de Progresso Pessoal (4 etapas por secção):**
+  - **I Secção (Alcateia):** *Pata-Tenra → Lobo Valente → Lobo Cortês → Lobo Amigo*
+  - **II Secção (Expedição):** *Apelo → Aliança → Rumo → Descoberta*
+  - **III Secção (Comunidade):** *Desprendimento → Conhecimento → Vontade → Construção*
+  - **IV Secção (Clã):** *Caminho → Comunidade → Serviço → Partida*
+  - **Validação:** os trilhos das 6 Áreas de Desenvolvimento (*FACEIS*) são validados em reunião de Bando / Patrulha / Equipa / Tribo, e a etapa é validada em Conselho de Guias, com acompanhamento da Equipa de Animação.
+- **Fotografia e RGPD (Normas CNE):**
+  - Fotografias publicadas **sempre depois** da atividade, nunca em tempo real, preferindo enquadramentos abertos ou de costas, **sem identificação nominal de menores**.
+  - Autorização de participação e autorização de imagem geridas separadamente.
+  - **Minimização:** zero dados clínicos (Art. 9.º) ou registos criminais (Art. 10.º) na plataforma — esses mantêm-se exclusivamente no **SIIE**.
 
 ## 6. Mapeamento para a Abordagem 1 (`escutismo.pt`)
 
 | Superfície | Tecnologia | O que controlamos |
 |---|---|---|
-| **Portal Público** | Google Sites (`escutismo.pt`) | Tema com cores oficiais `#1E6042`/`#2B966C`, cabeçalhos com banners `AGR.1246` em alta resolução, blocos HTML embebidos acessíveis (cartões das secções, notícias, FAQ), Google Calendar público nativo e páginas geríveis por qualquer dirigente. |
-| **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado (`XFrameOptionsMode.DENY` contra *clickjacking*), autenticação `@escutismo.pt`, RBAC server-side por secção sobre Sheets na Drive Partilhada e sincronização direta com Google Calendar. |
+| **Portal Público** | Google Sites (`escutismo.pt`) | Tema com cores oficiais `#1E6042`/`#2B966C`, cabeçalhos com banners `AGR.1246`, páginas e Google Calendar público nativos do Google Sites, mais blocos HTML autónomos acessíveis para secções interativas e cartões. |
+| **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado com `HtmlService.XFrameOptionsMode.DEFAULT` (bloqueio nativo de `iframe` contra *clickjacking*), acesso exclusivo a dirigentes e animadores `@escutismo.pt` (auxiliares não acedem), controlo de acesso no servidor por secção sobre Sheets na Drive Partilhada, proteção anti-*Formula Injection* e sincronização com Google Calendar. |
