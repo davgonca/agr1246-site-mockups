@@ -39,7 +39,7 @@ Chave composta (`atividade_id`, `elemento_id`).
 ### `Progresso_Trilhos`
 `elemento_id` · `area` (`Físico` · `Afetivo` · `Carácter` · `Espiritual` · `Intelectual` · `Social`) · `titulo` · `estado` (`Por iniciar` → `Negociado` → `Validado`) · `validado_em`
 
-Seis áreas por elemento (FACEIS). A etapa só avança por decisão em Conselho de Guias, registada na auditoria.
+Seis áreas por elemento (FACEIS). A maquete só mostra o estado de cada trilho. O avanço de etapa (decisão em Conselho de Guias) **não está prototipado**; proposta: registá-lo na auditoria como ação própria.
 
 ### `Especialidades`
 `id` · `elemento_id` · `nome` · `area` · `estado` (`Em preparação` → `Em avaliação` → `Concluída` → `Insígnia entregue`)
@@ -52,7 +52,7 @@ Só passa a `Publicado` com os **três** controlos E:MS verdadeiros.
 ### `Auditoria` (só acrescenta)
 `timestamp` · `ator` (email) · `acao` · `seccao` · `alvo`
 
-Ações usadas nas maquetes: `CALENDARIO_SYNC`, `PROGRESSO_VALIDAR`, `PRESENCA_GUARDAR`, `ESPECIALIDADE_REGISTADA`, `RGPD_SIMULACAO_EXPORT`. A acrescentar: `JORNAL_APROVAR`, `JORNAL_DEVOLVER`, `ACESSO_REVOGAR`, `LOGIN_NEGADO`.
+Ações registadas pela maquete: `ATIVIDADE_CRIADA`, `PRESENCA_ATUALIZADA`, `PROGRESSO_TRILHO`, `ESPECIALIDADE_REGISTADA`, `ESPECIALIDADE_ESTADO`, `JORNAL_APROVADO`, `JORNAL_DEVOLVIDO`, `RGPD_SIMULACAO_EXPORT`. A maquete mostra ainda entradas de exemplo com `CALENDARIO_SYNC` e `PROGRESSO_VALIDAR`, que devem ser harmonizadas com `ATIVIDADE_CRIADA` e `PROGRESSO_TRILHO`. **Propostas (não prototipadas):** `ACESSO_REVOGAR`, `LOGIN_NEGADO`.
 
 ## Pontos a decidir pela Direção
 - **Horários por secção:** as propostas mostram horas diferentes para a mesma secção (por exemplo, Comunidade às 18h00 numa e às 18h30 noutra). Confirmar os horários reais; passarão a viver numa folha `Config`.

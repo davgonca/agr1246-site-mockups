@@ -13,22 +13,22 @@
 Auxiliares e Pioneiros **não têm conta** na Área de Gestão. Os Pioneiros escrevem o Jornal em Google Docs partilhados.
 
 ## Operações
-Legenda: ✔ permitido · ◐ só na própria secção (`ambito`) · ✘ negado.
+Legenda: ✔ permitido · ◐ só na própria secção (`ambito`) · ✘ negado · *(proposta)* = não está prototipado, é recomendação para a versão final.
 
 | Operação | Direção | Animador / Chefe de Unidade |
 |---|---|---|
 | Ver visão geral e KPIs | ✔ (filtrável por secção) | ◐ |
 | Ver lista de elementos e consentimentos | ✔ | ◐ |
-| Criar/editar atividade | ✔ | ◐ |
-| Sincronizar atividade pública com o Calendar | ✔ | ◐ |
+| Criar atividade (se pública, sincroniza com o Calendar) | ✔ | ◐ |
 | Registar presenças | ✔ | ◐ |
-| Validar trilhos e etapas | ✔ | ◐ |
-| Registar especialidade | ✔ | ◐ |
-| Rever e publicar artigo do Jornal | ✔ | só se `revisor_jornal` (Comunidade) |
+| Alterar o estado de um trilho (Por iniciar → Negociado → Validado) | ✔ | ◐ |
+| Registar especialidade e mudar o seu estado | ✔ | ◐ |
+| Rever, aprovar ou devolver artigo do Jornal | ✔ | só se `revisor_jornal` (Comunidade) |
 | Ver registo de auditoria | ✔ (todo) | ◐ (entradas da secção e `todas`) |
 | Exportar dados de um elemento (Arts. 15.º/20.º) | ✔ | ✘ |
 | Abrir protocolo de incidente (Art. 33.º, 72 h) | ✔ | ✘ |
-| Gerir utilizadores (ativar/revogar) | ✔ | ✘ |
+| Editar ou cancelar atividade *(proposta)* | ✔ | ◐ |
+| Gerir utilizadores: ativar/revogar *(proposta)* | ✔ | ✘ |
 | Ler/gravar dados clínicos | ✘ (nunca; só no SIIE) | ✘ |
 
 ## Regras transversais
