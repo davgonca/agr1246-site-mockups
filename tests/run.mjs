@@ -6,7 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { ROOT, PAGES, VIEWPORTS, startServer, launch } from './lib.mjs';
 
 // Orçamento de peso em telemóvel (KB, página + estilos + scripts + imagens).
-const ENFORCE_WEIGHT = false; // passa a true na Tarefa 4 (imagens responsivas)
+const ENFORCE_WEIGHT = true;
 const BUDGET_KB = { 'proposta-expedicao': 450, default: 350 };
 
 const { server, base } = await startServer();
