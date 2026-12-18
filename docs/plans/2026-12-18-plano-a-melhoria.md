@@ -70,3 +70,10 @@
 ## Autoverificação do plano
 - Cobertura dos 6 passos do Plano A: passo 1 (decisão) fica para a Direção; 2→T1–T3, 3→T4, 4→T3+T5, 5→T1+T6, 6→T7.
 - Nomes consistentes: `js/agr-data.js`, `tokens.css`, `print.css`, `tests/run.mjs`, `tests/visual.mjs`.
+
+## Resultado e desvios (preenchido no fim da execução)
+- **Concluídas:** T1–T7. Regressão visual a 0,000 % após tokens e extração de scripts/estilos; diferenças só nas tarefas que mudam o aspeto de propósito (fotografias responsivas e aviso de maquete).
+- **Peso em telemóvel:** Expedição 767 → 311 KB; portal 358 → 177 KB; Caderno 334 → 154 KB.
+- **Desvio — `aria-live`:** não foi acrescentado aos painéis de separadores (os separadores já anunciam a seleção; uma região viva tornaria a leitura repetitiva). Foi acrescentado o anúncio do filtro de secção na Área de Gestão. O Caderno e a Expedição já tinham regiões vivas.
+- **Desvio — classes de cor:** em vez de manter `bg-[#1E6042]`, as classes foram renomeadas para nomes semânticos (`bg-cne-green-dark`), para que a cor fique num só sítio.
+- **Por decidir pela Direção:** escolha da opção final (passo 1) e horários reais por secção (as propostas divergem entre si).
