@@ -58,6 +58,42 @@ for (const p of PAGES) {
         if (sel !== 'true') fail(p, 'separador não ativa ao clicar (JS externo não está a correr?)');
         else console.log('  ✓ separadores respondem ao clique');
       }
+      // Teclado dos separadores (WAI-ARIA): setas, Home, End e tabindex "roving".
+      const tablists = await page.locator('[role="tablist"]:visible').count();
+      for (let t = 0; t < tablists; t++) {
+        const tl = page.locator('[role="tablist"]:visible').nth(t);
+        const tabEls = tl.locator('[role="tab"]:visible');
+        const n = await tabEls.count();
+        if (n < 2) continue;
+        await tabEls.first().focus();
+        await page.keyboard.press('ArrowRight');
+        const afterRight = await page.evaluate(() => document.activeElement?.getAttribute('aria-selected'));
+        await page.keyboard.press('End');
+        const lastOk = await tabEls.nth(n - 1).evaluate(e => e === document.activeElement);
+        await page.keyboard.press('Home');
+        const firstOk = await tabEls.first().evaluate(e => e === document.activeElement);
+        const stops = await tl.locator('[role="tab"]:not([tabindex="-1"])').count();
+        if (afterRight !== 'true') fail(p, `separadores #${t + 1}: ArrowRight não ativa o seguinte`);
+        else if (!lastOk || !firstOk) fail(p, `separadores #${t + 1}: Home/End não movem o foco`);
+        else if (stops !== 1) fail(p, `separadores #${t + 1}: ${stops} separadores na ordem de tabulação (esperado 1)`);
+        else console.log(`  ✓ teclado dos separadores #${t + 1} (setas, Home, End, tabindex)`);
+      }
+      // Impressão: A4, sem overflow, texto preto, controlos escondidos.
+      await page.setViewportSize({ width: 794, height: 1123 });
+      await page.emulateMedia({ media: 'print' });
+      const pr = await page.evaluate(() => {
+        const h1 = document.querySelector('h1');
+        const btn = [...document.querySelectorAll('button')].find(b => getComputedStyle(b).display !== 'none');
+        return { overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+                 color: h1 ? getComputedStyle(h1).color : null, visibleButton: !!btn };
+      });
+      if (pr.overflow) fail(p, 'impressão: overflow horizontal em A4');
+      else if (pr.color !== 'rgb(0, 0, 0)') fail(p, `impressão: <h1> com cor ${pr.color} (esperado preto)`);
+      else if (pr.visibleButton) fail(p, 'impressão: há botões visíveis');
+      else console.log('  ✓ impressão A4 (sem overflow, texto preto, sem botões)');
+      await page.emulateMedia({ media: 'screen' });
+      await page.setViewportSize(VIEWPORTS.desktop);
+
       // Passagem exploratória: clica em todos os controlos visíveis (apanha violações de CSP em código só executado após interação).
       const controls = 'button:visible, [role="tab"]:visible, summary:visible, input[type="checkbox"]:visible';
       const total = Math.min(await page.locator(controls).count(), 80);

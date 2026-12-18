@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./css/proposta-caderno.css">
+  <link rel="stylesheet" href="./print.css" media="print">
 </head>
 <body>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
@@ -177,25 +178,25 @@
 
       <!-- 4 Separadores por Idade -->
       <div role="tablist" aria-label="Escolher secção do Agrupamento 1246 pela idade" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <button type="button" role="tab" id="tab-alcateia" aria-selected="true" aria-controls="panel-seccao" data-sec="alcateia" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-alcateia-deep">
+        <button type="button" role="tab" id="tab-alcateia" aria-selected="true" tabindex="0" aria-controls="panel-seccao" data-sec="alcateia" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-alcateia-deep">
           <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-alcateia-ink bg-alcateia-tint border border-alcateia px-2.5 py-0.5 rounded-full">6 – 10 anos</span>
           <span class="block font-brand font-extrabold text-xl text-ink mt-2.5">I · Alcateia</span>
           <span class="block text-sm text-[var(--ink-secondary)] mt-0.5">Lobitos · Covil</span>
         </button>
 
-        <button type="button" role="tab" id="tab-expedicao" aria-selected="false" aria-controls="panel-seccao" data-sec="expedicao" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-expedicao-ink">
+        <button type="button" role="tab" id="tab-expedicao" aria-selected="false" tabindex="-1" aria-controls="panel-seccao" data-sec="expedicao" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-expedicao-ink">
           <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-expedicao-ink bg-expedicao-tint border border-expedicao px-2.5 py-0.5 rounded-full">10 – 14 anos</span>
           <span class="block font-brand font-extrabold text-xl text-ink mt-2.5">II · Expedição</span>
           <span class="block text-sm text-[var(--ink-secondary)] mt-0.5">Exploradores · Base</span>
         </button>
 
-        <button type="button" role="tab" id="tab-comunidade" aria-selected="false" aria-controls="panel-seccao" data-sec="comunidade" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-comunidade">
+        <button type="button" role="tab" id="tab-comunidade" aria-selected="false" tabindex="-1" aria-controls="panel-seccao" data-sec="comunidade" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-comunidade">
           <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-comunidade bg-comunidade-tint border border-comunidade/45 px-2.5 py-0.5 rounded-full">14 – 18 anos</span>
           <span class="block font-brand font-extrabold text-xl text-ink mt-2.5">III · Comunidade</span>
           <span class="block text-sm text-[var(--ink-secondary)] mt-0.5">Pioneiros · Abrigo</span>
         </button>
 
-        <button type="button" role="tab" id="tab-cla" aria-selected="false" aria-controls="panel-seccao" data-sec="cla" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-cla-ink">
+        <button type="button" role="tab" id="tab-cla" aria-selected="false" tabindex="-1" aria-controls="panel-seccao" data-sec="cla" class="age-tab btn-press text-left p-4 sm:p-5 rounded-2xl cursor-pointer tab-accent-cla-ink">
           <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-cla-ink bg-cla-tint border border-cla/55 px-2.5 py-0.5 rounded-full">18 – 22 anos</span>
           <span class="block font-brand font-extrabold text-xl text-ink mt-2.5">IV · Clã</span>
           <span class="block text-sm text-[var(--ink-secondary)] mt-0.5">Caminheiros · Clã</span>

@@ -168,6 +168,7 @@ function renderSection(key) {
   tabs.forEach((t) => {
     const active = t.dataset.sec === key;
     t.setAttribute('aria-selected', String(active));
+    t.setAttribute('tabindex', active ? '0' : '-1');
     if (active) panelSec.setAttribute('aria-labelledby', t.id);
   });
   secBadge.textContent = s.badge;
@@ -200,6 +201,8 @@ tabs.forEach((tab) => {
     let next = -1;
     if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
     if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = tabs.length - 1;
     if (next >= 0) {
       e.preventDefault();
       tabs[next].focus();

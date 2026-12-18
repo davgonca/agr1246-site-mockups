@@ -807,6 +807,7 @@ document.getElementById('role-switcher').addEventListener('change', e => {
 
 document.getElementById('section-filter').addEventListener('change', e => {
   state.sectionFilter = e.target.value;
+  showToast(`A mostrar: ${e.target.selectedOptions[0].textContent}`);
   renderAll();
 });
 

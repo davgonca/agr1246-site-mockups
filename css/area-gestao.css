@@ -199,3 +199,24 @@ dialog::backdrop {
     border: 1px solid CanvasText !important;
   }
 }
+
+/* Aviso de maquete (pré-visualização sem segurança real) */
+.maquete-banner {
+  background: var(--cne-cream);
+  color: var(--ink);
+  border-bottom: 2px solid var(--alcateia);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.maquete-nota {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--alcateia);
+  background: var(--alcateia-tint);
+  color: var(--alcateia-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 0 6px 6px 0;
+}
