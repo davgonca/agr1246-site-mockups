@@ -75,48 +75,118 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-    <!-- Dois Protótipos Principais -->
-    <section aria-label="Protótipos disponíveis" class="grid md:grid-cols-2 gap-6">
-      <!-- Portal Público -->
-      <article class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+    <!-- 4 Propostas Visuais do Portal Público -->
+    <section aria-labelledby="propostas-portal-heading" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#E7F4EE] text-[#1E6042]">Protótipo 1 · Público</span>
-            <span class="text-xs font-mono text-[var(--ink-secondary)]">Google Sites · escutismo.pt</span>
-          </div>
-          <h2 class="font-brand font-extrabold text-2xl text-[#13241C] m-0">Portal Público para Famílias</h2>
-          <p class="text-sm text-[var(--ink-secondary)] mt-2.5 mb-4">
-            A casa pública do Agrupamento 1246 para encarregados de educação e comunidade: identidade CNE 2025, as 4 secções, histórias e notícias, guia prático para famílias, calendário público e política RGPD.
-          </p>
-          <ul class="text-xs text-[var(--ink-secondary)] space-y-1.5 pl-4 m-0 mb-6">
-            <li>Alternar vista <strong>Computador / Telemóvel</strong> na barra de topo</li>
-            <li>Ativar <strong>Notas Google Sites / RGPD</strong> para ver o mapeamento técnico</li>
-            <li>Clicar nas 4 secções, filtrar histórias e abrir os diálogos de leitura e RGPD</li>
-          </ul>
+          <h2 id="propostas-portal-heading" class="font-brand font-extrabold text-xl sm:text-2xl text-[#13241C] m-0">
+            <span class="text-[#2B966C]" aria-hidden="true">+</span> 4 Propostas Visuais para o Portal Público
+          </h2>
+          <p class="text-sm text-[var(--ink-secondary)] m-0 mt-1">Todas seguem a identidade CNE 2025, incluem o Jornal dos Pioneiros, Redes Sociais, Ferramentas CNE, RGPD e WCAG 2.1 AA.</p>
         </div>
-        <a href="./portal-publico.html" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline shadow-sm">
-          Abrir Portal Público <span aria-hidden="true">→</span>
-        </a>
-      </article>
+      </div>
 
-      <!-- Área de Gestão -->
-      <article class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#E8F1F6] text-[#1E5A75]">Protótipo 2 · Animadores</span>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Proposta 1: Editorial Base (Atual) -->
+        <article class="rounded-2xl bg-white border-2 border-[#1E6042]/30 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#E7F4EE] text-[#1E6042]">Proposta 1 · Base Atual</span>
+              <span class="text-xs font-mono text-[var(--ink-secondary)]">Editorial Google Sites</span>
+            </div>
+            <h3 class="font-brand font-extrabold text-xl text-[#13241C] m-0">Editorial CNE 2025 (Original)</h3>
+            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
+              Estrutura pensada de raiz para o Google Sites: barra de contexto, 4 secções interativas, Jornal da Comunidade, histórias com filtros, guia prático para famílias e calendário.
+            </p>
+            <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
+              <li>Simulador Computador / Telemóvel e Notas Google Sites / RGPD</li>
+              <li>Mais direta de montar e manter no Google Sites nativo</li>
+            </ul>
+          </div>
+          <a href="./portal-publico.html" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline shadow-sm">
+            Abrir Proposta 1 (Editorial) <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Proposta 2: Campo (Camping Website) -->
+        <article class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#FEF9E3] text-[#6A5000]">Proposta 2 · Nova</span>
+              <span class="text-xs font-mono text-[var(--ink-secondary)]">Ref.: Camping Website</span>
+            </div>
+            <h3 class="font-brand font-extrabold text-xl text-[#13241C] m-0">Campo &amp; Ar Livre (Ilustração)</h3>
+            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
+              Abertura leve sobre céu de bruma CNE com ilustração vetorial em camadas (montanha, pinhal e tenda amarela/vermelha CNE), tipografia editorial e acordeão nativo para famílias.
+            </p>
+            <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
+              <li>Forte identidade de acampamento sem depender de fotografia no topo</li>
+              <li>Transição suave para faixa factual escura e 4 secções interativas</li>
+            </ul>
+          </div>
+          <a href="./proposta-campo.html" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline shadow-sm">
+            Abrir Proposta 2 (Campo) <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Proposta 3: Expedição (Travel Website) -->
+        <article class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#E8F6F3] text-[#135A4E]">Proposta 3 · Nova</span>
+              <span class="text-xs font-mono text-[var(--ink-secondary)]">Ref.: Travel Website</span>
+            </div>
+            <h3 class="font-brand font-extrabold text-xl text-[#13241C] m-0">Expedição Fotográfica &amp; Carrossel</h3>
+            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
+              Hero fotográfico a ecrã completo com cartão flutuante do Jornal dos Pioneiros, colagens editoriais assimétricas, carrossel scroll-snap acessível das 4 secções e faixa de ferramentas CNE.
+            </p>
+            <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
+              <li>Máximo impacto visual com fotografias reais de atividades (pós-atividade)</li>
+              <li>Carrossel horizontal nativo navegável por toque e teclado</li>
+            </ul>
+          </div>
+          <a href="./proposta-expedicao.html" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline shadow-sm">
+            Abrir Proposta 3 (Expedição) <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Proposta 4: Institucional (IT Company Website) -->
+        <article class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#E8F1F6] text-[#1E5A75]">Proposta 4 · Nova</span>
+              <span class="text-xs font-mono text-[var(--ink-secondary)]">Ref.: IT Company Website</span>
+            </div>
+            <h3 class="font-brand font-extrabold text-xl text-[#13241C] m-0">Institucional Comunitário &amp; Ondas</h3>
+            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
+              Hero centrado com ondas translúcidas animadas, títulos com cantoneiras CNE, cartões de secção com medalhões, faixa escura de indicadores, contactos sem mapas de rastreio e FAQ com sinal <code>+</code>.
+            </p>
+            <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
+              <li>Leitura muito estruturada para encarregados de educação e parceiros</li>
+              <li>Secção dedicada de contactos institucionais e ecossistema CNE</li>
+            </ul>
+          </div>
+          <a href="./proposta-institucional.html" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline shadow-sm">
+            Abrir Proposta 4 (Institucional) <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Área de Gestão (Comum a Todas as Propostas) -->
+    <section aria-label="Área de Gestão de Animadores">
+      <article class="rounded-2xl bg-white border-2 border-[#1E5A75]/30 p-6 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#E8F1F6] text-[#1E5A75]">Comum a todas as propostas · Animadores</span>
             <span class="text-xs font-mono text-[var(--ink-secondary)]">Apps Script · @escutismo.pt</span>
           </div>
           <h2 class="font-brand font-extrabold text-2xl text-[#13241C] m-0">Área de Gestão de Animadores</h2>
-          <p class="text-sm text-[var(--ink-secondary)] mt-2.5 mb-4">
-            Ferramenta interna segura exclusiva a dirigentes e animadores com conta <code>@escutismo.pt</code>: calendário por secção, presenças em 1 clique, sistema de progresso CNE (6 áreas), especialidades e auditoria RGPD.
+          <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-0">
+            Exclusiva a dirigentes e animadores com conta <code>@escutismo.pt</code> (auxiliares não acedem): calendário por secção, presenças em 1 clique, Sistema de Progresso CNE (4 etapas e FACEIS), especialidades, fila editorial do <strong>Jornal dos Pioneiros</strong> (Docs → E:MS), painel de ferramentas CNE (SIIE, SIIC, GeoScouts, E:MS, Escutismo.pt) e auditoria RGPD.
           </p>
-          <ul class="text-xs text-[var(--ink-secondary)] space-y-1.5 pl-4 m-0 mb-6">
-            <li>Mudar o <strong>Simulador de perfil de acesso</strong> no topo (Direção vs. Secção)</li>
-            <li>Criar uma atividade nova e marcar presenças em 1 clique</li>
-            <li>Validar trilhos de progresso, avançar especialidades e ver o <strong>Registo de Auditoria</strong></li>
-          </ul>
         </div>
-        <a href="./area-gestao.html" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#1E5A75] hover:bg-[#15445A] text-white font-bold text-sm no-underline shadow-sm">
+        <a href="./area-gestao.html" class="btn-press shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#1E5A75] hover:bg-[#15445A] text-white font-bold text-sm no-underline shadow-sm">
           Abrir Área de Gestão <span aria-hidden="true">→</span>
         </a>
       </article>
@@ -130,15 +200,15 @@
       <div class="grid sm:grid-cols-3 gap-4 text-sm text-[var(--ink-secondary)]">
         <div>
           <p class="font-bold text-[#13241C] m-0">Identidade CNE 2025</p>
-          <p class="m-0 mt-1 text-xs">Assinatura oficial <code>AGR.1246</code>, cores e ícones das 4 secções do Manual v2.4 (Outubro 2025) e contraste WCAG 2.1 AA.</p>
+          <p class="m-0 mt-1 text-xs">Assinatura oficial <code>AGR.1246</code>, cores das 4 secções do Manual v2.4 (Outubro 2025), 4 etapas oficiais e contraste WCAG 2.1 AA em todas as propostas.</p>
         </div>
         <div>
-          <p class="font-bold text-[#13241C] m-0">RGPD &amp; OWASP de raiz</p>
-          <p class="m-0 mt-1 text-xs">Tudo dentro de <code>escutismo.pt</code>, zero dados clínicos (ficam no SIIE), acesso exclusivo a animadores <code>@escutismo.pt</code> e isolamento por secção.</p>
+          <p class="font-bold text-[#13241C] m-0">RGPD, OWASP &amp; E:MS de raiz</p>
+          <p class="m-0 mt-1 text-xs">Tudo dentro de <code>escutismo.pt</code>, zero dados clínicos (ficam no SIIE), Jornal dos Pioneiros via Google Docs com revisão E:MS e acesso exclusivo a animadores.</p>
         </div>
         <div>
           <p class="font-bold text-[#13241C] m-0">Privacidade desta pré-visualização</p>
-          <p class="m-0 mt-1 text-xs">Zero dados reais · página marcada como <code>noindex</code> · para remover assim que a Direção aprovar a versão final.</p>
+          <p class="m-0 mt-1 text-xs">Zero dados reais · páginas marcadas como <code>noindex</code> · para remover assim que a Direção escolher a direção visual final.</p>
         </div>
       </div>
     </section>

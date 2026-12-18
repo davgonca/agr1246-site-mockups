@@ -1,6 +1,6 @@
 ---
 name: Agrupamento 1246 — CNE 2025 Design System
-version: 1.2.0
+version: 1.3.0
 source: Manual de Identidade CNE v2.4 (Outubro 2025)
 accessibility: WCAG 2.1 AA
 colors:
@@ -125,3 +125,12 @@ As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas,
 |---|---|---|
 | **Portal Público** | Google Sites (`escutismo.pt`) | Tema com cores oficiais `#1E6042`/`#2B966C`, cabeçalhos com banners `AGR.1246`, Jornal da Comunidade dos Pioneiros, páginas e Google Calendar público nativos do Google Sites, mais blocos HTML autónomos acessíveis para secções interativas e cartões. |
 | **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado com `HtmlService.XFrameOptionsMode.DEFAULT` (bloqueio nativo de `iframe` contra *clickjacking*), acesso exclusivo a dirigentes e animadores `@escutismo.pt` (auxiliares não acedem), controlo de acesso no servidor por secção sobre Sheets na Drive Partilhada, fila editorial do Jornal dos Pioneiros (Docs → E:MS → Portal), proteção anti-*Formula Injection* e sincronização com Google Calendar. |
+
+## 8. Propostas Visuais em Avaliação (Galeria da Direção)
+
+Todas as 4 propostas partilham integralmente a mesma identidade CNE 2025, regras de privacidade RGPD/E:MS e a mesma Área de Gestão (`area-gestao.html`):
+
+1. **Proposta 1 — Editorial Base (`portal-publico.html`):** estrutura direta para Google Sites com alternador Computador/Telemóvel e notas técnicas.
+2. **Proposta 2 — Campo & Ar Livre (`proposta-campo.html`):** inspirada em `bedimcode/responsive-camping-website`, com abertura ilustrada em camadas (montanha, pinhal e tenda CNE) sobre céu de bruma.
+3. **Proposta 3 — Expedição Fotográfica (`proposta-expedicao.html`):** inspirada em `bedimcode/responsive-travel-website`, com hero fotográfico imersivo, colagens assimétricas e carrossel scroll-snap acessível das 4 secções.
+4. **Proposta 4 — Institucional Comunitário (`proposta-institucional.html`):** inspirada em `Priyansh42/IT-Company-Website`, com ondas animadas no hero, títulos em cantoneira CNE, cartões de secção em grelha e FAQ nativo com sinal `+`.
