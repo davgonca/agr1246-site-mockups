@@ -1,6 +1,6 @@
 ---
 name: Agrupamento 1246 — CNE 2025 Design System
-version: 1.4.0
+version: 1.5.0
 source: Manual de Identidade CNE v2.4 (Outubro 2025)
 accessibility: WCAG 2.1 AA
 colors:
@@ -73,6 +73,8 @@ Sistema visual para o **Portal Público (Google Sites · `escutismo.pt`)** e a *
 
 ## 3. Paleta e Pares de Contraste WCAG 2.1 AA
 
+> **Implementação:** todas as cores existem como variáveis em `tokens.css` (`--cne-green-dark`, `--alcateia`, `--expedicao-ink`, …) e como classes semânticas (`bg-cne-green-dark`, `text-alcateia-ink`). Não usar hex nas páginas.
+
 As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas, aplicando pares verificados para atingir `>= 4.5:1` em texto e `>= 3:1` em elementos gráficos (WCAG 1.4.3 e 1.4.11):
 
 | Uso | Cor Oficial CNE | Regra de Contraste WCAG AA |
@@ -95,6 +97,8 @@ As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas,
   - Indicadores de estado nunca dependem só da cor (separadores ativos levam sublinhado/barra em `border`; estados de presença levam rótulo explícito + ícone).
   - Separadores (`role="tab"`) com `tabindex="0"` no ativo e `tabindex="-1"` nos inativos desde o HTML inicial.
   - Suporte para `prefers-reduced-motion: reduce` e `forced-colors: active`.
+  - Teclado dos separadores (WAI-ARIA): setas, `Home`, `End` e `tabindex` único (verificado em `npm test`).
+  - Impressão (`print.css`): papel branco, texto preto, URLs visíveis, sem decoração.
 
 ## 5. Pedagogia CNE, Fotografia e RGPD
 

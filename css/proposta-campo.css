@@ -1,0 +1,164 @@
+:root {
+  --cne-dark: var(--cne-green-dark);
+  --cne-dark-hover: var(--green-deep);
+  --cne-primary: var(--cne-green);
+  --cne-soft: var(--cne-green-soft);
+  --cne-mist: var(--green-line-2);
+  --cne-red: var(--cne-red-cross);
+  --ink-primary: var(--ink);
+  --ink-secondary: var(--ink-2);
+  --ink-muted: var(--muted);
+  --border-soft: rgba(30, 96, 66, 0.14);
+  --border-strong: rgba(30, 96, 66, 0.28);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html {
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--ink-primary);
+  background: var(--canvas);
+  scroll-behavior: smooth;
+}
+body { margin: 0; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.font-brand { font-family: 'Brandon Grotesque', 'Avenir Next', 'Century Gothic', system-ui, sans-serif; }
+.font-editorial { font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif; }
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 16px;
+  z-index: 100;
+  background: var(--cne-dark);
+  color: var(--white);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  inset-block-start: 16px;
+  outline: 3px solid var(--cne-cream);
+  outline-offset: 2px;
+}
+
+:where(a, button, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--cne-red-cross);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.on-dark :where(a, button, summary, [tabindex="0"]):focus-visible { outline-color: var(--cne-cream); }
+
+.btn-press { transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+.btn-press:active { transform: scale(0.975); }
+
+/* Camping atmospheric mist hero */
+.camp-hero {
+  background: linear-gradient(180deg, var(--green-line) 0%, var(--cne-green-soft) 52%, var(--cream-soft) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.camp-scene-wrap {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes camp-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bird-drift-a {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(12px, -8px) rotate(-3deg); }
+  }
+  @keyframes bird-drift-b {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-10px, -6px) rotate(3deg); }
+  }
+  .camp-copy-anim { animation: camp-rise 680ms var(--ease-out) both; }
+  .camp-bird-1 { animation: bird-drift-a 6.5s ease-in-out infinite; }
+  .camp-bird-2 { animation: bird-drift-b 7.8s ease-in-out infinite; }
+}
+
+/* Section tab indicator (never color alone - WCAG 1.4.1) */
+.sec-tab { border-bottom: 3px solid transparent; transition: background-color 150ms ease, border-color 150ms ease; }
+.sec-tab[aria-selected="true"] { border-bottom-color: var(--tab-accent, var(--cne-dark)); background: var(--white); box-shadow: 0 4px 14px rgba(19, 36, 28, 0.08); }
+
+/* Native details/summary accordion (Modern Web Guidance) */
+.cne-accordion details {
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.cne-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  min-height: 52px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.cne-accordion summary::-webkit-details-marker { display: none; }
+.cne-accordion summary::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: var(--cne-dark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+.cne-accordion details[open] > summary::before { rotate: 0deg; }
+.cne-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.cne-accordion details:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cne-accordion summary::before { transition: rotate 180ms ease; }
+  .cne-accordion details::details-content {
+    transition: block-size 260ms ease, content-visibility 260ms ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Native modal dialog */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 0;
+  max-inline-size: min(640px, calc(100vw - 32px));
+  max-block-size: calc(100dvh - 48px);
+  background: var(--white);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 64px rgba(19, 36, 28, 0.28);
+}
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(19, 36, 28, 0.62); backdrop-filter: blur(4px); }
+
+.cne-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.09'%3E%3Cpath d='M26 48 L40 24 L54 48 M40 36 L40 48'/%3E%3Cpath d='M122 30 H138 M130 22 V38'/%3E%3Cpath d='M92 114 L106 90 L118 110 L128 96 L138 114'/%3E%3Ccircle cx='38' cy='132' r='11'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media (forced-colors: active) {
+  .sec-tab[aria-selected="true"] { border-bottom-color: Highlight; }
+}
+
+/* Antigos atributos style= (CSP sem unsafe-inline) */
+.tab-accent-alcateia { --tab-accent:var(--alcateia); }
+.tab-accent-expedicao { --tab-accent:var(--expedicao); }
+.tab-accent-comunidade { --tab-accent:var(--comunidade); }
+.tab-accent-cla { --tab-accent:var(--cla); }

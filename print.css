@@ -1,0 +1,35 @@
+/* Folha de impressão — agenda, fichas das secções e informação para famílias.
+   Papel branco, texto preto, sem decoração, URLs visíveis. Ligada com media="print". */
+@page { margin: 14mm; }
+@media print {
+  html { font-size: 11pt !important; }
+  *, *::before, *::after {
+    background: none !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  body { background: #fff !important; }
+
+  /* Navegação, controlos e decoração não servem em papel */
+  .skip-link, header nav, nav[aria-label], [id*="drawer"], [id*="mobile-menu"], button, dialog,
+  video, iframe, svg[aria-hidden="true"], img[alt=""], .absolute.inset-0, [aria-hidden="true"]:not(svg),
+  .maquete-banner,
+  [aria-label="Comparador de propostas visuais"] { display: none !important; }
+
+  /* Fotografias informativas mantêm-se, contidas na página */
+  img { max-width: 100% !important; height: auto !important; break-inside: avoid; }
+
+  /* Blocos de conteúdo não se partem a meio */
+  article, li, tr, details, .surface-card { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+
+  a { text-decoration: underline; }
+  a[href^="http"]::after, a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+
+  /* Painéis ocultos por separadores continuam ocultos; o painel ativo imprime-se */
+  [hidden] { display: none !important; }
+  main, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl { max-width: none !important; }
+}

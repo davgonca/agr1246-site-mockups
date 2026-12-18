@@ -10,7 +10,31 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 
 ## Ficheiros incluídos
 - `index.html` — Índice de revisão para a Direção
-- `portal-publico.html` — Protótipo do Portal Público (Google Sites · `escutismo.pt`)
-- `area-gestao.html` — Protótipo da Área de Gestão de Animadores (Google Apps Script · `@escutismo.pt`)
-- `styles.css` — Folha de estilos compilada localmente (zero scripts externos)
+- `portal-publico.html` (Opção 1), `proposta-campo.html` (2), `proposta-expedicao.html` (3), `proposta-institucional.html` (4), `proposta-caderno.html` (5) — propostas do Portal Público (Google Sites · `escutismo.pt`)
+- `area-gestao.html` — Protótipo da Área de Gestão de Animadores (Google Apps Script · `@escutismo.pt`). **É uma maquete:** os perfis são simulados no navegador; o controlo de acesso real é feito no servidor
+- `tokens.css` — Cores do `DESIGN.md` como variáveis CSS (**única fonte das cores**)
+- `styles.css` — Utilitários compilados localmente (sem fonte de build; ver «Convenções»)
+- `print.css` — Folha de impressão (agenda, fichas, informação para famílias)
+- `css/<página>.css` e `js/<página>.js` — Estilos e scripts de cada página (ficheiros externos, para a CSP não precisar de `unsafe-inline`)
+- `js/agr-data.js` — Dados comuns das secções (etapas, emails, cores via tokens)
+- `img/` — Fotografias WebP com variantes de 480/960 px (`srcset`)
+- `docs/handoff/` — Esquema das Sheets e matriz de permissões para a implementação em Apps Script
+- `docs/plans/` — Plano de melhoria executado
 - `DESIGN.md` — Especificação CNE 2025 (Manual v2.4) + WCAG 2.1 AA
+
+## Qualidade e testes
+```bash
+npm ci                      # uma vez
+npm run lint:html           # validação de HTML
+npm test                    # consola limpa, sem overflow, axe (WCAG 2.1 AA), teclado, impressão, links, peso em telemóvel
+npm run test:visual:baseline   # guardar capturas de referência (local)
+npm run test:visual         # compara com a referência (falha acima de 0,1 % de píxeis)
+```
+A GitHub Action `Qualidade` corre a validação e os testes em cada push. Orçamento de peso em telemóvel: 350 KB por página (450 KB na Expedição).
+
+## Convenções
+- **Cores:** usar sempre classes semânticas (`bg-cne-green-dark`) ou `var(--cne-green-dark)`. Nunca hex nas páginas. Para uma cor nova, acrescentar o token a `tokens.css` e documentá-lo no `DESIGN.md`.
+- **Novos estilos:** escrever no `css/<página>.css`. O `styles.css` é um subconjunto de utilitários sem configuração de build; evitar editá-lo à mão.
+- **Sem `style="…"` nem scripts inline** (a CSP bloqueia). Para valores dinâmicos usar `el.style.x = …` no JS.
+- **Dados das secções:** alterar em `js/agr-data.js`, não em cada página.
+- **Imagens:** gerar variantes de 480/960 px e usar `srcset` + `sizes`.

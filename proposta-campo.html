@@ -4,185 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Proposta visual Campo e Ar Livre do Agrupamento 1246 — São Pedro e São João do Estoril (Corpo Nacional de Escutas).">
   <title>Proposta Campo · Agr. 1246 São Pedro e São João do Estoril | CNE</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120.53 132.07'%3E%3Cpath fill='%232B966C' d='M111.89 53.25C105.47 46.25 95.39 44.57 87.23 48.46C87.95 43.31 87.59 38.23 86.12 33.27C81.81 18.79 69.25 8.04 62.78 3.99L60.27 2.5L57.75 3.99C51.28 8.04 38.71 18.79 34.41 33.27C32.94 38.23 32.58 43.31 33.3 48.46C25.14 44.57 15.06 46.25 8.64 53.25C4.26 58.03 2.5 64.3 3.28 70.27L12.16 71.48C10.79 67.27 11.65 62.45 14.86 58.95C17.36 56.22 20.78 54.84 24.21 54.84C27.28 54.84 30.36 55.95 32.79 58.17C32.79 58.17 35.04 60.07 36.68 61.77C37.58 62.7 39.34 64.67 39.83 65.4L46.85 61.26C46.26 60.26 45.72 59.26 45.23 58.27C41.3 50.42 40.38 42.85 42.49 35.71C45.58 25.24 54.51 17.04 60.27 13.1C66.02 17.04 74.95 25.24 78.04 35.71C80.15 42.85 79.22 50.42 75.3 58.27C74.81 59.26 74.27 60.26 73.68 61.26L80.7 65.4C81.19 64.67 82.95 62.7 83.85 61.77C85.5 60.07 87.75 58.17 87.75 58.17C90.18 55.95 93.25 54.84 96.32 54.84C99.75 54.84 103.17 56.22 105.67 58.95C108.88 62.45 109.74 67.27 108.36 71.48L117.25 70.27C118.03 64.3 116.27 58.03 111.89 53.25M37.6 92.29V96.13C37.6 102.27 32.62 107.27 26.49 107.3V115.74C37.27 115.71 46.04 106.93 46.04 96.13V92.29ZM82.93 92.29V96.13C82.93 102.27 87.91 107.27 94.04 107.3V115.74C83.25 115.71 74.49 106.93 74.49 96.13V92.29ZM66.98 115.51C65.13 117.61 62.85 119.33 60.29 120.53C57.7 119.32 55.41 117.59 53.55 115.46L47.08 120.87C51.56 125.54 55.68 128.12 60.29 129.57C64.9 128.12 69.01 125.54 73.45 120.92Z'/%3E%3Cpath fill='%23BD242C' d='M60.33 53.93C57.55 53.93 55.3 56.19 55.3 58.97V72.93H38.74C35.96 72.93 33.71 75.18 33.71 77.96C33.71 80.74 35.96 83 38.74 83H55.3V105.39C55.3 108.17 57.55 110.43 60.33 110.43C63.11 110.43 65.37 108.17 65.37 105.39V83H81.92C84.7 83 86.95 80.74 86.95 77.96C86.95 75.18 84.7 72.93 81.92 72.93H65.37V58.97C65.37 56.19 63.11 53.93 60.33 53.93'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./styles.css">
-  <style>
-    :root {
-      --cne-dark: #1E6042;
-      --cne-dark-hover: #174C34;
-      --cne-primary: #2B966C;
-      --cne-soft: #E7F4EE;
-      --cne-mist: #D5EBE0;
-      --cne-red: #BD242C;
-      --cne-cream: #FDF7B9;
-      --ink-primary: #13241C;
-      --ink-secondary: #3B5045;
-      --ink-muted: #50655A;
-      --border-soft: rgba(30, 96, 66, 0.14);
-      --border-strong: rgba(30, 96, 66, 0.28);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * { box-sizing: border-box; }
-    html {
-      font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: var(--ink-primary);
-      background: #F7F9F7;
-      scroll-behavior: smooth;
-    }
-    body { margin: 0; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    .font-brand { font-family: 'Brandon Grotesque', 'Avenir Next', 'Century Gothic', system-ui, sans-serif; }
-    .font-editorial { font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif; }
-
-    .skip-link {
-      position: fixed;
-      inset-block-start: -100px;
-      inset-inline-start: 16px;
-      z-index: 100;
-      background: var(--cne-dark);
-      color: #FFFFFF;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .skip-link:focus-visible {
-      inset-block-start: 16px;
-      outline: 3px solid var(--cne-cream);
-      outline-offset: 2px;
-    }
-
-    :where(a, button, summary, [tabindex="0"]):focus-visible {
-      outline: 3px solid #BD242C;
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-    .on-dark :where(a, button, summary, [tabindex="0"]):focus-visible { outline-color: var(--cne-cream); }
-
-    .btn-press { transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
-    .btn-press:active { transform: scale(0.975); }
-
-    /* Camping atmospheric mist hero */
-    .camp-hero {
-      background: linear-gradient(180deg, #D2EAE0 0%, #E7F4EE 52%, #F6F7DE 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .camp-scene-wrap {
-      pointer-events: none;
-      user-select: none;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      @keyframes camp-rise {
-        from { opacity: 0; transform: translateY(22px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes bird-drift-a {
-        0%, 100% { transform: translate(0, 0) rotate(0deg); }
-        50% { transform: translate(12px, -8px) rotate(-3deg); }
-      }
-      @keyframes bird-drift-b {
-        0%, 100% { transform: translate(0, 0) rotate(0deg); }
-        50% { transform: translate(-10px, -6px) rotate(3deg); }
-      }
-      .camp-copy-anim { animation: camp-rise 680ms var(--ease-out) both; }
-      .camp-bird-1 { animation: bird-drift-a 6.5s ease-in-out infinite; }
-      .camp-bird-2 { animation: bird-drift-b 7.8s ease-in-out infinite; }
-    }
-
-    /* Section tab indicator (never color alone - WCAG 1.4.1) */
-    .sec-tab { border-bottom: 3px solid transparent; transition: background-color 150ms ease, border-color 150ms ease; }
-    .sec-tab[aria-selected="true"] { border-bottom-color: var(--tab-accent, var(--cne-dark)); background: #FFFFFF; box-shadow: 0 4px 14px rgba(19, 36, 28, 0.08); }
-
-    /* Native details/summary accordion (Modern Web Guidance) */
-    .cne-accordion details {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .cne-accordion summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      min-height: 52px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      cursor: pointer;
-    }
-    .cne-accordion summary::-webkit-details-marker { display: none; }
-    .cne-accordion summary::before {
-      content: "";
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      background-color: var(--cne-dark);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
-      rotate: -90deg;
-    }
-    .cne-accordion details[open] > summary::before { rotate: 0deg; }
-    .cne-accordion details::details-content {
-      interpolate-size: allow-keywords;
-      overflow: clip;
-      contain: layout;
-    }
-    .cne-accordion details:not([open])::details-content { block-size: 0; }
-    @media (prefers-reduced-motion: no-preference) {
-      .cne-accordion summary::before { transition: rotate 180ms ease; }
-      .cne-accordion details::details-content {
-        transition: block-size 260ms ease, content-visibility 260ms ease;
-        transition-behavior: allow-discrete;
-      }
-    }
-
-    /* Native modal dialog */
-    dialog {
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 0;
-      max-inline-size: min(640px, calc(100vw - 32px));
-      max-block-size: calc(100dvh - 48px);
-      background: #FFFFFF;
-      color: var(--ink-primary);
-      box-shadow: 0 24px 64px rgba(19, 36, 28, 0.28);
-    }
-    dialog:modal { overscroll-behavior: contain; }
-    dialog::backdrop { background: rgba(19, 36, 28, 0.62); backdrop-filter: blur(4px); }
-
-    .cne-pattern {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.09'%3E%3Cpath d='M26 48 L40 24 L54 48 M40 36 L40 48'/%3E%3Cpath d='M122 30 H138 M130 22 V38'/%3E%3Cpath d='M92 114 L106 90 L118 110 L128 96 L138 114'/%3E%3Ccircle cx='38' cy='132' r='11'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 180px 180px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    }
-    @media (forced-colors: active) {
-      .sec-tab[aria-selected="true"] { border-bottom-color: Highlight; }
-    }
-  </style>
+  <link rel="stylesheet" href="./css/proposta-campo.css">
+  <link rel="stylesheet" href="./print.css" media="print">
 </head>
 <body>
   <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
 
   <!-- Barra de Comparação de Propostas (1 linha compacta; sticky apenas em computador) -->
-  <div role="region" aria-label="Comparador de propostas visuais" class="on-dark lg:sticky lg:top-0 z-50 bg-[#13241C] text-white border-b border-white/15 px-3 sm:px-4 py-1.5 text-xs">
+  <div role="region" aria-label="Comparador de propostas visuais" class="on-dark lg:sticky lg:top-0 z-50 bg-ink text-white border-b border-white/15 px-3 sm:px-4 py-1.5 text-xs">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="./index.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/90 hover:text-[#FDF7B9] hover:bg-white/10 no-underline font-semibold">← Índice</a>
+        <a href="./index.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/90 hover:text-cne-cream hover:bg-white/10 no-underline font-semibold">← Índice</a>
         <span class="text-white/35" aria-hidden="true">|</span>
         <a href="./portal-publico.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">1 · Editorial</a>
-        <span aria-current="page" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md bg-[#1E6042] text-[#FDF7B9] font-bold border border-[#FDF7B9]/30">2 · Campo</span>
+        <span aria-current="page" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md bg-cne-green-dark text-cne-cream font-bold border border-cne-cream/30">2 · Campo</span>
         <a href="./proposta-expedicao.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">3 · Expedição</a>
         <a href="./proposta-institucional.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">4 · Institucional</a>
         <a href="./proposta-caderno.html" class="inline-flex items-center min-h-[36px] px-2.5 py-1 rounded-md text-white/85 hover:bg-white/10 no-underline font-medium">5 · Caderno</a>
@@ -192,10 +34,10 @@
   </div>
 
   <!-- Cabeçalho Minimalista Estilo Camping sobre Céu de Bruma CNE -->
-  <header class="bg-[#D2EAE0]/95 backdrop-blur border-b border-[#1E6042]/15">
+  <header class="bg-green-line/95 backdrop-blur border-b border-cne-green-dark/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
       <!-- Assinatura Oficial CNE 2025 Positiva (Manual pp. 9 e 21, sem truncamento) -->
-      <a href="#topo" class="inline-flex items-center gap-3 no-underline text-[#13241C] min-w-0">
+      <a href="#topo" class="inline-flex items-center gap-3 no-underline text-ink min-w-0">
         <svg width="42" height="46" viewBox="0 0 120.53 132.07" fill="none" role="img" aria-label="Flor-de-Lis do Corpo Nacional de Escutas" class="shrink-0">
           <path fill="#2B966C" d="M 111.89 53.25 C 105.47 46.25 95.39 44.57 87.23 48.46 C 87.95 43.31 87.59 38.23 86.12 33.27 C 81.81 18.79 69.25 8.04 62.78 3.99 C 61.77 3.36 60.92 2.87 60.27 2.5 C 59.61 2.87 58.75 3.36 57.75 3.99 C 51.28 8.04 38.71 18.79 34.41 33.27 C 32.94 38.23 32.58 43.31 33.3 48.46 C 25.14 44.57 15.06 46.25 8.64 53.25 C 4.26 58.03 2.5 64.3 3.28 70.27 L 12.16 71.48 C 10.79 67.27 11.65 62.45 14.86 58.95 C 17.36 56.22 20.78 54.84 24.21 54.84 C 27.28 54.84 30.36 55.95 32.79 58.17 C 32.79 58.17 35.04 60.07 36.68 61.77 C 37.58 62.7 39.34 64.67 39.83 65.4 L 46.85 61.26 C 46.26 60.26 45.72 59.26 45.23 58.27 C 41.3 50.42 40.38 42.85 42.49 35.71 C 45.58 25.24 54.51 17.04 60.27 13.1 C 66.02 17.04 74.95 25.24 78.04 35.71 C 80.15 42.85 79.22 50.42 75.3 58.27 C 74.81 59.26 74.27 60.26 73.68 61.26 L 80.7 65.4 C 81.19 64.67 82.95 62.7 83.85 61.77 C 85.5 60.07 87.75 58.17 87.75 58.17 C 90.18 55.95 93.25 54.84 96.32 54.84 C 99.75 54.84 103.17 56.22 105.67 58.95 C 108.88 62.45 109.74 67.27 108.36 71.48 L 117.25 70.27 C 118.03 64.3 116.27 58.03 111.89 53.25"/>
           <path fill="#2B966C" d="M 37.6 92.29 L 37.6 96.13 C 37.6 102.27 32.62 107.27 26.49 107.3 L 26.49 115.74 C 37.27 115.71 46.04 106.93 46.04 96.13 L 46.04 92.29 Z"/>
@@ -204,36 +46,36 @@
           <path fill="#BD242C" d="M 60.33 53.93 C 57.55 53.93 55.3 56.19 55.3 58.97 L 55.3 72.93 L 38.74 72.93 C 35.96 72.93 33.71 75.18 33.71 77.96 C 33.71 80.74 35.96 83 38.74 83 L 55.3 83 L 55.3 105.39 C 55.3 108.17 57.55 110.43 60.33 110.43 C 63.11 110.43 65.37 108.17 65.37 105.39 L 65.37 83 L 81.92 83 C 84.7 83 86.95 80.74 86.95 77.96 C 86.95 75.18 84.7 72.93 81.92 72.93 L 65.37 72.93 L 65.37 58.97 C 65.37 56.19 63.11 53.93 60.33 53.93"/>
         </svg>
         <div class="min-w-0 leading-tight">
-          <span class="block font-brand font-extrabold text-[11px] sm:text-sm tracking-[0.06em] text-[#13241C] uppercase">AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL</span>
-          <span class="block font-brand font-bold text-[11px] sm:text-xs tracking-[0.12em] text-[#1E6042] uppercase mt-0.5">CORPO NACIONAL DE ESCUTAS</span>
+          <span class="block font-brand font-extrabold text-[11px] sm:text-sm tracking-[0.06em] text-ink uppercase">AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL</span>
+          <span class="block font-brand font-bold text-[11px] sm:text-xs tracking-[0.12em] text-cne-green-dark uppercase mt-0.5">CORPO NACIONAL DE ESCUTAS</span>
         </div>
       </a>
 
       <!-- Navegação principal -->
       <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-0.5 shrink-0">
-        <a href="#seccoes" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[#13241C] hover:bg-white/60 no-underline whitespace-nowrap">Secções</a>
-        <a href="#jornal" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[#13241C] hover:bg-white/60 no-underline whitespace-nowrap">Jornal</a>
-        <a href="#calendario" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[#13241C] hover:bg-white/60 no-underline whitespace-nowrap">Calendário</a>
-        <a href="#familias" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[#13241C] hover:bg-white/60 no-underline whitespace-nowrap">Famílias</a>
+        <a href="#seccoes" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-ink hover:bg-white/60 no-underline whitespace-nowrap">Secções</a>
+        <a href="#jornal" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-ink hover:bg-white/60 no-underline whitespace-nowrap">Jornal</a>
+        <a href="#calendario" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-ink hover:bg-white/60 no-underline whitespace-nowrap">Calendário</a>
+        <a href="#familias" class="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg text-sm font-semibold text-ink hover:bg-white/60 no-underline whitespace-nowrap">Famílias</a>
       </nav>
 
       <!-- Ações à direita (estilo Login + botão contornado do Camping Website) -->
       <div class="hidden lg:flex items-center gap-2 shrink-0">
-        <button type="button" id="open-admin-info" class="btn-press inline-flex items-center min-h-[40px] px-2.5 py-2 rounded-xl text-sm font-bold text-[#1E6042] hover:bg-white/60 bg-transparent border-0 cursor-pointer whitespace-nowrap">Animadores</button>
-        <a href="#familias" class="btn-press inline-flex items-center min-h-[40px] px-3.5 py-2 rounded-xl border-2 border-[#1E6042] text-[#1E6042] hover:bg-[#1E6042] hover:text-white font-bold text-sm no-underline whitespace-nowrap">Inscrever</a>
+        <button type="button" id="open-admin-info" class="btn-press inline-flex items-center min-h-[40px] px-2.5 py-2 rounded-xl text-sm font-bold text-cne-green-dark hover:bg-white/60 bg-transparent border-0 cursor-pointer whitespace-nowrap">Animadores</button>
+        <a href="#familias" class="btn-press inline-flex items-center min-h-[40px] px-3.5 py-2 rounded-xl border-2 border-cne-green-dark text-cne-green-dark hover:bg-cne-green-dark hover:text-white font-bold text-sm no-underline whitespace-nowrap">Inscrever</a>
       </div>
 
-      <button type="button" id="camp-menu-btn" aria-expanded="false" aria-controls="camp-mobile-nav" aria-label="Abrir menu" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#1E6042]/30 bg-white/70 text-[#13241C] cursor-pointer">
+      <button type="button" id="camp-menu-btn" aria-expanded="false" aria-controls="camp-mobile-nav" aria-label="Abrir menu" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-cne-green-dark/30 bg-white/70 text-ink cursor-pointer">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </div>
 
-    <nav id="camp-mobile-nav" aria-label="Menu móvel" hidden class="lg:hidden border-t border-[#1E6042]/15 bg-[#E7F4EE] px-4 py-3 space-y-1">
-      <a href="#seccoes" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-[#13241C] no-underline hover:bg-white/70">As 4 Secções</a>
-      <a href="#jornal" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-[#13241C] no-underline hover:bg-white/70">Jornal dos Pioneiros e Histórias</a>
-      <a href="#calendario" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-[#13241C] no-underline hover:bg-white/70">Calendário Público</a>
-      <a href="#familias" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-[#13241C] no-underline hover:bg-white/70">Guia para Famílias</a>
-      <button type="button" id="open-admin-mobile" class="w-full text-left px-3 py-2.5 min-h-[44px] rounded-lg font-bold text-[#1E6042] bg-white/80 border border-[#1E6042]/25 cursor-pointer">Área de Gestão (@escutismo.pt)</button>
+    <nav id="camp-mobile-nav" aria-label="Menu móvel" hidden class="lg:hidden border-t border-cne-green-dark/15 bg-cne-green-soft px-4 py-3 space-y-1">
+      <a href="#seccoes" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-ink no-underline hover:bg-white/70">As 4 Secções</a>
+      <a href="#jornal" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-ink no-underline hover:bg-white/70">Jornal dos Pioneiros e Histórias</a>
+      <a href="#calendario" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-ink no-underline hover:bg-white/70">Calendário Público</a>
+      <a href="#familias" class="block px-3 py-2.5 min-h-[44px] rounded-lg font-semibold text-ink no-underline hover:bg-white/70">Guia para Famílias</a>
+      <button type="button" id="open-admin-mobile" class="w-full text-left px-3 py-2.5 min-h-[44px] rounded-lg font-bold text-cne-green-dark bg-white/80 border border-cne-green-dark/25 cursor-pointer">Área de Gestão (@escutismo.pt)</button>
     </nav>
   </header>
 
@@ -242,20 +84,20 @@
     <section id="topo" class="camp-hero pt-10 sm:pt-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-20">
         <div class="max-w-xl camp-copy-anim pb-8 sm:pb-16 lg:pb-24">
-          <p class="font-brand font-extrabold text-xs tracking-[0.2em] uppercase text-[#1E6042] m-0">
+          <p class="font-brand font-extrabold text-xs tracking-[0.2em] uppercase text-cne-green-dark m-0">
             UMA EXPERIÊNCIA PARA A VIDA · ESTORIL
           </p>
-          <h1 class="font-editorial font-bold text-4xl sm:text-5xl lg:text-6xl text-[#13241C] leading-[1.08] tracking-tight mt-3 mb-4">
+          <h1 class="font-editorial font-bold text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.08] tracking-tight mt-3 mb-4">
             Acampamentos que<br>Ficam na Memória
           </h1>
-          <p class="text-base sm:text-lg text-[#2C4238] m-0 max-w-md leading-relaxed">
+          <p class="text-base sm:text-lg text-ink-3 m-0 max-w-md leading-relaxed">
             No Agrupamento 1246, quase 100 jovens de São Pedro e São João do Estoril aprendem em equipa entre o pinhal, o mar e a montanha.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#seccoes" class="btn-press inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-xl bg-[#1E6042] hover:bg-[#174C34] text-white font-bold text-sm no-underline shadow-md">
+            <a href="#seccoes" class="btn-press inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-xl bg-cne-green-dark hover:bg-green-deep text-white font-bold text-sm no-underline shadow-md">
               Explorar as 4 Secções <span aria-hidden="true">→</span>
             </a>
-            <a href="#jornal" class="btn-press inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-xl bg-white/85 hover:bg-white text-[#1E5A75] border border-[#1E5A75]/30 font-bold text-sm no-underline">
+            <a href="#jornal" class="btn-press inline-flex items-center gap-2 min-h-[46px] px-5 py-3 rounded-xl bg-white/85 hover:bg-white text-comunidade border border-comunidade/30 font-bold text-sm no-underline">
               Jornal dos Pioneiros
             </a>
           </div>
@@ -335,22 +177,22 @@
     </section>
 
     <!-- Faixa Factual Escura (continuação natural do chão do acampamento) -->
-    <section aria-label="Números do Agrupamento 1246" class="on-dark bg-[#13241C] text-white border-t border-white/10">
+    <section aria-label="Números do Agrupamento 1246" class="on-dark bg-ink text-white border-t border-white/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
         <div>
-          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-[#FDF7B9] m-0">quase 100</p>
+          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-cne-cream m-0">quase 100</p>
           <p class="text-xs text-white/85 m-0 mt-1">Elementos ativos (2026/27)</p>
         </div>
         <div>
-          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-[#FDF7B9] m-0">4 Secções</p>
+          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-cne-cream m-0">4 Secções</p>
           <p class="text-xs text-white/85 m-0 mt-1">Dos 6 aos 22 anos no CNE</p>
         </div>
         <div>
-          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-[#FDF7B9] m-0">2003</p>
+          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-cne-cream m-0">2003</p>
           <p class="text-xs text-white/85 m-0 mt-1">Fundação em S. Pedro e S. João</p>
         </div>
         <div>
-          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-[#FDF7B9] m-0">Quinta da Carreira</p>
+          <p class="font-brand font-extrabold text-2xl sm:text-3xl text-cne-cream m-0">Quinta da Carreira</p>
           <p class="text-xs text-white/85 m-0 mt-1">Nova Sede · OP19 Cascais</p>
         </div>
       </div>
@@ -359,30 +201,30 @@
     <!-- AS 4 SECÇÕES NO TERRENO -->
     <section id="seccoes" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="max-w-2xl mb-8">
-        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ PEDAGOGIA CNE</p>
-        <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-[#13241C] mt-2 mb-2">As 4 Secções do 1246</h2>
+        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ PEDAGOGIA CNE</p>
+        <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-ink mt-2 mb-2">As 4 Secções do 1246</h2>
         <p class="text-sm sm:text-base text-[var(--ink-secondary)] m-0">Cada idade tem a sua simbologia, o seu espaço de sede e as 4 etapas oficiais do Sistema de Progresso Pessoal do Corpo Nacional de Escutas.</p>
       </div>
 
       <div role="tablist" aria-label="Selecionar secção escutista" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-        <button type="button" role="tab" id="tab-alcateia" aria-selected="true" aria-controls="panel-seccao" tabindex="0" data-sec="alcateia" style="--tab-accent:#F1CB41" class="sec-tab btn-press rounded-2xl bg-[#FEF9E3] border border-[#F1CB41] p-4 text-left cursor-pointer min-h-[72px]">
-          <span class="block text-xs font-extrabold uppercase tracking-wider text-[#6A5000]">I Secção · 6–10</span>
-          <span class="block font-brand font-extrabold text-lg text-[#13241C] mt-0.5">Alcateia</span>
+        <button type="button" role="tab" id="tab-alcateia" aria-selected="true" aria-controls="panel-seccao" tabindex="0" data-sec="alcateia" class="sec-tab btn-press rounded-2xl bg-alcateia-tint border border-alcateia p-4 text-left cursor-pointer min-h-[72px] tab-accent-alcateia">
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-alcateia-ink">I Secção · 6–10</span>
+          <span class="block font-brand font-extrabold text-lg text-ink mt-0.5">Alcateia</span>
           <span class="block text-xs text-[var(--ink-secondary)]">Lobitos · Covil</span>
         </button>
-        <button type="button" role="tab" id="tab-expedicao" aria-selected="false" aria-controls="panel-seccao" tabindex="-1" data-sec="expedicao" style="--tab-accent:#46AD9B" class="sec-tab btn-press rounded-2xl bg-[#E8F6F3] border border-[#46AD9B]/50 p-4 text-left cursor-pointer min-h-[72px]">
-          <span class="block text-xs font-extrabold uppercase tracking-wider text-[#135A4E]">II Secção · 10–14</span>
-          <span class="block font-brand font-extrabold text-lg text-[#13241C] mt-0.5">Expedição</span>
+        <button type="button" role="tab" id="tab-expedicao" aria-selected="false" aria-controls="panel-seccao" tabindex="-1" data-sec="expedicao" class="sec-tab btn-press rounded-2xl bg-expedicao-tint border border-expedicao/50 p-4 text-left cursor-pointer min-h-[72px] tab-accent-expedicao">
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-expedicao-ink">II Secção · 10–14</span>
+          <span class="block font-brand font-extrabold text-lg text-ink mt-0.5">Expedição</span>
           <span class="block text-xs text-[var(--ink-secondary)]">Exploradores · Base</span>
         </button>
-        <button type="button" role="tab" id="tab-comunidade" aria-selected="false" aria-controls="panel-seccao" tabindex="-1" data-sec="comunidade" style="--tab-accent:#1E5A75" class="sec-tab btn-press rounded-2xl bg-[#E8F1F6] border border-[#1E5A75]/35 p-4 text-left cursor-pointer min-h-[72px]">
-          <span class="block text-xs font-extrabold uppercase tracking-wider text-[#1E5A75]">III Secção · 14–18</span>
-          <span class="block font-brand font-extrabold text-lg text-[#13241C] mt-0.5">Comunidade</span>
+        <button type="button" role="tab" id="tab-comunidade" aria-selected="false" aria-controls="panel-seccao" tabindex="-1" data-sec="comunidade" class="sec-tab btn-press rounded-2xl bg-comunidade-tint border border-comunidade/35 p-4 text-left cursor-pointer min-h-[72px] tab-accent-comunidade">
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-comunidade">III Secção · 14–18</span>
+          <span class="block font-brand font-extrabold text-lg text-ink mt-0.5">Comunidade</span>
           <span class="block text-xs text-[var(--ink-secondary)]">Pioneiros · Abrigo</span>
         </button>
-        <button type="button" role="tab" id="tab-cla" aria-selected="false" aria-controls="panel-seccao" tabindex="-1" data-sec="cla" style="--tab-accent:#DB3E3F" class="sec-tab btn-press rounded-2xl bg-[#FDECEC] border border-[#DB3E3F]/40 p-4 text-left cursor-pointer min-h-[72px]">
-          <span class="block text-xs font-extrabold uppercase tracking-wider text-[#A32224]">IV Secção · 18–22</span>
-          <span class="block font-brand font-extrabold text-lg text-[#13241C] mt-0.5">Clã</span>
+        <button type="button" role="tab" id="tab-cla" aria-selected="false" aria-controls="panel-seccao" tabindex="-1" data-sec="cla" class="sec-tab btn-press rounded-2xl bg-cla-tint border border-cla/40 p-4 text-left cursor-pointer min-h-[72px] tab-accent-cla">
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-cla-ink">IV Secção · 18–22</span>
+          <span class="block font-brand font-extrabold text-lg text-ink mt-0.5">Clã</span>
           <span class="block text-xs text-[var(--ink-secondary)]">Caminheiros · Clã</span>
         </button>
       </div>
@@ -390,20 +232,20 @@
       <div id="panel-seccao" role="tabpanel" aria-labelledby="tab-alcateia" class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 sm:p-8 shadow-sm grid lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="sec-pill" class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-[#FEF9E3] text-[#6A5000]">I Secção · 6 aos 10 anos</span>
+            <span id="sec-pill" class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-alcateia-tint text-alcateia-ink">I Secção · 6 aos 10 anos</span>
             <span id="sec-lema" class="text-xs font-bold text-[var(--ink-muted)] uppercase tracking-wider">«Da Melhor Vontade»</span>
           </div>
-          <h3 id="sec-title" class="font-brand font-extrabold text-2xl text-[#13241C] m-0">Alcateia — Lobitos</h3>
+          <h3 id="sec-title" class="font-brand font-extrabold text-2xl text-ink m-0">Alcateia — Lobitos</h3>
           <p id="sec-desc" class="text-sm sm:text-base text-[var(--ink-secondary)] m-0">Na Alcateia, o Livro da Selva guia a descoberta em Bandos: brincar ao ar livre, ganhar autonomia no Covil e dar os primeiros passos no serviço aos outros.</p>
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] m-0 mb-2">4 Etapas Oficiais de Progresso CNE</p>
             <ol id="sec-stages" class="list-none m-0 p-0 flex flex-wrap gap-2 text-xs font-bold"></ol>
           </div>
         </div>
-        <dl class="lg:col-span-5 m-0 rounded-xl bg-[#F7F9F7] border border-[var(--border-soft)] p-5 space-y-3 text-sm">
+        <dl class="lg:col-span-5 m-0 rounded-xl bg-canvas border border-[var(--border-soft)] p-5 space-y-3 text-sm">
           <div>
             <dt class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">Espaço e Organização</dt>
-            <dd id="sec-org" class="m-0 mt-0.5 font-semibold text-[#13241C]">Covil · Bandos de 5 a 7 Lobitos</dd>
+            <dd id="sec-org" class="m-0 mt-0.5 font-semibold text-ink">Covil · Bandos de 5 a 7 Lobitos</dd>
           </div>
           <div>
             <dt class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">Reuniões habituais</dt>
@@ -411,7 +253,7 @@
           </div>
           <div>
             <dt class="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">Contacto institucional</dt>
-            <dd id="sec-contacto" class="m-0 mt-0.5 font-mono text-xs font-bold text-[#1E6042]">alcateia.1246@escutismo.pt</dd>
+            <dd id="sec-contacto" class="m-0 mt-0.5 font-mono text-xs font-bold text-cne-green-dark">alcateia.1246@escutismo.pt</dd>
           </div>
         </dl>
       </div>
@@ -422,44 +264,44 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ VOZ DA COMUNIDADE</p>
-            <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-[#13241C] mt-2 mb-0">Jornal dos Pioneiros e Crónicas de Campo</h2>
+            <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ VOZ DA COMUNIDADE</p>
+            <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-ink mt-2 mb-0">Jornal dos Pioneiros e Crónicas de Campo</h2>
           </div>
-          <button type="button" id="open-jornal-info" class="btn-press inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#E8F1F6] hover:bg-[#1E5A75] text-[#1E5A75] hover:text-white text-xs font-bold border border-[#1E5A75]/25 cursor-pointer">
+          <button type="button" id="open-jornal-info" class="btn-press inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-comunidade-tint hover:bg-comunidade text-comunidade hover:text-white text-xs font-bold border border-comunidade/25 cursor-pointer">
             Fluxo Editorial (Docs → E:MS) →
           </button>
         </div>
 
         <!-- Jornal da Comunidade (III Secção · Pioneiros) -->
-        <div class="rounded-2xl bg-[#E8F1F6] border border-[#1E5A75]/25 p-5 sm:p-7">
+        <div class="rounded-2xl bg-comunidade-tint border border-comunidade/25 p-5 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-[#1E5A75] text-white text-xs font-bold uppercase tracking-wider">Jornal da Comunidade · III Secção</span>
-              <span class="text-xs font-bold text-[#1E5A75]">Edição #04 · Redação dos Pioneiros</span>
+              <span class="px-3 py-1 rounded-full bg-comunidade text-white text-xs font-bold uppercase tracking-wider">Jornal da Comunidade · III Secção</span>
+              <span class="text-xs font-bold text-comunidade">Edição #04 · Redação dos Pioneiros</span>
             </div>
             <span class="text-xs text-[var(--ink-secondary)]">Só primeiro nome · Revisto por Animador (E:MS)</span>
           </div>
           <div class="grid md:grid-cols-2 gap-5">
-            <article class="rounded-xl bg-white border border-[#1E5A75]/20 p-5 flex flex-col justify-between">
+            <article class="rounded-xl bg-white border border-comunidade/20 p-5 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold text-[#1E5A75] m-0">10 dez 2026 · Equipa Atlântico</p>
-                <h3 class="font-brand font-extrabold text-lg text-[#13241C] mt-2 mb-2">Bastidores do novo Abrigo: o que construímos no fim de semana</h3>
+                <p class="text-xs font-bold text-comunidade m-0">10 dez 2026 · Equipa Atlântico</p>
+                <h3 class="font-brand font-extrabold text-lg text-ink mt-2 mb-2">Bastidores do novo Abrigo: o que construímos no fim de semana</h3>
                 <p class="text-sm text-[var(--ink-secondary)] m-0">Do projeto em papel às estantes de madeira reutilizada — como organizámos o espaço da Comunidade para o ano escutista.</p>
               </div>
               <div class="mt-4 pt-3 border-t border-[var(--border-soft)] flex items-center justify-between gap-2">
                 <span class="text-xs text-[var(--ink-muted)]">Por <strong>Sofia e Miguel</strong></span>
-                <button type="button" data-story="jornal_abrigo" class="open-story btn-press inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold text-[#1E5A75] hover:bg-[#E8F1F6] bg-transparent border-0 cursor-pointer">Ler artigo →</button>
+                <button type="button" data-story="jornal_abrigo" class="open-story btn-press inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold text-comunidade hover:bg-comunidade-tint bg-transparent border-0 cursor-pointer">Ler artigo →</button>
               </div>
             </article>
-            <article class="rounded-xl bg-white border border-[#1E5A75]/20 p-5 flex flex-col justify-between">
+            <article class="rounded-xl bg-white border border-comunidade/20 p-5 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold text-[#1E5A75] m-0">28 nov 2026 · Equipa Farol</p>
-                <h3 class="font-brand font-extrabold text-lg text-[#13241C] mt-2 mb-2">Limpeza da Praia de São Pedro: 14 sacos recolhidos</h3>
+                <p class="text-xs font-bold text-comunidade m-0">28 nov 2026 · Equipa Farol</p>
+                <h3 class="font-brand font-extrabold text-lg text-ink mt-2 mb-2">Limpeza da Praia de São Pedro: 14 sacos recolhidos</h3>
                 <p class="text-sm text-[var(--ink-secondary)] m-0">A nossa manhã de serviço na costa do Estoril e três gestos simples que desafiamos todas as famílias a levar para casa.</p>
               </div>
               <div class="mt-4 pt-3 border-t border-[var(--border-soft)] flex items-center justify-between gap-2">
                 <span class="text-xs text-[var(--ink-muted)]">Por <strong>Mariana e Duarte</strong></span>
-                <button type="button" data-story="jornal_praia" class="open-story btn-press inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold text-[#1E5A75] hover:bg-[#E8F1F6] bg-transparent border-0 cursor-pointer">Ler artigo →</button>
+                <button type="button" data-story="jornal_praia" class="open-story btn-press inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold text-comunidade hover:bg-comunidade-tint bg-transparent border-0 cursor-pointer">Ler artigo →</button>
               </div>
             </article>
           </div>
@@ -467,39 +309,39 @@
 
         <!-- 3 Memórias do Agrupamento -->
         <div class="grid md:grid-cols-3 gap-6">
-          <article class="rounded-2xl bg-[#F7F9F7] border border-[var(--border-soft)] overflow-hidden flex flex-col">
-            <img src="./img/kandersteg.webp" alt="Escuteiros de costas em caminhada num vale alpino em Kandersteg" loading="lazy" decoding="async" width="1080" height="607" class="w-full aspect-[16/10] object-cover">
+          <article class="rounded-2xl bg-canvas border border-[var(--border-soft)] overflow-hidden flex flex-col">
+            <img src="./img/kandersteg.webp" srcset="./img/kandersteg-480.webp 480w, ./img/kandersteg-960.webp 960w, ./img/kandersteg.webp 1080w" sizes="(min-width: 1024px) 26vw, 92vw" alt="Escuteiros de costas em caminhada num vale alpino em Kandersteg" loading="lazy" decoding="async" width="1080" height="607" class="w-full aspect-[16/10] object-cover">
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-[#1E6042] m-0">Vida em Campo · Set 2026</p>
-                <h3 class="font-brand font-bold text-lg text-[#13241C] mt-2 mb-2">58 do 1246 em Kandersteg</h3>
+                <p class="text-xs font-bold uppercase tracking-wider text-cne-green-dark m-0">Vida em Campo · Set 2026</p>
+                <h3 class="font-brand font-bold text-lg text-ink mt-2 mb-2">58 do 1246 em Kandersteg</h3>
                 <p class="text-sm text-[var(--ink-secondary)] m-0">O acampamento internacional sonhado desde antes da pandemia cumpriu-se nos Alpes Suíços com todas as secções.</p>
               </div>
-              <button type="button" data-story="kandersteg" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 -ml-3 rounded-lg text-xs font-bold text-[#1E6042] hover:bg-[#E7F4EE] bg-transparent border-0 cursor-pointer">Ler história →</button>
+              <button type="button" data-story="kandersteg" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 -ml-3 rounded-lg text-xs font-bold text-cne-green-dark hover:bg-cne-green-soft bg-transparent border-0 cursor-pointer">Ler história →</button>
             </div>
           </article>
 
-          <article class="rounded-2xl bg-[#F7F9F7] border border-[var(--border-soft)] overflow-hidden flex flex-col">
-            <img src="./img/arraial.webp" alt="Arraial comunitário ao entardecer sob pinheiros mansos iluminados" loading="lazy" decoding="async" width="1080" height="607" class="w-full aspect-[16/10] object-cover">
+          <article class="rounded-2xl bg-canvas border border-[var(--border-soft)] overflow-hidden flex flex-col">
+            <img src="./img/arraial.webp" srcset="./img/arraial-480.webp 480w, ./img/arraial-960.webp 960w, ./img/arraial.webp 1080w" sizes="(min-width: 1024px) 26vw, 92vw" alt="Arraial comunitário ao entardecer sob pinheiros mansos iluminados" loading="lazy" decoding="async" width="1080" height="607" class="w-full aspect-[16/10] object-cover">
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-[#A32224] m-0">Famílias · Maio 2027</p>
-                <h3 class="font-brand font-bold text-lg text-[#13241C] mt-2 mb-2">Arraial 1246: 26 a 29 de maio</h3>
+                <p class="text-xs font-bold uppercase tracking-wider text-cla-ink m-0">Famílias · Maio 2027</p>
+                <h3 class="font-brand font-bold text-lg text-ink mt-2 mb-2">Arraial 1246: 26 a 29 de maio</h3>
                 <p class="text-sm text-[var(--ink-secondary)] m-0">Quatro noites de convívio abertas à freguesia para apoiar as atividades e material de campo do Agrupamento.</p>
               </div>
-              <button type="button" data-story="arraial" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 -ml-3 rounded-lg text-xs font-bold text-[#1E6042] hover:bg-[#E7F4EE] bg-transparent border-0 cursor-pointer">Saber mais →</button>
+              <button type="button" data-story="arraial" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 -ml-3 rounded-lg text-xs font-bold text-cne-green-dark hover:bg-cne-green-soft bg-transparent border-0 cursor-pointer">Saber mais →</button>
             </div>
           </article>
 
-          <article class="rounded-2xl bg-[#F7F9F7] border border-[var(--border-soft)] overflow-hidden flex flex-col">
-            <img src="./img/fogo-conselho.webp" alt="Fogo de conselho aceso ao anoitecer num pinhal com tendas ao fundo" loading="lazy" decoding="async" width="820" height="1093" class="w-full aspect-[16/10] object-cover">
+          <article class="rounded-2xl bg-canvas border border-[var(--border-soft)] overflow-hidden flex flex-col">
+            <img src="./img/fogo-conselho.webp" srcset="./img/fogo-conselho-480.webp 480w, ./img/fogo-conselho.webp 820w" sizes="(min-width: 1024px) 26vw, 92vw" alt="Fogo de conselho aceso ao anoitecer num pinhal com tendas ao fundo" loading="lazy" decoding="async" width="820" height="1093" class="w-full aspect-[16/10] object-cover">
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-[#135A4E] m-0">Guia Prático · Fev 2027</p>
-                <h3 class="font-brand font-bold text-lg text-[#13241C] mt-2 mb-2">Acagru 2027: preparar a mochila</h3>
+                <p class="text-xs font-bold uppercase tracking-wider text-expedicao-ink m-0">Guia Prático · Fev 2027</p>
+                <h3 class="font-brand font-bold text-lg text-ink mt-2 mb-2">Acagru 2027: preparar a mochila</h3>
                 <p class="text-sm text-[var(--ink-secondary)] m-0">Três noites de campo para todas as secções e lembrete para confirmar a ficha de saúde atualizada no SIIE.</p>
               </div>
-              <button type="button" data-story="acagru" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 -ml-3 rounded-lg text-xs font-bold text-[#1E6042] hover:bg-[#E7F4EE] bg-transparent border-0 cursor-pointer">Ver guia →</button>
+              <button type="button" data-story="acagru" class="open-story btn-press self-start mt-4 inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 -ml-3 rounded-lg text-xs font-bold text-cne-green-dark hover:bg-cne-green-soft bg-transparent border-0 cursor-pointer">Ver guia →</button>
             </div>
           </article>
         </div>
@@ -509,15 +351,15 @@
     <!-- CALENDÁRIO PÚBLICO + GUIA PARA FAMÍLIAS -->
     <section id="familias" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-6 space-y-4">
-        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-[#1E6042] m-0">+ PARA FAMÍLIAS</p>
-        <h2 class="font-editorial font-bold text-3xl text-[#13241C] m-0">Perguntas Frequentes</h2>
+        <p class="font-brand font-extrabold text-xs uppercase tracking-[0.18em] text-cne-green-dark m-0">+ PARA FAMÍLIAS</p>
+        <h2 class="font-editorial font-bold text-3xl text-ink m-0">Perguntas Frequentes</h2>
         <p class="text-sm text-[var(--ink-secondary)] m-0">Informação clara sobre pré-inscrições, saúde no SIIE e proteção de menores.</p>
 
         <div class="cne-accordion space-y-2.5 pt-2">
           <details open>
             <summary>Como inscrever o meu filho ou filha no 1246?</summary>
             <div class="px-5 pb-4 text-sm text-[var(--ink-secondary)]">
-              As pré-inscrições abrem em setembro para cada ano escutista. Envie email para <code class="text-[#1E6042] font-semibold">geral.1246@escutismo.pt</code> indicando o ano de nascimento do jovem — nunca envie dados clínicos nem cartão de cidadão por email.
+              As pré-inscrições abrem em setembro para cada ano escutista. Envie email para <code class="text-cne-green-dark font-semibold">geral.1246@escutismo.pt</code> indicando o ano de nascimento do jovem — nunca envie dados clínicos nem cartão de cidadão por email.
             </div>
           </details>
           <details>
@@ -538,55 +380,55 @@
       <div id="calendario" class="lg:col-span-6 rounded-2xl bg-white border border-[var(--border-soft)] p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="font-brand font-extrabold text-xs uppercase tracking-[0.16em] text-[#1E6042] m-0">+ CALENDÁRIO PÚBLICO</p>
-            <h2 class="font-brand font-extrabold text-xl text-[#13241C] m-0 mt-1">Próximas Datas do 1246</h2>
+            <p class="font-brand font-extrabold text-xs uppercase tracking-[0.16em] text-cne-green-dark m-0">+ CALENDÁRIO PÚBLICO</p>
+            <h2 class="font-brand font-extrabold text-xl text-ink m-0 mt-1">Próximas Datas do 1246</h2>
           </div>
           <span class="text-xs font-mono text-[var(--ink-muted)]">Google Calendar · escutismo.pt</span>
         </div>
 
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar calendário por secção">
-          <button type="button" data-cal="todas" aria-pressed="true" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-bold bg-[#1E6042] text-white border border-transparent cursor-pointer">Todas</button>
-          <button type="button" data-cal="alcateia" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#6A5000] border border-[#F1CB41] cursor-pointer">Alcateia</button>
-          <button type="button" data-cal="expedicao" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#135A4E] border border-[#46AD9B] cursor-pointer">Expedição</button>
-          <button type="button" data-cal="comunidade" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#1E5A75] border border-[#1E5A75]/40 cursor-pointer">Comunidade</button>
-          <button type="button" data-cal="cla" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#A32224] border border-[#DB3E3F]/50 cursor-pointer">Clã</button>
+          <button type="button" data-cal="todas" aria-pressed="true" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-bold bg-cne-green-dark text-white border border-transparent cursor-pointer">Todas</button>
+          <button type="button" data-cal="alcateia" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-alcateia-ink border border-alcateia cursor-pointer">Alcateia</button>
+          <button type="button" data-cal="expedicao" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-expedicao-ink border border-expedicao cursor-pointer">Expedição</button>
+          <button type="button" data-cal="comunidade" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-comunidade border border-comunidade/40 cursor-pointer">Comunidade</button>
+          <button type="button" data-cal="cla" aria-pressed="false" class="cal-filter btn-press min-h-[36px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-cla-ink border border-cla/50 cursor-pointer">Clã</button>
         </div>
 
         <ul class="list-none m-0 p-0 divide-y divide-[var(--border-soft)] text-sm">
           <li data-cal-sec="todas" class="cal-item py-3 flex items-center justify-between gap-3">
             <div>
-              <p class="font-bold text-[#13241C] m-0">Acagru 2027 — Acampamento de Agrupamento</p>
+              <p class="font-bold text-ink m-0">Acagru 2027 — Acampamento de Agrupamento</p>
               <p class="text-xs text-[var(--ink-muted)] m-0 mt-0.5">6 a 9 fev 2027 · Todas as secções · 3 noites</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-[#E7F4EE] text-[#1E6042] text-xs font-bold shrink-0">Agrupamento</span>
+            <span class="px-2.5 py-1 rounded-md bg-cne-green-soft text-cne-green-dark text-xs font-bold shrink-0">Agrupamento</span>
           </li>
           <li data-cal-sec="alcateia" class="cal-item py-3 flex items-center justify-between gap-3">
             <div>
-              <p class="font-bold text-[#13241C] m-0">Caçada de Inverno no Parque de Sintra</p>
+              <p class="font-bold text-ink m-0">Caçada de Inverno no Parque de Sintra</p>
               <p class="text-xs text-[var(--ink-muted)] m-0 mt-0.5">20 fev 2027 · Sábado 09h30–17h00</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-[#FEF9E3] text-[#6A5000] text-xs font-bold shrink-0">Alcateia</span>
+            <span class="px-2.5 py-1 rounded-md bg-alcateia-tint text-alcateia-ink text-xs font-bold shrink-0">Alcateia</span>
           </li>
           <li data-cal-sec="expedicao" class="cal-item py-3 flex items-center justify-between gap-3">
             <div>
-              <p class="font-bold text-[#13241C] m-0">Raide de Orientação e Pioneirismo</p>
+              <p class="font-bold text-ink m-0">Raide de Orientação e Pioneirismo</p>
               <p class="text-xs text-[var(--ink-muted)] m-0 mt-0.5">6–7 mar 2027 · 1 noite de campo</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-[#E8F6F3] text-[#135A4E] text-xs font-bold shrink-0">Expedição</span>
+            <span class="px-2.5 py-1 rounded-md bg-expedicao-tint text-expedicao-ink text-xs font-bold shrink-0">Expedição</span>
           </li>
           <li data-cal-sec="comunidade" class="cal-item py-3 flex items-center justify-between gap-3">
             <div>
-              <p class="font-bold text-[#13241C] m-0">Conselho de Empreendimento &amp; Redação do Jornal</p>
+              <p class="font-bold text-ink m-0">Conselho de Empreendimento &amp; Redação do Jornal</p>
               <p class="text-xs text-[var(--ink-muted)] m-0 mt-0.5">13 mar 2027 · Abrigo da Comunidade</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-[#E8F1F6] text-[#1E5A75] text-xs font-bold shrink-0">Comunidade</span>
+            <span class="px-2.5 py-1 rounded-md bg-comunidade-tint text-comunidade text-xs font-bold shrink-0">Comunidade</span>
           </li>
           <li data-cal-sec="cla" class="cal-item py-3 flex items-center justify-between gap-3">
             <div>
-              <p class="font-bold text-[#13241C] m-0">Serviço Comunitário na Paróquia</p>
+              <p class="font-bold text-ink m-0">Serviço Comunitário na Paróquia</p>
               <p class="text-xs text-[var(--ink-muted)] m-0 mt-0.5">20 mar 2027 · São Pedro do Estoril</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-[#FDECEC] text-[#A32224] text-xs font-bold shrink-0">Clã</span>
+            <span class="px-2.5 py-1 rounded-md bg-cla-tint text-cla-ink text-xs font-bold shrink-0">Clã</span>
           </li>
         </ul>
       </div>
@@ -594,7 +436,7 @@
   </main>
 
   <!-- RODAPÉ OFICIAL CNE 2025 (Assinatura Negativa Limpa, Manual pp. 13 e 21) -->
-  <footer class="on-dark bg-[#1E6042] text-white cne-pattern">
+  <footer class="on-dark bg-cne-green-dark text-white cne-pattern">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
         <div class="md:col-span-4">
@@ -608,7 +450,7 @@
             </svg>
             <div class="leading-tight">
               <p class="font-brand font-extrabold text-sm tracking-[0.08em] uppercase m-0">AGR.1246 SÃO PEDRO E SÃO JOÃO DO ESTORIL</p>
-              <p class="font-brand font-semibold text-xs tracking-[0.14em] text-[#FDF7B9] uppercase m-0 mt-0.5">CORPO NACIONAL DE ESCUTAS</p>
+              <p class="font-brand font-semibold text-xs tracking-[0.14em] text-cne-cream uppercase m-0 mt-0.5">CORPO NACIONAL DE ESCUTAS</p>
             </div>
           </div>
           <p class="text-xs font-semibold tracking-wider uppercase text-white/90 mt-4 mb-0">Núcleo da Barra · Região de Lisboa</p>
@@ -621,33 +463,33 @@
         </div>
 
         <div class="md:col-span-2">
-          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#FDF7B9] m-0 mb-2">Portal</h3>
+          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-cne-cream m-0 mb-2">Portal</h3>
           <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
-            <li><a href="#seccoes" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">As 4 Secções</a></li>
-            <li><a href="#jornal" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">Jornal e Histórias</a></li>
-            <li><a href="#calendario" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">Calendário</a></li>
-            <li><a href="#familias" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">Famílias</a></li>
+            <li><a href="#seccoes" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">As 4 Secções</a></li>
+            <li><a href="#jornal" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">Jornal e Histórias</a></li>
+            <li><a href="#calendario" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">Calendário</a></li>
+            <li><a href="#familias" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">Famílias</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-3">
-          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#FDF7B9] m-0 mb-2">Ferramentas CNE</h3>
+          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-cne-cream m-0 mb-2">Ferramentas CNE</h3>
           <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
-            <li><a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">Escutismo.pt <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://mysiie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">mySIIE (Famílias) <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://siie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">SIIE <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://movimento-seguro.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] no-underline">E:MS · Movimento Seguro <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">Escutismo.pt <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://mysiie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">mySIIE (Famílias) <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://siie.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">SIIE <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://movimento-seguro.escutismo.pt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-cne-cream no-underline">E:MS · Movimento Seguro <span aria-hidden="true">↗</span></a></li>
           </ul>
           <p class="text-xs text-white/75 m-0 mt-2">SIIC e GeoScouts no painel da Área de Gestão.</p>
         </div>
 
         <div class="md:col-span-3">
-          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-[#FDF7B9] m-0 mb-2">Conformidade</h3>
+          <h3 class="font-brand font-bold text-xs uppercase tracking-[0.16em] text-cne-cream m-0 mb-2">Conformidade</h3>
           <ul class="list-none m-0 p-0 space-y-0.5 text-sm">
-            <li><button type="button" id="open-rgpd-footer" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] underline bg-transparent border-0 p-0 cursor-pointer text-left">Privacidade e RGPD (UE 2016/679)</button></li>
-            <li><button type="button" id="open-a11y-footer" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] underline bg-transparent border-0 p-0 cursor-pointer text-left">Acessibilidade (WCAG 2.1 AA)</button></li>
-            <li class="py-1.5 text-white/85">EPD do CNE: <code class="text-[#FDF7B9]">epd@escutismo.pt</code></li>
-            <li><a href="https://movimento-seguro.escutismo.pt/reportar-uma-ocorrencia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-[#FDF7B9] underline">Reportar ocorrência (E:MS) <span aria-hidden="true">↗</span></a></li>
+            <li><button type="button" id="open-rgpd-footer" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-cne-cream underline bg-transparent border-0 p-0 cursor-pointer text-left">Privacidade e RGPD (UE 2016/679)</button></li>
+            <li><button type="button" id="open-a11y-footer" class="inline-flex items-center min-h-[36px] py-1 text-white/90 hover:text-cne-cream underline bg-transparent border-0 p-0 cursor-pointer text-left">Acessibilidade (WCAG 2.1 AA)</button></li>
+            <li class="py-1.5 text-white/85">EPD do CNE: <code class="text-cne-cream">epd@escutismo.pt</code></li>
+            <li><a href="https://movimento-seguro.escutismo.pt/reportar-uma-ocorrencia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[36px] py-1 text-white/90 hover:text-cne-cream underline">Reportar ocorrência (E:MS) <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </div>
@@ -664,11 +506,11 @@
     <div class="p-6 sm:p-7">
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-[var(--border-soft)]">
         <div>
-          <p id="dlg-meta" class="text-xs font-bold uppercase tracking-wider text-[#1E6042] m-0"></p>
-          <h2 id="dlg-title" class="font-brand font-extrabold text-xl text-[#13241C] m-0 mt-1"></h2>
+          <p id="dlg-meta" class="text-xs font-bold uppercase tracking-wider text-cne-green-dark m-0"></p>
+          <h2 id="dlg-title" class="font-brand font-extrabold text-xl text-ink m-0 mt-1">Detalhe</h2>
         </div>
         <form method="dialog">
-          <button type="submit" aria-label="Fechar janela" class="min-w-[40px] min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-white text-[#13241C] font-bold cursor-pointer">✕</button>
+          <button type="submit" aria-label="Fechar janela" class="min-w-[40px] min-h-[40px] rounded-lg border border-[var(--border-strong)] bg-white text-ink font-bold cursor-pointer">✕</button>
         </form>
       </div>
       <div id="dlg-body" class="py-5 text-sm sm:text-base text-[var(--ink-secondary)] space-y-3 leading-relaxed"></div>
@@ -676,260 +518,7 @@
     </div>
   </dialog>
 
-  <script>
-    const SECTIONS = {
-      alcateia: {
-        pill: 'I Secção · 6 aos 10 anos', pillBg: '#FEF9E3', pillInk: '#6A5000',
-        lema: '«Da Melhor Vontade»', title: 'Alcateia — Lobitos',
-        desc: 'Na Alcateia, o Livro da Selva guia a descoberta em Bandos: brincar ao ar livre, ganhar autonomia no Covil e dar os primeiros passos no serviço aos outros.',
-        stages: ['Pata-Tenra', 'Lobo Valente', 'Lobo Cortês', 'Lobo Amigo'],
-        org: 'Covil · Bandos de 5 a 7 Lobitos', horario: 'Sábados · 15h00 às 17h30', contacto: 'alcateia.1246@escutismo.pt'
-      },
-      expedicao: {
-        pill: 'II Secção · 10 aos 14 anos', pillBg: '#E8F6F3', pillInk: '#135A4E',
-        lema: '«Sempre Alerta»', title: 'Expedição — Exploradores',
-        desc: 'Na Expedição, cada Patrulha planeia e constrói as suas aventuras na Base e em campo: pioneirismo, orientação, cozinha de campo e espírito de equipa.',
-        stages: ['Apelo', 'Aliança', 'Rumo', 'Descoberta'],
-        org: 'Base · Patrulhas de 5 a 7 Exploradores', horario: 'Sábados · 15h00 às 18h00', contacto: 'expedicao.1246@escutismo.pt'
-      },
-      comunidade: {
-        pill: 'III Secção · 14 aos 18 anos', pillBg: '#E8F1F6', pillInk: '#1E5A75',
-        lema: '«Sempre Alerta»', title: 'Comunidade — Pioneiros',
-        desc: 'Na Comunidade, as Equipas transformam ideias em empreendimentos reais a partir do Abrigo — incluindo a redação do Jornal da Comunidade para todo o Estoril.',
-        stages: ['Desprendimento', 'Conhecimento', 'Vontade', 'Construção'],
-        org: 'Abrigo · Equipas de Pioneiros', horario: 'Sábados · 15h00 às 18h00', contacto: 'comunidade.1246@escutismo.pt'
-      },
-      cla: {
-        pill: 'IV Secção · 18 aos 22 anos', pillBg: '#FDECEC', pillInk: '#A32224',
-        lema: '«Servir»', title: 'Clã — Caminheiros',
-        desc: 'No Clã, jovens adultos organizam-se em Tribos para viver a cidadania ativa, o serviço exigente à comunidade local e o caminho rumo à Partida.',
-        stages: ['Caminho', 'Comunidade', 'Serviço', 'Partida'],
-        org: 'Clã · Tribos de Caminheiros', horario: 'Reuniões de Tribo e Clã', contacto: 'cla.1246@escutismo.pt'
-      }
-    };
-
-    const STORIES = {
-      jornal_abrigo: {
-        meta: 'Jornal dos Pioneiros · III Secção (Comunidade) · Por Sofia e Miguel (Equipa Atlântico)',
-        title: 'Bastidores do novo Abrigo: o que construímos no fim de semana',
-        paragraphs: [
-          'Depois de três sábados a desenhar plantas e a medir prateleiras, as Equipas da Comunidade reorganizaram o Abrigo com madeira reutilizada e caixas identificadas por Equipa.',
-          'O espaço ficou pronto para preparar empreendimentos e as próximas edições deste jornal online.',
-          'Nota editorial (E:MS): redigido em Google Docs, identificado apenas pelo primeiro nome e revisto por um animador da Comunidade.'
-        ]
-      },
-      jornal_praia: {
-        meta: 'Jornal dos Pioneiros · III Secção (Comunidade) · Por Mariana e Duarte (Equipa Farol)',
-        title: 'Limpeza da Praia de São Pedro: 14 sacos recolhidos',
-        paragraphs: [
-          'Em duas horas de serviço na Praia de São Pedro do Estoril recolhemos 14 sacos de microplásticos, pontas de cigarro e tampas.',
-          'Desafiamos todas as famílias do 1246 a levar cantil reutilizável e saco próprio na próxima ida à praia.',
-          'Nota editorial (E:MS): redigido em Google Docs e validado pela Equipa de Animação da Comunidade.'
-        ]
-      },
-      kandersteg: {
-        meta: 'Vida em Campo · Setembro 2026',
-        title: '58 do 1246 em Kandersteg: o sonho adiado que nos voltou a juntar',
-        paragraphs: [
-          'Em agosto de 2026, 58 elementos do Agrupamento 1246 chegaram ao Centro Escutista Internacional de Kandersteg, na Suíça.',
-          'O Arraial, a Festa das Sopas e o apoio das famílias tornaram possível uma semana inesquecível de montanha e fraternidade mundial.'
-        ]
-      },
-      arraial: {
-        meta: 'Famílias e Comunidade · Maio 2027',
-        title: 'Arraial 1246 regressa de 26 a 29 de maio de 2027',
-        paragraphs: [
-          'Aproveitando o feriado de quinta-feira, o Arraial 1246 volta a reunir famílias, antigos escuteiros e toda a freguesia em São Pedro e São João do Estoril.',
-          'Todas as receitas revertem para o fundo de atividades e material de campo das quatro secções.'
-        ]
-      },
-      acagru: {
-        meta: 'Guia Prático · 6 a 9 de fevereiro 2027',
-        title: 'Acagru 2027 — o essencial para preparar a mochila',
-        paragraphs: [
-          'Pedimos às famílias que confirmem a ficha de saúde atualizada no SIIE antes de 25 de janeiro.',
-          'Essencial de inverno: saco-cama quente, colchonete isolante, impermeável, botas usadas, duas mudas quentes em sacos estanques e lanterna frontal.'
-        ]
-      }
-    };
-
-    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-    function selectSection(key, moveFocus = false) {
-      const s = SECTIONS[key];
-      if (!s) return;
-      tabs.forEach(t => {
-        const active = t.dataset.sec === key;
-        t.setAttribute('aria-selected', String(active));
-        t.setAttribute('tabindex', active ? '0' : '-1');
-        if (active && moveFocus) t.focus();
-      });
-      document.getElementById('panel-seccao').setAttribute('aria-labelledby', `tab-${key}`);
-      const pill = document.getElementById('sec-pill');
-      pill.textContent = s.pill;
-      pill.style.background = s.pillBg;
-      pill.style.color = s.pillInk;
-      document.getElementById('sec-lema').textContent = s.lema;
-      document.getElementById('sec-title').textContent = s.title;
-      document.getElementById('sec-desc').textContent = s.desc;
-      document.getElementById('sec-org').textContent = s.org;
-      document.getElementById('sec-horario').textContent = s.horario;
-      document.getElementById('sec-contacto').textContent = s.contacto;
-
-      const ol = document.getElementById('sec-stages');
-      ol.replaceChildren(...s.stages.map((st, idx) => {
-        const li = document.createElement('li');
-        li.className = 'px-3 py-1.5 rounded-lg border';
-        li.style.background = s.pillBg;
-        li.style.color = s.pillInk;
-        li.style.borderColor = s.pillInk + '33';
-        li.textContent = `${idx + 1}. ${st}`;
-        return li;
-      }));
-    }
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => selectSection(tab.dataset.sec));
-      tab.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); selectSection(tabs[(idx + 1) % tabs.length].dataset.sec, true); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); selectSection(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.sec, true); }
-        if (e.key === 'Home') { e.preventDefault(); selectSection(tabs[0].dataset.sec, true); }
-        if (e.key === 'End') { e.preventDefault(); selectSection(tabs[tabs.length - 1].dataset.sec, true); }
-      });
-    });
-    selectSection('alcateia');
-
-    // Mobile menu
-    const menuBtn = document.getElementById('camp-menu-btn');
-    const mobileNav = document.getElementById('camp-mobile-nav');
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      mobileNav.hidden = open;
-    });
-    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mobileNav.hidden = true;
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-
-    // Calendar filters
-    const calBtns = document.querySelectorAll('.cal-filter');
-    const calItems = document.querySelectorAll('.cal-item');
-    calBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.cal;
-        calBtns.forEach(b => {
-          const active = b === btn;
-          b.setAttribute('aria-pressed', String(active));
-          b.style.background = active ? '#1E6042' : '#FFFFFF';
-          b.style.color = active ? '#FFFFFF' : '';
-        });
-        calItems.forEach(item => {
-          item.hidden = target !== 'todas' && item.dataset.calSec !== target && item.dataset.calSec !== 'todas';
-        });
-      });
-    });
-
-    // Construção segura do diálogo com nós DOM nativos
-    const dlg = document.getElementById('info-dialog');
-    function openModal(meta, title, paragraphs, extraAction = null) {
-      document.getElementById('dlg-meta').textContent = meta;
-      document.getElementById('dlg-title').textContent = title;
-      const body = document.getElementById('dlg-body');
-      body.replaceChildren(...paragraphs.map(text => {
-        const p = document.createElement('p');
-        p.className = 'm-0';
-        p.textContent = text;
-        return p;
-      }));
-      const footer = document.getElementById('dlg-footer');
-      footer.replaceChildren();
-      if (extraAction) {
-        const a = document.createElement('a');
-        a.href = extraAction.href;
-        a.className = 'btn-press inline-flex items-center min-h-[40px] px-4 py-2 rounded-lg bg-[#1E6042] text-white font-bold text-sm no-underline';
-        a.textContent = extraAction.label;
-        footer.append(a);
-      }
-      const form = document.createElement('form');
-      form.method = 'dialog';
-      const btn = document.createElement('button');
-      btn.type = 'submit';
-      btn.className = 'btn-press min-h-[40px] px-4 py-2 rounded-lg border border-[var(--border-strong)] bg-white text-[#13241C] font-semibold text-sm cursor-pointer';
-      btn.textContent = 'Fechar';
-      form.append(btn);
-      footer.append(form);
-      dlg.showModal();
-    }
-
-    document.querySelectorAll('.open-story').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = STORIES[btn.dataset.story];
-        if (s) openModal(s.meta, s.title, s.paragraphs);
-      });
-    });
-
-    document.getElementById('open-jornal-info').addEventListener('click', () => {
-      openModal(
-        'III Secção · Comunidade (Pioneiros)',
-        'Como funciona o Jornal da Comunidade',
-        [
-          '1. Os Pioneiros escrevem em equipa em Google Docs partilhados (sem conta de gestão nem acesso a dados internos).',
-          '2. O animador da Comunidade valida na Área de Gestão as 3 regras E:MS: apenas primeiro nome, consentimento de imagem e publicação pós-atividade.',
-          '3. Após aprovação, o artigo é publicado no Portal Público com autoria da Equipa e registo de auditoria.'
-        ],
-        { href: './area-gestao.html', label: 'Ver fila na Área de Gestão →' }
-      );
-    });
-
-    function openAdminInfo() {
-      openModal(
-        'OWASP · Acesso Restrito escutismo.pt',
-        'Área de Gestão de Animadores',
-        [
-          'A Área de Gestão abre num separador dedicado em Google Apps Script com HtmlService.XFrameOptionsMode.DEFAULT (proteção anti-clickjacking), nunca num iframe público.',
-          'Acesso exclusivo a dirigentes e animadores com conta @escutismo.pt e 2FA (auxiliares não acedem a esta área).'
-        ],
-        { href: './area-gestao.html', label: 'Abrir Área de Gestão →' }
-      );
-    }
-    document.getElementById('open-admin-info').addEventListener('click', openAdminInfo);
-    document.getElementById('open-admin-mobile').addEventListener('click', () => {
-      mobileNav.hidden = true;
-      menuBtn.setAttribute('aria-expanded', 'false');
-      openAdminInfo();
-    });
-
-    document.getElementById('open-rgpd-footer').addEventListener('click', () => {
-      openModal('RGPD · Regulamento (UE) 2016/679', 'Política de Privacidade do Agr. 1246', [
-        'Sem cookies de publicidade ou rastreamento de terceiros no Portal Público.',
-        'Minimização de dados (Arts. 5.º e 9.º): dados clínicos e alergias vivem exclusivamente no SIIE do CNE.',
-        'Encarregado de Proteção de Dados do CNE: epd@escutismo.pt (prazo legal de resposta até 1 mês e notificação de incidentes até 72h).'
-      ]);
-    });
-
-    document.getElementById('open-a11y-footer').addEventListener('click', () => {
-      openModal('Acessibilidade · WCAG 2.1 Nível AA', 'Declaração de Acessibilidade', [
-        'Contraste verificado >= 4.5:1 em texto, navegação integral por teclado com foco visível, estrutura de títulos semântica, suporte a prefers-reduced-motion e forced-colors.'
-      ]);
-    });
-
-    document.querySelectorAll('.social-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        openModal('Redes Sociais · Agr. 1246', `${btn.dataset.social} do Agrupamento 1246`, [
-          `No lançamento em escutismo.pt, esta ligação abrirá diretamente a conta oficial de ${btn.dataset.social} do Agrupamento 1246, cumprindo as regras E:MS de consentimento de imagem.`
-        ]);
-      });
-    });
-
-    // Fallback light-dismiss para browsers sem closedby="any" (Modern Web Guidance)
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      dlg.addEventListener('click', event => {
-        if (event.target !== dlg) return;
-        const r = dlg.getBoundingClientRect();
-        const inside = r.top <= event.clientY && event.clientY <= r.bottom && r.left <= event.clientX && event.clientX <= r.right;
-        if (!inside) dlg.close();
-      });
-    }
-  </script>
+  <script src="./js/agr-data.js" defer></script>
+  <script src="./js/proposta-campo.js" defer></script>
 </body>
 </html>

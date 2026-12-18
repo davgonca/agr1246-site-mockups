@@ -1,0 +1,20 @@
+{
+  "name": "agr1246-site-mockups",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Protótipos do portal público e da Área de Gestão do Agrupamento 1246 (CNE) — pré-visualização",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "test:visual": "node tests/visual.mjs compare",
+    "test:visual:baseline": "node tests/visual.mjs baseline",
+    "lint:html": "html-validate *.html"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "html-validate": "^9.0.0",
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.50.0",
+    "pngjs": "^7.0.0"
+  }
+}

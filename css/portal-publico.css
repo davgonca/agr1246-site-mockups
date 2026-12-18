@@ -1,0 +1,230 @@
+:root {
+  --cne-dark: var(--cne-green-dark);
+  --cne-dark-hover: var(--green-deep);
+  --cne-primary: var(--cne-green);
+  --cne-soft: var(--cne-green-soft);
+  --cne-red: var(--cne-red-cross);
+
+  --sec-i: var(--alcateia);
+  --sec-i-ink: var(--alcateia-ink);
+  --sec-i-tint: var(--alcateia-tint);
+
+  --sec-ii: var(--expedicao);
+  --sec-ii-ink: var(--expedicao-ink);
+  --sec-ii-tint: var(--expedicao-tint);
+
+  --sec-iii: var(--comunidade);
+  --sec-iii-ink: var(--comunidade-deep);
+  --sec-iii-tint: var(--comunidade-tint);
+
+  --sec-iv: var(--cla);
+  --sec-iv-ink: var(--cla-ink);
+  --sec-iv-tint: var(--cla-tint);
+
+  --bg-canvas: var(--canvas);
+  --bg-surface: var(--white);
+  --bg-subtle: var(--surface-subtle);
+  --ink-primary: var(--ink);
+  --ink-secondary: var(--ink-2);
+  --ink-muted: var(--muted);
+  --border-soft: rgba(30, 96, 66, 0.14);
+  --border-strong: rgba(30, 96, 66, 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--ink-primary);
+  background: var(--line-soft);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-brand {
+  font-family: 'Brandon Grotesque', 'Avenir Next', 'Century Gothic', system-ui, sans-serif;
+}
+
+.tracking-cne {
+  letter-spacing: 0.16em;
+}
+
+.tracking-cne-tight {
+  letter-spacing: 0.08em;
+}
+
+/* Skip link - WCAG 2.4.1 */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 16px;
+  z-index: 100;
+  background: var(--cne-dark);
+  color: var(--white);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: inset-block-start 160ms var(--ease-out);
+}
+.skip-link:focus-visible {
+  inset-block-start: 16px;
+  outline: 3px solid var(--cne-cream);
+  outline-offset: 2px;
+}
+
+/* High contrast focus indicators - WCAG 2.4.7 & 1.4.11 */
+:where(a, button, input, select, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--cne-red-cross);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.on-dark :where(a, button):focus-visible {
+  outline-color: var(--cne-cream);
+}
+
+/* CNE 2025 subtle geometric scout icon pattern (Manual pp. 1-24) */
+.cne-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.09'%3E%3Cpath d='M26 48 L40 24 L54 48 M40 36 L40 48'/%3E%3Cpath d='M122 30 H138 M130 22 V38'/%3E%3Cpath d='M92 114 L106 90 L118 110 L128 96 L138 114'/%3E%3Ccircle cx='38' cy='132' r='11'/%3E%3Cpath d='M29 133 Q38 139 47 133'/%3E%3Cpath d='M148 142 C148 134 156 128 156 120 C162 126 164 132 164 138 C164 146 158 152 152 152 C146 152 142 147 142 141 C142 138 144 135 146 133'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.cne-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' fill='none'%3E%3Cg stroke='%232B966C' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.065'%3E%3Cpath d='M26 52 L42 24 L58 52 M42 38 L42 52'/%3E%3Cpath d='M142 36 H160 M151 27 V45'/%3E%3Cpath d='M100 138 L116 112 L128 132 L140 116 L152 138'/%3E%3Ccircle cx='44' cy='150' r='12'/%3E%3Cpath d='M34 151 Q44 157 54 151'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Section active indicator (never color alone - WCAG 1.4.1) */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 6px 10px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: color 150ms var(--ease-out);
+}
+.nav-link:hover {
+  color: var(--cne-dark);
+}
+.nav-link[aria-current="page"] {
+  color: var(--cne-dark);
+}
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: 2px;
+  border-block-end: 3px solid var(--cne-primary);
+}
+
+/* Section tabs */
+[role="tab"] {
+  position: relative;
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+}
+[role="tab"]:active {
+  transform: scale(0.985);
+}
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: 0;
+  border-block-end: 4px solid currentColor;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Tactile press feedback (Emil Kowalski) */
+.btn-press {
+  transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.btn-press:active {
+  transform: scale(0.975);
+}
+
+/* Native modal dialog (Modern Web Guidance) */
+dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 0;
+  max-inline-size: min(680px, calc(100vw - 32px));
+  max-block-size: calc(100dvh - 48px);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 60px rgba(19, 36, 28, 0.24), 0 4px 14px rgba(19, 36, 28, 0.1);
+}
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(19, 36, 28, 0.56);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Viewport simulator for mobile preview */
+.viewport-shell {
+  margin-inline: auto;
+  background: var(--bg-canvas);
+  transition: max-inline-size 220ms var(--ease-out), box-shadow 220ms ease;
+}
+.viewport-shell.is-mobile {
+  max-inline-size: 394px;
+  margin-block: 16px;
+  border-radius: 28px;
+  border: 6px solid var(--ink-6);
+  box-shadow: 0 24px 60px rgba(19, 36, 28, 0.22);
+  overflow: hidden;
+}
+
+/* Google Sites architectural callout badges */
+.arch-note {
+  display: none;
+}
+body.show-arch .arch-note {
+  display: inline-flex;
+}
+
+.gsites-chrome {
+  display: none;
+}
+body.show-gsites .gsites-chrome {
+  display: flex;
+}
+
+/* Reduced motion & forced colors (WCAG) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-link[aria-current="page"]::after,
+  [role="tab"][aria-selected="true"]::after {
+    border-color: Highlight;
+  }
+  .card-surface {
+    border: 1px solid CanvasText !important;
+  }
+}
+
+/* Antigos atributos style= (CSP sem unsafe-inline) */
+.ov-1 { background: linear-gradient(112deg, rgba(20, 68, 46, 0.94) 0%, rgba(30, 96, 66, 0.84) 48%, rgba(43, 150, 108, 0.36) 100%); }
