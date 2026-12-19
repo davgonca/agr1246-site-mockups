@@ -18,6 +18,7 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 - `css/<página>.css` e `js/<página>.js` — Estilos e scripts de cada página (ficheiros externos, para a CSP não precisar de `unsafe-inline`)
 - `js/agr-data.js` — Dados comuns das secções (etapas, emails, cores via tokens)
 - `img/` — Fotografias WebP com variantes de 480/960 px (`srcset`)
+- `demo-plataforma/` — **Demonstração navegável da plataforma do Agrupamento** (site público, área de conselheiros e painel da Direção) com dados fictícios, para a Direção testar. Ver `demo-plataforma/LEIA-ME.md`
 - `docs/handoff/` — Esquema das Sheets e matriz de permissões para a implementação em Apps Script
 - `docs/plans/` — Plano de melhoria executado
 - `DESIGN.md` — Especificação CNE 2025 (Manual v2.4) + WCAG 2.1 AA
@@ -26,6 +27,8 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 ```bash
 npm ci                      # uma vez
 npm run lint:html           # validação de HTML
+npm run test:demo           # regras da demonstração da plataforma (node:test)
+npm run test:demo-ui        # ecrãs da demonstração: rotas × pessoas × telemóvel/desktop, axe, CSP, regras de segurança
 npm test                    # consola limpa, sem overflow, axe (WCAG 2.1 AA), teclado, impressão, links, peso em telemóvel
 npm run test:visual:baseline   # guardar capturas de referência (local)
 npm run test:visual         # compara com a referência (falha acima de 0,1 % de píxeis)
