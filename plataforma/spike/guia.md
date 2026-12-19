@@ -1,5 +1,7 @@
 # Spike da Fase 0 — guia para a Direção
 
+> **Via rápida (recomendada): `kit/LEIA-ME.md`.** Um só projeto, uma só publicação e uma página com todos os testes (S4 fica por testar, por decisão da Direção). O resto deste guia descreve cada teste em separado e fica como referência.
+
 **Tempo previsto:** cerca de 2 horas. **Quem faz:** um membro da Direção, com a conta de Google Workspace do Agrupamento (a conta institucional da Direção).
 **Para que serve:** confirmar, antes de construirmos a plataforma, que o Google Workspace faz o que o desenho precisa. Se algo falhar, mudamos de plano **antes** de gastar tempo a construir. Uma falha aqui não é um fracasso, é exatamente o que este teste está a fazer por nós.
 
