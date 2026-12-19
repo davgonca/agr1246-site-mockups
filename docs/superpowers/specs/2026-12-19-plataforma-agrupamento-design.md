@@ -128,6 +128,17 @@ A lista `Conselheiros` é **importada do SIIE** pela Direção, por CSV, sempre 
 - **Público = lista branca:** o feed público devolve só os campos aprovados (título, data, texto publicado). Local, notas e documentos não existem nesse caminho.
 - **Revogação:** retirar um conselheiro da lista corta o acesso no próximo pedido.
 
+### Retenção **[Decidido, a confirmar com o EPD do CNE]**
+| O quê | Quanto tempo |
+|---|---|
+| Circulares, ordens de serviço e atas aprovadas | Sem prazo (arquivo histórico) |
+| Registos de «Tomei conhecimento» | 2 anos |
+| Registo de auditoria | 5 anos |
+| Notícias e artigos publicados | Sem prazo, com opção de despublicar |
+| Conselheiro que sai da lista do SIIE | Perde o acesso de imediato; email e nome ficam só na auditoria, durante 5 anos |
+
+Os prazos foram propostos por mim e aceites pela Direção. Não são exigência do CNE nem do RGPD; convém validá-los com o Encarregado de Proteção de Dados (`epd@escutismo.pt`), sobretudo o da auditoria, que guarda emails.
+
 ## 7. Manutenção por quem não programa **[Decidido como requisito]**
 
 Tudo o que muda no dia a dia faz-se **em ecrãs do painel**: adicionar ou retirar conselheiros (importação do SIIE), criar publicações e escolher editores, emitir documentos, criar atividades, aprovar artigos. Não é preciso abrir folhas nem scripts.
@@ -174,7 +185,6 @@ Se o ponto 1 ou 2 falhar, a alternativa é **abordagem B** (WordPress no Plesk),
 ## 12. Por decidir pela Direção
 
 - **Ata da Direção:** confirmar que fica só visível à Direção.
-- **Retenção:** durante quanto tempo se guardam documentos, leituras e auditoria.
 - **Circulares com anexos pesados:** limite de tamanho aceitável.
 - **Quem são os dois administradores** técnicos da plataforma.
 - Se querem **presenças e progresso** numa fase posterior.
