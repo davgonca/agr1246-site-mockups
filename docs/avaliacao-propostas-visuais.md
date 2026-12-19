@@ -11,7 +11,7 @@ Base: capturas feitas a 1366 px e 390 px, axe (WCAG 2.1 AA) sem violações nas 
 
 ## Opção 1 · Editorial
 **Pros:** equilíbrio completo; a mais simples de montar no Google Sites; secções interativas claras; estatísticas logo a seguir ao topo.
-**Contras:** a mais genérica (portal institucional típico); a foto de abertura fica tapada por uma camada verde; os cartões de histórias aparecem vazios (imagem); mistura jornal, histórias e calendário sem uma ideia dominante; locais no calendário.
+**Contras:** a mais genérica (portal institucional típico); a foto de abertura fica tapada por uma camada verde; mistura jornal, histórias e calendário sem uma ideia dominante; locais no calendário.
 
 ## Opção 2 · Campo
 **Pros:** a identidade mais própria (ilustração de pinhal e tenda); leve e jovem; não depende de fotografia; boa hierarquia tipográfica.
