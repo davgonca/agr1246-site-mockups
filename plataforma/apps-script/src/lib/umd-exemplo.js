@@ -1,0 +1,1 @@
+(function (root) { var m = { ola: function () { return 'ola'; } }; if (typeof module !== 'undefined' && module.exports) module.exports = m; else { root.PLAT = root.PLAT || {}; root.PLAT.exemplo = m; } })(this);
