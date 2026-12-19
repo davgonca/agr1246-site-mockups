@@ -1,7 +1,7 @@
 /* Base da interface: estado, sessão, rotas, ajudantes de DOM. Todo o conteúdo entra como TEXTO (nunca innerHTML). */
 (function (root) {
   'use strict';
-  var N = root.DEMO.nucleo, S = root.DEMO.dados;
+  var N = root.DEMO.nucleo, S = root.DEMO.dados, CFG = root.DEMO.config || {};
   var K_ESTADO = 'demo1246:v1', K_NOTAS = 'demo1246:notas', K_TOKEN = 'demo1246:token';
   var memoria = {};
 
@@ -105,7 +105,9 @@
   function rota(padrao, nivel, fn) {
     var chaves = [];
     var re = new RegExp('^' + padrao.replace(/:([a-z]+)/g, function (m, k) { chaves.push(k); return '([^/]+)'; }) + '/?$');
-    rotas.push({ re: re, chaves: chaves, nivel: nivel, fn: fn });
+    var nova = { padrao: padrao, re: re, chaves: chaves, nivel: nivel, fn: fn };
+    for (var i = 0; i < rotas.length; i++) if (rotas[i].padrao === padrao) { rotas[i] = nova; return; }
+    rotas.push(nova);
   }
   function ir(hash) { if (location.hash === hash) renderizar(false); else location.hash = hash; }
 
@@ -137,8 +139,9 @@
     else vista = m.fn(params);
     var main = $('#conteudo');
     main.replaceChildren(vista.nodo);
-    document.title = vista.titulo + ' · Demonstração · Agr. 1246';
+    document.title = vista.titulo + (CFG.sufixoTitulo || ' · Demonstração · Agr. 1246');
     atualizarCasca(caminho);
+    if (CFG.aoRenderizar) CFG.aoRenderizar(caminho);
     window.scrollTo(0, 0);
     if (pendente) { aviso(pendente[0], pendente[1], true); pendente = null; }
     else if (!primeira && !tinhaAviso) { var h1 = main.querySelector('h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); } }
@@ -154,15 +157,16 @@
   function atualizarCasca(caminho) {
     if (caminho) ultimoCaminho = caminho;
     caminho = ultimoCaminho;
-    var pub = [link('#/', 'Início', caminho, true), link('#/calendario', 'Calendário', caminho), link('#/noticias', 'Notícias', caminho), link('#/jornais', 'Jornais', caminho)];
-    if (!sessaoAtual) pub.push(link('#/entrar', 'Entrar', caminho));
+    var pub = CFG.navPublica ? CFG.navPublica(link, caminho, !!sessaoAtual) :
+      [link('#/', 'Início', caminho, true), link('#/calendario', 'Calendário', caminho), link('#/noticias', 'Notícias', caminho), link('#/jornais', 'Jornais', caminho)];
+    if (!CFG.navPublica && !sessaoAtual) pub.push(link('#/entrar', 'Entrar', caminho));
     $('#nav-publica').replaceChildren.apply($('#nav-publica'), pub);
     var res = $('#reservada');
     if (sessaoAtual) {
-      var its = [link('#/area', 'Início da área', caminho, true), link('#/documentos', 'Documentos', caminho), link('#/calendario-interno', 'Calendário completo', caminho),
+      var its = CFG.navReservada ? CFG.navReservada(link, caminho, sessaoAtual, ehEditor()) : [link('#/area', 'Início da área', caminho, true), link('#/documentos', 'Documentos', caminho), link('#/calendario-interno', 'Calendário completo', caminho),
         link('#/escrever', 'Escrever artigo', caminho), link('#/meus-artigos', 'Os meus artigos', caminho)];
-      if (ehEditor()) its.push(link('#/revisao', 'Revisão de artigos', caminho));
-      if (sessaoAtual.papel === 'direcao') its.push(link('#/direcao', 'Painel da Direção', caminho));
+      if (!CFG.navReservada && ehEditor()) its.push(link('#/revisao', 'Revisão de artigos', caminho));
+      if (!CFG.navReservada && sessaoAtual.papel === 'direcao') its.push(link('#/direcao', 'Painel da Direção', caminho));
       $('#nav-reservada').replaceChildren.apply($('#nav-reservada'), its);
       res.hidden = false;
       $('#sessao-info').textContent = 'Sessão: ' + sessaoAtual.nome + ' (' + (sessaoAtual.papel === 'direcao' ? 'Direção' : 'Conselheiro') + ')';

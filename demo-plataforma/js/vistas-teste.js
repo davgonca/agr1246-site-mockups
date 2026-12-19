@@ -36,7 +36,7 @@
     { id: 'c16', t: 'Linguagem e clareza', passos: ['Leia os textos como se fosse um dirigente que nunca viu a plataforma.'],
       esp: 'Nota livre: o que não se percebe, o que falta e o que sobra.' }
   ];
-  var DIFERENCAS = [
+  var DIFERENCAS_BASE = [
     'O email é simulado (na plataforma real é enviado pelo Google, a partir da conta do Agrupamento).',
     'Aqui o código fica guardado em claro; na plataforma real guarda-se só um resumo (hash) dele.',
     'Os dados ficam só neste browser (na plataforma real vivem numa folha na Drive Partilhada do Agrupamento).',
@@ -44,6 +44,9 @@
     'Não se valida aqui o que depende do Google: login anónimo, quotas de email, PDFs privados e comportamento dentro do Google Sites. Isso é o teste técnico da Fase 0.',
     'São propostas novas, a avaliar pela Direção: devolver artigos com comentário, o autor não aprovar o próprio artigo, o título público nunca revelar o local, e a ata da Direção visível só à Direção.'
   ];
+
+  var CENARIOS_TODOS = CENARIOS.concat((root.DEMO.config && root.DEMO.config.cenariosExtra) || []);
+  var DIFERENCAS = DIFERENCAS_BASE.concat((root.DEMO.config && root.DEMO.config.diferencasExtra) || []);
 
   U.rota('/teste', 'publico', function () {
     var notas = U.notas();
@@ -61,7 +64,7 @@
     }
     repor.appendChild(h('button', { type: 'button', class: 'btn btn-sec', text: 'Repor dados fictícios', onclick: pedirRepor }));
 
-    var cartoes = CENARIOS.map(function (c, i) {
+    var cartoes = CENARIOS_TODOS.map(function (c, i) {
       var n = notas[c.id] || {};
       var ok = h('input', { type: 'checkbox', id: 'ok-' + c.id }); if (n.ok) ok.checked = true;
       var tx = h('textarea', { id: 'nota-' + c.id }); tx.value = n.nota || '';
@@ -76,7 +79,7 @@
     var relatorio = h('textarea', { id: 'relatorio', readonly: true, 'aria-label': 'Relatório de testes' });
     function gerar() {
       var all = U.notas(), linhas = ['Relatório de testes da demonstração — ' + new Date().toLocaleDateString('pt-PT'), ''];
-      CENARIOS.forEach(function (c, i) { var n = all[c.id] || {}; linhas.push((n.ok ? '[x] ' : '[ ] ') + (i + 1) + '. ' + c.t + (n.nota ? '\n    Notas: ' + n.nota : '')); });
+      CENARIOS_TODOS.forEach(function (c, i) { var n = all[c.id] || {}; linhas.push((n.ok ? '[x] ' : '[ ] ') + (i + 1) + '. ' + c.t + (n.nota ? '\n    Notas: ' + n.nota : '')); });
       relatorio.value = linhas.join('\n'); U.anunciar('Relatório gerado.');
     }
     return { titulo: 'Para quem testa', nodo: h('div', { class: 'centro' }, h('h1', { text: 'Para quem testa' }),

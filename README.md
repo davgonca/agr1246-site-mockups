@@ -19,6 +19,7 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 - `js/agr-data.js` — Dados comuns das secções (etapas, emails, cores via tokens)
 - `img/` — Fotografias WebP com variantes de 480/960 px (`srcset`)
 - `demo-plataforma/` — **Demonstração navegável da plataforma do Agrupamento** (site público, área de conselheiros e painel da Direção) com dados fictícios, para a Direção testar. Ver `demo-plataforma/LEIA-ME.md`
+- `roteiro/` — **Roteiro 1246**: a mesma plataforma com outra cara, pensada para famílias que ainda não conhecem o Agrupamento (idade → secção, sábado hora a hora, «Quero conhecer»). Dados fictícios. Ver `roteiro/LEIA-ME.md`
 - `docs/handoff/` — Esquema das Sheets e matriz de permissões para a implementação em Apps Script
 - `docs/plans/` — Plano de melhoria executado
 - `DESIGN.md` — Especificação CNE 2025 (Manual v2.4) + WCAG 2.1 AA

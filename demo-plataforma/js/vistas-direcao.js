@@ -4,7 +4,8 @@
   var U = root.DEMO.ui, h = U.h, N = U.N;
   var campo = U.campo, erros = U.erros;
   function hoje() { return N.hojeIso(Date.now() + (U.estado().offsetMs || 0)); }
-  function pagina(titulo, filhos) { return { titulo: titulo, nodo: h('div', { class: 'centro' }, titulo === 'Painel da Direção' ? null : h('p', { class: 'pequeno' }, h('a', { href: '#/direcao', text: '← Painel da Direção' })), h('h1', { text: titulo }), filhos) }; }
+  var NOME_PAINEL = (root.DEMO.config && root.DEMO.config.nomePainel) || 'Painel da Direção';
+  function pagina(titulo, filhos) { return { titulo: titulo, nodo: h('div', { class: 'centro' }, titulo === NOME_PAINEL ? null : h('p', { class: 'pequeno' }, h('a', { href: '#/direcao', text: '← ' + NOME_PAINEL })), h('h1', { text: titulo }), filhos) }; }
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
   function refrescar(tipo, msg) { U.avisoDepois(tipo, msg); U.ir(location.hash); }
 

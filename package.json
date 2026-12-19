@@ -8,9 +8,11 @@
     "test": "node tests/run.mjs",
     "test:visual": "node tests/visual.mjs compare",
     "test:visual:baseline": "node tests/visual.mjs baseline",
-    "lint:html": "html-validate *.html demo-plataforma/*.html",
+    "lint:html": "html-validate *.html demo-plataforma/*.html roteiro/*.html",
     "test:demo": "node --test demo-plataforma/tests/*.test.js",
-    "test:demo-ui": "node tests/demo.mjs"
+    "test:demo-ui": "node tests/demo.mjs",
+    "test:roteiro": "node --test roteiro/tests/*.test.js",
+    "test:roteiro-ui": "ALVO=roteiro node tests/demo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
