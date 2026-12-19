@@ -1,5 +1,7 @@
 # Matriz de permissões — Área de Gestão
 
+> **Hipótese anterior, substituída pelo desenho da plataforma nos pontos de autenticação** (`docs/superpowers/specs/2026-12-19-plataforma-agrupamento-design.md`, secção 10).
+>
 > Derivada dos quatro perfis simulados em `js/area-gestao.js` (`ROLES`). Na maquete a verificação é feita no navegador, **só para ilustrar**. Na versão final **cada linha desta tabela é aplicada no servidor** (Apps Script), a partir da folha `Utilizadores`, em cada pedido. A interface esconde o que não é permitido, mas nunca é ela a barreira.
 
 ## Perfis

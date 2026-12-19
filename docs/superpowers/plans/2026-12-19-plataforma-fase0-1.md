@@ -117,7 +117,7 @@ Branch nova a partir de `main`: `claude/plataforma-fase1`.
 - Modify: `package.json` (raiz), `.github/workflows/qualidade.yml`
 
 - [ ] **Step 1: Teste** `umd.test.js`: `require('../apps-script/src/lib/umd-exemplo.js').ola() === 'ola'`.
-- [ ] **Step 2:** `plataforma/package.json` = `{"name":"plataforma-1246","private":true,"type":"commonjs"}`; script na raiz `"test:plataforma": "node --test plataforma/tests/"`.
+- [ ] **Step 2:** `plataforma/package.json` = `{"name":"plataforma-1246","private":true,"type":"commonjs"}`; script na raiz `"test:plataforma": "node --test plataforma/tests/*.test.js"` (o glob é obrigatório: no Node 22 passar só a pasta falha com MODULE_NOT_FOUND).
 - [ ] **Step 3:** Correr `npm run test:plataforma` → PASS. No workflow, acrescentar o passo `npm run test:plataforma` depois de `npm test`.
 - [ ] **Step 4:** Commit `plataforma: pacote CJS, teste node:test e passo de CI`.
 

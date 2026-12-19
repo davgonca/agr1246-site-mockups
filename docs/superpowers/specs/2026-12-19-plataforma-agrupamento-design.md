@@ -1,6 +1,6 @@
 # Plataforma do Agrupamento 1246 — Desenho (end-to-end, Google Workspace)
 
-> Estado: **proposta de desenho para aprovação.** Nada foi construído. Cada decisão está marcada como **[Decidido]** (dita por quem gere o Agrupamento) ou **[Proposta]** (minha, para corrigir). Substitui, para esta alternativa, as hipóteses do `docs/handoff/` onde estas divergirem (ver secção 10).
+> Estado: **aprovado pela Direção em 2026-12-19.** A Fase 0 (spike) ainda não foi corrida; a demonstração navegável (`demo-plataforma/`) já existe. Cada decisão está marcada como **[Decidido]** (dita por quem gere o Agrupamento) ou **[Proposta]** (minha, para corrigir). Substitui, para esta alternativa, as hipóteses do `docs/handoff/` onde estas divergirem (ver secção 10).
 
 ## 1. Intenção
 
@@ -164,13 +164,13 @@ Estes pontos **não foram verificados** e podem mudar o desenho:
 4. **Servir PDFs privados** através da aplicação (a pasta do Drive não pode ficar partilhada por ligação).
 5. **Impressão e aspeto** do que fica dentro de Embed.
 
-Se o ponto 1 ou 2 falhar, a alternativa é **abordagem B** (WordPress no Plesk), que a Direção também ofereceu.
+Só a falha do **ponto 1** obriga à **abordagem B** (WordPress no Plesk), que a Direção também ofereceu. Se falhar o ponto 2, basta abrir o painel numa página própria ligada a partir do Sites (o painel da Fase 1 já é uma página própria). Os pontos 3, 4 e 5 só ajustam limites e a forma de imprimir (ver a Porta G0 em `docs/superpowers/plans/2026-12-19-plataforma-fase0-1.md`).
 
 ## 10. Diferenças face a documentação anterior
 
 - Os documentos de handoff (`esquema-sheets.md`, `matriz-permissoes.md`) e a Área de Gestão simulada assumem que dirigentes e animadores têm email `@escutismo.pt`. **Isso está errado:** só a Direção tem. Aqui os conselheiros entram por código de email, contra a lista do SIIE.
 - As folhas `Elementos`, `Presencas`, `Progresso_Trilhos` e `Especialidades` do handoff **não fazem parte desta alternativa** (não guardamos dados de menores).
-- O README e o `DESIGN.md` dizem «acesso a dirigentes e animadores `@escutismo.pt`». Corrigir quando a Direção aprovar este desenho.
+- O README e o `DESIGN.md` dizem «acesso a dirigentes e animadores `@escutismo.pt`». Corrigido em 2026-12-19, depois da aprovação do desenho.
 
 ## 11. Fases propostas
 

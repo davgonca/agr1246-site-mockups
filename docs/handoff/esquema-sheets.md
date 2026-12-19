@@ -1,5 +1,7 @@
 # Esquema das Google Sheets — Área de Gestão (Apps Script)
 
+> **Hipótese anterior, substituída pelo desenho da plataforma nos pontos de autenticação** (`docs/superpowers/specs/2026-12-19-plataforma-agrupamento-design.md`, secção 10).
+>
 > Derivado do estado simulado em `js/area-gestao.js`. Serve de contrato entre a maquete e a implementação em Google Apps Script. Tudo o que aparece nos protótipos é fictício; nenhum dado real vive neste repositório.
 
 ## Princípios
@@ -15,7 +17,7 @@
 ### `Utilizadores` — quem pode entrar
 | Coluna | Tipo | Notas |
 |---|---|---|
-| `email` | texto (chave) | Conta `@escutismo.pt` com 2FA |
+| `email` | texto (chave) | Email do SIIE (só a Direção tem conta `@escutismo.pt`; os restantes entram por código) |
 | `papel` | enum | `direcao` · `chefe_unidade` · `animador` |
 | `ambito` | enum | `todas` · `alcateia` · `expedicao` · `comunidade` · `cla` |
 | `revisor_jornal` | booleano | `VERDADEIRO` só para Direção e animadores da Comunidade |
