@@ -4,7 +4,9 @@ import { VIEWPORTS, startServer, launch } from './lib.mjs';
 
 const { server, base } = await startServer();
 const browser = await launch();
-const URL_DEMO = `${base}/demo-plataforma/index.html`;
+const ALVO = process.env.ALVO || 'demo-plataforma';
+const URL_DEMO = `${base}/${ALVO}/index.html`;
+console.log(`Alvo: ${ALVO}`);
 const failures = [];
 const fail = (ctx, msg) => { failures.push(`${ctx}: ${msg}`); console.log(`  ✗ ${ctx}: ${msg}`); };
 const ok = (msg) => console.log(`  ✓ ${msg}`);
@@ -58,7 +60,7 @@ async function verificarRota(page, ctxNome, rota, erros) {
   if (erros.length) { fail(ctxNome, `${rota}: consola → ${erros.slice(0, 2).join(' | ')}`); erros.length = 0; }
 }
 
-const PUBLICAS = ['/', '/calendario', '/noticias', '/jornais', '/jornais/jornal-expedicao', '/artigo/a1', '/entrar', '/teste'];
+const PUBLICAS = ['/', '/calendario', '/noticias', '/jornais', '/jornais/jornal-expedicao', '/artigo/a1', '/entrar', '/teste', ...(ALVO === 'roteiro' ? ['/conhecer'] : [])];
 const CONSELHEIRO = ['/area', '/documentos', '/documentos/d2', '/documentos/d6', '/calendario-interno', '/escrever', '/meus-artigos', '/revisao'];
 const DIRECAO = ['/direcao', '/direcao/documentos', '/direcao/documentos/novo', '/direcao/documentos/d2', '/direcao/documentos/d5', '/direcao/documentos/d7',
   '/direcao/documentos/d3', '/direcao/atividades', '/direcao/publicacoes', '/direcao/conselheiros', '/direcao/auditoria', '/revisao'];
@@ -205,6 +207,33 @@ console.log('\nComportamento');
   await pedirCodigo(page, E.mateus);
   if ((await estadoLocal(page)).caixa.filter(m => m.para === E.mateus).length) fail('importação', 'quem saiu ainda recebe código'); else ok('quem saiu já não recebe código');
 
+  if (erros.length) fail('consola', erros.join(' | '));
+  await ctx.close();
+}
+
+/* 2b. Roteiro 1246: seletor de idades, contacto sem guardar dados, página inicial sem locais */
+if (ALVO === 'roteiro') {
+  console.log('\nRoteiro 1246');
+  const { page, ctx, erros } = await novaPagina();
+  const resp = () => page.locator('#idade-resposta').textContent();
+  await page.fill('#idade', '11');
+  if (!(await resp()).includes('Expedição')) fail('idades', `11 anos → "${await resp()}"`); else ok('11 anos → Expedição');
+  if ((await page.locator('.degrau[aria-current="true"] h3').textContent()).trim() !== 'Expedição') fail('idades', 'degrau da Expedição não destacado'); else ok('degrau destacado com aria-current');
+  await page.fill('#idade', '4');
+  if (!/6/.test(await resp())) fail('idades', 'idade < 6 sem indicação dos 6 anos'); else ok('menos de 6 anos → indica quando pode entrar');
+  await page.fill('#idade', 'abc');
+  if (await page.locator('.degrau[aria-current="true"]').count()) fail('idades', 'texto inválido destacou um degrau'); else ok('texto inválido não destaca nada');
+  const todoArmazenamento = () => page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
+  const antes = await todoArmazenamento();
+  const home = await page.locator('main').textContent();
+  if (/Rua |Largo |Avenida |Praia d|Parede|Cascais/.test(home)) fail('segurança', 'a página inicial parece mostrar um local'); else ok('página inicial sem locais');
+  await irPara(page, '/conhecer');
+  await page.fill('#c-idade', '9');
+  const href = await page.getAttribute('#c-abrir', 'href');
+  if (!/^mailto:contacto@exemplo\.invalid/.test(href)) fail('contacto', `href inesperado ${href}`); else ok('«Abrir no meu email» usa mailto fictício');
+  if (!decodeURIComponent(href).includes('9')) fail('contacto', 'idade não entrou no texto'); else ok('idade entra no texto do email');
+  await page.fill('#c-texto', 'Texto de teste 9 anos');
+  if (await todoArmazenamento() !== antes) fail('privacidade', 'o armazenamento do browser mudou ao escrever idade e texto'); else ok('nada do que se escreve fica guardado (nem no browser)');
   if (erros.length) fail('consola', erros.join(' | '));
   await ctx.close();
 }
