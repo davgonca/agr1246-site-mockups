@@ -107,8 +107,10 @@ Tudo dentro de Google Workspace, no domínio `1246.escutismo.pt`. **[Decidido]**
 
 ### Entrada na plataforma **[Proposta]**
 1. A pessoa indica o email. A aplicação verifica se está em `Conselheiros` com `ativo = sim`.
-2. Se estiver, envia um **código de 6 dígitos**, válido 10 minutos e de uso único. Se não estiver, responde exatamente o mesmo, para não revelar quem é conselheiro.
-3. Com o código certo abre-se uma sessão curta (horas). Limite de tentativas por email.
+2. Se estiver, envia um **código alfanumérico de 8 caracteres** (letras maiúsculas e algarismos, **nunca só números**), mostrado em dois grupos, por exemplo `K7M2-QX4P`. Vale 10 minutos e é de uso único. O alfabeto exclui caracteres que se confundem (`0/O`, `1/I/L`). A entrada aceita maiúsculas e minúsculas. Se o email não estiver na lista, responde exatamente o mesmo, para não revelar quem é conselheiro.
+   - **Em segredo, só o resumo:** a aplicação guarda apenas um *hash* do código com validade de 10 minutos, nunca o código em claro.
+   - **Aleatoriedade:** o código tem de vir de uma fonte aleatória segura. No Apps Script isto precisa de confirmação no teste da secção 9 (por exemplo, usar `Utilities.getUuid()` como origem).
+3. Com o código certo abre-se uma sessão curta (horas). **Máximo de 5 tentativas por código** e limite de pedidos por email e por hora; depois, o código fica inválido.
 4. A Direção também entra assim, com o email institucional (já protegido por 2FA da Google).
 
 A lista `Conselheiros` é **importada do SIIE** pela Direção, por CSV, sempre que mudar. **[Decidido: os emails vêm do SIIE]**
@@ -141,7 +143,7 @@ Dois cuidados:
 ## 9. Riscos e o que validar primeiro (spike de ~2 h, **antes de construir**)
 
 Estes pontos **não foram verificados** e podem mudar o desenho:
-1. **Apps Script aberto a qualquer pessoa, com a conta da Direção a executar**, e login por código fora do Google. Confirmar que funciona e que o código chega por email.
+1. **Apps Script aberto a qualquer pessoa, com a conta da Direção a executar**, e login por código alfanumérico fora do Google. Confirmar que funciona, que o código chega por email e que a geração é aleatória de forma segura.
 2. **Sessão dentro do bloco Embed do Sites** (os `iframe` do Apps Script costumam restringir cookies). Alternativa: abrir o painel numa página própria ligada a partir do site.
 3. **Limites diários de email** e de execução do Apps Script. Para ~30 conselheiros devem chegar, mas medir.
 4. **Servir PDFs privados** através da aplicação (a pasta do Drive não pode ficar partilhada por ligação).
