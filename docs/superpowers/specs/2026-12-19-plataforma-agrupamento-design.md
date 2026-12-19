@@ -50,9 +50,9 @@ Um só mecanismo, com três tipos. Cada documento tem **número** (`OS 2027/003`
 - **Ordens de serviço:** opção por documento de exigir **«Tomei conhecimento»**. A Direção vê um painel «lida por 14 de 19» com quem falta e quando cada um confirmou. A plataforma **não envia lembretes**. **[Decidido]**
 - **Circulares:** o público-alvo (Todos, Conselheiros, uma secção, pais de uma secção) é **uma etiqueta informativa**. O envio continua por email e WhatsApp, com as listas do SIIE. A plataforma gera uma **versão pronta a copiar** (texto e PDF) para a Direção enviar. **[Proposta, sobre a decisão de não enviar]**
 - **Atas:** há **dois tipos**, com aprovações diferentes. **[Decidido]**
-  - **Ata do Conselho de Agrupamento** (`ATA-CA 2027/002`): **aprovada pelos conselheiros**. Depois de aprovada, qualquer conselheiro a consulta.
+  - **Ata do Conselho de Agrupamento** (`ATA-CA 2027/002`): **aprovada pelos conselheiros na reunião seguinte**; **a Direção só regista** na plataforma «Aprovada na reunião de (data)». A plataforma não recolhe votos nem aprovações individuais. Depois de registada como aprovada, qualquer conselheiro a consulta.
   - **Ata da Direção** (`ATA-DIR 2027/005`): **aprovada pela Direção**. **[Proposta]** Só a Direção a vê; os conselheiros não têm acesso, salvo se a Direção a quiser partilhar.
-  - Estados de ambas: *Rascunho → Em aprovação → Aprovada*. Uma ata aprovada **não se edita**; uma correção cria nova versão, com a anterior arquivada.
+  - Estados de ambas: *Rascunho → Em aprovação → Aprovada*. Na ata do Conselho, «Em aprovação» significa «a aguardar a próxima reunião»; para a ata da Direção, a aprovação é feita pela própria Direção. Uma ata aprovada **não se edita**; uma correção cria nova versão, com a anterior arquivada.
   - Quem redige: a Direção, ou um secretário em quem delegue. **[Proposta]**
 - Nunca ficam acessíveis fora da plataforma autenticada.
 
@@ -173,7 +173,6 @@ Se o ponto 1 ou 2 falhar, a alternativa é **abordagem B** (WordPress no Plesk),
 
 ## 12. Por decidir pela Direção
 
-- **Ata do Conselho de Agrupamento:** como se faz a aprovação pelos conselheiros (na reunião seguinte, registada pela Direção, ou cada conselheiro aprova na plataforma).
 - **Ata da Direção:** confirmar que fica só visível à Direção.
 - **Retenção:** durante quanto tempo se guardam documentos, leituras e auditoria.
 - **Circulares com anexos pesados:** limite de tamanho aceitável.
