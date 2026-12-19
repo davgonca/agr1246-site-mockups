@@ -4,14 +4,14 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 
 ## Privacidade e RGPD
 - **Zero dados reais:** todos os nomes, presenças, trilhos e especialidades mostrados nos protótipos são 100% fictícios (`(Demo)`).
-- **Acesso na versão final:** área de gestão exclusiva a dirigentes e animadores com conta institucional `@escutismo.pt` (auxiliares não acedem à plataforma).
+- **Acesso na versão final:** só a Direção tem email institucional `@escutismo.pt`; os conselheiros (dirigentes, candidatos a dirigentes e caminheiros) entram por código enviado ao email do SIIE (ver `docs/superpowers/specs/2026-12-19-plataforma-agrupamento-design.md`). A maquete `area-gestao.html` ainda mostra a hipótese anterior.
 - **Bloqueio de indexação:** todas as páginas incluem `<meta name="robots" content="noindex, nofollow">` e `robots.txt` com `Disallow: /`.
 - **Após a revisão da Direção:** este repositório de pré-visualização pode ser apagado ou arquivado em `Settings → Danger Zone`.
 
 ## Ficheiros incluídos
 - `index.html` — Índice de revisão para a Direção
 - `portal-publico.html` (Opção 1), `proposta-campo.html` (2), `proposta-expedicao.html` (3), `proposta-institucional.html` (4), `proposta-caderno.html` (5) — propostas do Portal Público (Google Sites · `escutismo.pt`)
-- `area-gestao.html` — Protótipo da Área de Gestão de Animadores (Google Apps Script · `@escutismo.pt`). **É uma maquete:** os perfis são simulados no navegador; o controlo de acesso real é feito no servidor
+- `area-gestao.html` — Protótipo da Área de Gestão de Animadores (Google Apps Script; na plataforma final a entrada é por código, ver desenho). **É uma maquete:** os perfis são simulados no navegador; o controlo de acesso real é feito no servidor
 - `tokens.css` — Cores do `DESIGN.md` como variáveis CSS (**única fonte das cores**)
 - `styles.css` — Utilitários compilados localmente (sem fonte de build; ver «Convenções»)
 - `print.css` — Folha de impressão (agenda, fichas, informação para famílias)

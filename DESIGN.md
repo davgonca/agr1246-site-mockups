@@ -128,7 +128,7 @@ As cores oficiais do CNE são preservadas intactas para marca, ícones e faixas,
 | Superfície | Tecnologia | O que controlamos |
 |---|---|---|
 | **Portal Público** | Google Sites (`escutismo.pt`) | Tema com cores oficiais `#1E6042`/`#2B966C`, cabeçalhos com banners `AGR.1246`, Jornal da Comunidade dos Pioneiros, páginas e Google Calendar público nativos do Google Sites, mais blocos HTML autónomos acessíveis para secções interativas e cartões. |
-| **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado com `HtmlService.XFrameOptionsMode.DEFAULT` (bloqueio nativo de `iframe` contra *clickjacking*), acesso exclusivo a dirigentes e animadores `@escutismo.pt` (auxiliares não acedem), controlo de acesso no servidor por secção sobre Sheets na Drive Partilhada, fila editorial do Jornal dos Pioneiros (Docs → E:MS → Portal), proteção anti-*Formula Injection* e sincronização com Google Calendar. |
+| **Área de Gestão** | Google Apps Script Web App (`escutismo.pt`) | Interface HTML/CSS/JS a 100% do sistema de design acima, aberta em separador dedicado com `HtmlService.XFrameOptionsMode.DEFAULT` (bloqueio nativo de `iframe` contra *clickjacking*), acesso por código enviado ao email do SIIE (só a Direção tem email `@escutismo.pt`; ver desenho da plataforma; auxiliares não acedem), controlo de acesso no servidor por secção sobre Sheets na Drive Partilhada, fila editorial do Jornal dos Pioneiros (Docs → E:MS → Portal), proteção anti-*Formula Injection* e sincronização com Google Calendar. |
 
 ## 8. Propostas Visuais em Avaliação (Galeria da Direção — 5 Opções)
 
