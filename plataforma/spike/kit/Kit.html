@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spike · Plataforma do Agrupamento</title>
+<style>
+  :root { --verde: #1E6042; --verde2: #2B966C; --txt: #1b1b1b; --fundo: #fff; --linha: #8a8a8a; }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--txt); background: var(--fundo); max-width: 46rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; color: var(--verde); }
+  h2 { font-size: 1.15rem; margin: 0 0 .5rem; color: var(--verde); }
+  section { border: 1px solid var(--linha); border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+  button, select, input { font: inherit; padding: .5rem .75rem; min-height: 2.75rem; }
+  button { background: var(--verde); color: #fff; border: 2px solid var(--verde); border-radius: .4rem; cursor: pointer; }
+  button.sec { background: #fff; color: var(--verde); }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  input[type=text], input[type=email] { width: 100%; }
+  label { display: block; font-weight: 600; margin-top: .5rem; }
+  .linha { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  .estado { font-weight: 700; }
+  .Passou { color: #0b5d2a; } .Falhou { color: #a30000; } .Parcial, .Inconclusivo { color: #7a4b00; }
+  pre, .saida { white-space: pre-wrap; background: #f3f3f3; border: 1px solid #ccc; border-radius: .4rem; padding: .5rem; margin: .5rem 0; min-height: 2.5rem; font-size: .9rem; }
+  textarea { width: 100%; min-height: 14rem; font: .85rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  .nota { font-size: .9rem; color: #444; }
+  .banner { background: #fff3cd; border: 1px solid #b58900; padding: .5rem .75rem; border-radius: .4rem; }
+  #folha { display: none; }
+  @media print {
+    body > *:not(#folha) { display: none !important; }
+    #folha { display: block; font-size: 12pt; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spike · Plataforma do Agrupamento 1246</h1>
+  <p class="banner">Teste técnico com dados fictícios. Não uses emails nem nomes de crianças. No fim, <strong>arquiva a implementação</strong> (Implementar → Gerir implementações → Arquivar).</p>
+  <p class="nota" id="ctx">A ligar ao servidor…</p>
+</header>
+
+<main>
+  <section aria-labelledby="t0">
+    <h2 id="t0">0 · Testes automáticos (1 clique, só o dono)</h2>
+    <p>Corre na página aberta com a conta da Direção. Valida: módulos UMD (S6a), fórmulas como texto (S6b), gerador de códigos (S1), SHA-256, quota de emails, cache e cadeado (S3).</p>
+    <div class="linha"><button id="bAuto" type="button">Correr testes automáticos</button></div>
+    <div id="auto" class="saida" role="status" aria-live="polite">Ainda não correu.</div>
+  </section>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1">S1 · Entrada anónima por código</h2>
+    <p>Abre esta página numa <strong>janela anónima, sem sessão Google</strong>. Se abriu sem pedir login, já é meio teste feito.</p>
+    <label for="email">Email (que não seja da Google)</label>
+    <input id="email" type="email" autocomplete="email">
+    <div class="linha"><button id="bPedir" type="button">Pedir código</button></div>
+    <label for="cod">Código (com ou sem hífen, maiúsculas ou minúsculas)</label>
+    <input id="cod" type="text" autocomplete="one-time-code" autocapitalize="characters" maxlength="12">
+    <div class="linha"><button id="bEntrar" type="button">Entrar</button></div>
+    <div id="s1out" class="saida" role="status" aria-live="polite"></div>
+    <p class="nota">Também testa: reutilizar o mesmo código (deve recusar) e errar 6 vezes seguidas (anula à 6.ª).</p>
+    <div id="s1res"></div>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2">S2 · Sessão e servidor (diretamente e dentro do Sites)</h2>
+    <label for="onde">Onde estás a testar?</label>
+    <select id="onde"><option value="direto">Abri o endereço diretamente</option><option value="sites">Está incorporado no Google Sites</option></select>
+    <div class="linha"><button id="bS2" type="button">Testar armazenamento e servidor</button></div>
+    <div id="s2out" class="saida" role="status" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="t3">
+    <h2 id="t3">S3 · Cache, velocidade e cadeado</h2>
+    <div class="linha">
+      <button id="bCG" type="button" class="sec">1. Gravar na cache</button>
+      <button id="bCL" type="button" class="sec">2. Ler da cache (passado 1 minuto)</button>
+      <button id="bR" type="button" class="sec">3. 20 chamadas seguidas</button>
+    </div>
+    <p>Cadeado: abre esta página em <strong>dois separadores</strong> e carrega em «Cadeado» nos dois, um logo a seguir ao outro.</p>
+    <div class="linha"><button id="bL" type="button">4. Cadeado (segura 8 s)</button></div>
+    <div id="s3out" class="saida" role="status" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="t5">
+    <h2 id="t5">S5 · Impressão e telemóvel</h2>
+    <p>Carrega em «Imprimir» e escolhe «Guardar como PDF». Só deve sair a circular de teste, sem botões nem texto cortado.</p>
+    <div class="linha"><button id="bP" type="button">Imprimir</button></div>
+    <div id="s5res"></div>
+  </section>
+
+  <section aria-labelledby="t4">
+    <h2 id="t4">S4 · PDF privado</h2>
+    <p><strong>Não testado, por decisão da Direção.</strong> A Fase 1 fica só com texto, sem anexos PDF.</p>
+  </section>
+
+  <section aria-labelledby="tr">
+    <h2 id="tr">Relatório para o <code>resultados.md</code></h2>
+    <p class="nota">Preenche-se sozinho com o que fizeste acima. Copia e envia-me.</p>
+    <label for="rel">Relatório</label>
+    <textarea id="rel" readonly></textarea>
+    <div class="linha"><button id="bCopiar" type="button">Copiar relatório</button><span id="copiado" role="status"></span></div>
+  </section>
+</main>
+
+<article id="folha" aria-hidden="true">
+  <h2>CIR 2027/011 — Circular de teste (fictícia)</h2>
+  <p>Este texto é inventado e serve só para medir a paginação. Quando a Direção decide uma atividade, regista-a na plataforma e a plataforma gera uma versão pronta a copiar, em texto e em PDF, para a Direção enviar pelos seus canais habituais.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+</article>
+
+<script>
+(function () {
+  'use strict';
+  var ORDEM = [
+    ['S1', 'S1 Entrada anónima por código'],
+    ['S1g', 'S1 Gerador de códigos uniforme'],
+    ['S2-direto', 'S2 Sessão (aberto diretamente)'],
+    ['S2-sites', 'S2 Sessão (dentro do Sites)'],
+    ['S3q', 'S3 Quota diária ≥ 100 emails'],
+    ['S3c', 'S3 Cache (leitura imediata)'],
+    ['S3c1', 'S3 Cache (após 1 minuto)'],
+    ['S3v', 'S3 Velocidade (20 chamadas)'],
+    ['S3l', 'S3 Cadeado em simultâneo'],
+    ['S4', 'S4 PDF privado'],
+    ['S5', 'S5 Impressão e telemóvel'],
+    ['S6a', 'S6 Módulos UMD'],
+    ['S6b', 'S6 Fórmulas como texto'],
+    ['SHA', 'SHA-256 correto']
+  ];
+  var R = { S4: { estado: 'Não testado', detalhe: 'decisão da Direção; Fase 1 sem anexos PDF' } };
+  var run = (window.google && google.script && google.script.run) ? google.script.run : null;
+  var T0 = {};
+
+  function $(id) { return document.getElementById(id); }
+  function texto(id, t) { $(id).textContent = t; }
+  function servidor(nome, args, ok, falha) {
+    if (!run) { falha(new Error('google.script.run não existe nesta página')); return; }
+    var r = run.withSuccessHandler(ok).withFailureHandler(falha);
+    r[nome].apply(r, args || []);
+  }
+  function reg(k, estado, detalhe) { R[k] = { estado: estado, detalhe: detalhe }; relatorio(); }
+
+  function relatorio() {
+    var linhas = ['| Teste | Resultado | Detalhe |', '|---|---|---|'];
+    ORDEM.forEach(function (p) {
+      var r = R[p[0]];
+      linhas.push('| ' + p[1] + ' | ' + (r ? r.estado : 'Por fazer') + ' | ' + (r ? String(r.detalhe).replace(/\|/g, '/').replace(/\n/g, ' ') : '') + ' |');
+    });
+    if (R.CTX) linhas.push('', 'Contexto: ' + R.CTX.detalhe);
+    linhas.push('Browser: ' + navigator.userAgent);
+    $('rel').value = linhas.join('\n');
+  }
+
+  function escolha(idDestino, chave, rotulo) {
+    var d = $(idDestino);
+    d.textContent = '';
+    var l = document.createElement('label'); l.textContent = rotulo; l.setAttribute('for', 'sel-' + chave);
+    var s = document.createElement('select'); s.id = 'sel-' + chave;
+    ['(escolhe)', 'Passou', 'Parcial', 'Falhou'].forEach(function (v) { var o = document.createElement('option'); o.textContent = v; o.value = v; s.appendChild(o); });
+    var l2 = document.createElement('label'); l2.textContent = 'Notas (tempo do email, spam, mensagens de erro…)'; l2.setAttribute('for', 'not-' + chave);
+    var n = document.createElement('input'); n.type = 'text'; n.id = 'not-' + chave; n.maxLength = 300;
+    function guardar() { if (s.value !== '(escolhe)') reg(chave, s.value, n.value || '—'); }
+    s.addEventListener('change', guardar); n.addEventListener('input', guardar);
+    d.appendChild(l); d.appendChild(s); d.appendChild(l2); d.appendChild(n);
+  }
+
+  // Contexto
+  servidor('infoServidor', [], function (i) {
+    texto('ctx', 'Servidor ligado · versão ' + i.versao + ' · o servidor vê-te como: ' + i.utilizadorVisivel + ' · emails restantes hoje: ' + i.quotaEmail);
+    R.S3q = { estado: i.quotaEmail >= 100 ? 'Passou' : 'Falhou', detalhe: 'emails restantes hoje: ' + i.quotaEmail }; relatorio();
+  }, function (e) { texto('ctx', 'Sem ligação ao servidor: ' + e.message); });
+
+  // Automáticos
+  $('bAuto').addEventListener('click', function () {
+    texto('auto', 'A correr… (pode demorar alguns segundos)');
+    servidor('testesAutomaticosPagina', [], function (itens) {
+      var out = [];
+      itens.forEach(function (it) {
+        out.push('[' + it.estado + '] ' + it.nome + ' — ' + it.detalhe);
+        if (it.id === 'CTX') R.CTX = { estado: 'Info', detalhe: it.detalhe };
+        else if (it.id !== 'S3q') R[it.id] = { estado: it.estado, detalhe: it.detalhe };
+      });
+      texto('auto', out.join('\n')); relatorio();
+    }, function (e) { texto('auto', 'ERRO: ' + e.message); });
+  });
+
+  // S1
+  escolha('s1res', 'S1', 'Resultado do S1 (decide tu, depois de fazeres os passos)');
+  $('bPedir').addEventListener('click', function () {
+    T0.pedido = Date.now(); texto('s1out', 'A pedir…');
+    servidor('pedirCodigoTeste', [$('email').value], function (r) {
+      texto('s1out', r + ' (servidor respondeu em ' + (Date.now() - T0.pedido) + ' ms; pedido às ' + new Date(T0.pedido).toLocaleTimeString('pt-PT') + ')');
+    }, function (e) { texto('s1out', 'ERRO: ' + e.message); });
+  });
+  $('bEntrar').addEventListener('click', function () {
+    servidor('verificarTeste', [$('email').value, $('cod').value], function (r) { texto('s1out', r); }, function (e) { texto('s1out', 'ERRO: ' + e.message); });
+  });
+
+  // S2
+  $('bS2').addEventListener('click', function () {
+    var linhas = [], chave = 'S2-' + $('onde').value;
+    function tenta(nome, f) { try { linhas.push(nome + ': ' + f()); } catch (e) { linhas.push(nome + ': NÃO FUNCIONA (' + e.name + ')'); } }
+    tenta('sessionStorage', function () { sessionStorage.setItem('kit', 'ok'); return sessionStorage.getItem('kit') === 'ok' ? 'ok' : 'não guardou'; });
+    tenta('localStorage', function () { localStorage.setItem('kit', 'ok'); return localStorage.getItem('kit') === 'ok' ? 'ok' : 'não guardou'; });
+    tenta('cookie', function () { document.cookie = 'kit=ok; SameSite=None; Secure'; return document.cookie.indexOf('kit=ok') >= 0 ? 'ok' : 'ignorado'; });
+    var t = Date.now();
+    servidor('ping', [], function () {
+      linhas.push('google.script.run: ok em ' + (Date.now() - t) + ' ms');
+      texto('s2out', linhas.join('\n'));
+      reg(chave, 'Passou', linhas.join('; '));
+    }, function (e) {
+      linhas.push('google.script.run: FALHOU (' + e.message + ')');
+      texto('s2out', linhas.join('\n'));
+      reg(chave, 'Falhou', linhas.join('; '));
+    });
+  });
+
+  // S3
+  $('bCG').addEventListener('click', function () {
+    servidor('cacheGravar', [], function (r) { texto('s3out', 'Cache gravada às ' + new Date(r.t).toLocaleTimeString('pt-PT') + '. Espera 1 minuto e carrega em «2».'); }, function (e) { texto('s3out', 'ERRO: ' + e.message); });
+  });
+  $('bCL').addEventListener('click', function () {
+    servidor('cacheLer', [], function (r) {
+      if (!r.existe) { texto('s3out', 'A cache está vazia.'); reg('S3c1', 'Falhou', 'cache vazia'); return; }
+      var ok = r.idadeSeg >= 55;
+      texto('s3out', 'Cache lida; tem ' + r.idadeSeg + ' s.' + (ok ? '' : ' (ainda não passou 1 minuto; repete mais tarde)'));
+      if (ok) reg('S3c1', 'Passou', 'lida com ' + r.idadeSeg + ' s');
+    }, function (e) { texto('s3out', 'ERRO: ' + e.message); });
+  });
+  $('bR').addEventListener('click', function () {
+    var n = 0, t = Date.now(); texto('s3out', 'A medir…');
+    (function p() {
+      servidor('ping', [], function () {
+        n++; if (n < 20) { p(); return; }
+        var ms = Math.round((Date.now() - t) / 20);
+        texto('s3out', '20 chamadas seguidas: ' + ms + ' ms em média.');
+        reg('S3v', ms < 3000 ? 'Passou' : 'Parcial', ms + ' ms por chamada');
+      }, function (e) { texto('s3out', 'ERRO: ' + e.message); });
+    })();
+  });
+  $('bL').addEventListener('click', function () {
+    var h = new Date().toLocaleTimeString('pt-PT'); texto('s3out', 'Pedido às ' + h + '… (demora até 13 s)');
+    servidor('cadeado', [], function (r) {
+      var serializou = !r.obteve || r.esperaMs >= 1000;
+      texto('s3out', 'Pedido às ' + h + ': ' + (r.obteve ? 'obteve o cadeado' : 'NÃO obteve o cadeado (recusa limpa)') + ' após ' + r.esperaMs + ' ms de espera. ' + (serializou ? 'Houve exclusão mútua.' : 'Sem espera: carrega no outro separador ao mesmo tempo.'));
+      if (serializou) reg('S3l', 'Passou', (r.obteve ? 'obteve após ' : 'recusou após ') + r.esperaMs + ' ms de espera');
+    }, function (e) { texto('s3out', 'ERRO: ' + e.message); });
+  });
+
+  // S5
+  escolha('s5res', 'S5', 'Resultado do S5 (o PDF saiu legível, sem botões nem cortes?)');
+  $('bP').addEventListener('click', function () { window.print(); });
+
+  // Copiar
+  $('bCopiar').addEventListener('click', function () {
+    var ta = $('rel'); ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    texto('copiado', ok ? 'Copiado.' : 'Seleciona o texto e copia com Ctrl+C.');
+  });
+
+  relatorio();
+})();
+</script>
+</body>
+</html>
