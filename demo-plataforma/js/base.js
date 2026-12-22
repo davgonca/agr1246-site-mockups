@@ -11,7 +11,17 @@
 
   function randomBytes(n) { var a = new Uint8Array(n); root.crypto.getRandomValues(a); return Array.prototype.slice.call(a); }
   function carregar() {
-    try { var t = ler('localStorage', K_ESTADO); if (t) { var e = JSON.parse(t); if (e && e.v === 1) return e; } } catch (x) { /* estado corrompido: recomeça */ }
+    try {
+      var t = ler('localStorage', K_ESTADO);
+      if (t) {
+        var e = JSON.parse(t);
+        if (e && e.v === 1) {
+          (e.publicacoes || []).forEach(function (p) { if (p.id === 'jornal-agrupamento' && p.nome === 'Voz do Estoril (jornal do Agrupamento)') p.nome = 'Impisa (jornal do Agrupamento)'; });
+          (e.artigos || []).forEach(function (a) { if (a.equipa === 'Redação da Voz') a.equipa = 'Redação do Impisa'; });
+          return e;
+        }
+      }
+    } catch (x) { /* estado corrompido: recomeça */ }
     return S.criarSeed(N.hojeIso(Date.now()));
   }
   var estado, plataforma, correioVisto = 0;

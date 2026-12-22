@@ -74,7 +74,7 @@
 
     var publicacoes = [
       { id: 'noticias', nome: 'Notícias do Agrupamento', seccao: 'agrupamento', editor: null },
-      { id: 'jornal-agrupamento', nome: 'Voz do Estoril (jornal do Agrupamento)', seccao: 'agrupamento', editor: null },
+      { id: 'jornal-agrupamento', nome: 'Impisa (jornal do Agrupamento)', seccao: 'agrupamento', editor: null },
       { id: 'jornal-alcateia', nome: 'Uivo da Alcateia', seccao: 'alcateia', editor: em('ines') },
       { id: 'jornal-expedicao', nome: 'Diário de Bordo', seccao: 'expedicao', editor: em('jorge') },
       { id: 'jornal-comunidade', nome: 'Caderno de Pioneiros', seccao: 'comunidade', editor: em('sofia') },
@@ -93,7 +93,7 @@
       art('a4', 'jornal-expedicao', 'Dia de campo da Expedição', 'A patrulha montou um abrigo com cordas e lonas. Aprendemos três nós novos e a cozinhar numa fogueira.', 'Patrulha Farol', 'jorge', -18, 'Publicado'),
       art('a5', 'jornal-comunidade', 'Projeto de voluntariado dos Pioneiros', 'A equipa de projeto visitou um lar de idosos para ler histórias e jogar às cartas. Foi uma tarde de boa conversa.', 'Equipa Horizonte', 'sofia', -22, 'Publicado'),
       art('a6', 'jornal-cla', 'Caminhada de reflexão do Clã', 'Os caminheiros fizeram uma caminhada em silêncio e partilharam o que cada um levou no coração.', 'Clã Aurora', 'tiago', -25, 'Publicado'),
-      art('a7', 'jornal-agrupamento', 'Entrevista ao chefe mais antigo', 'Conversámos com um dirigente sobre as suas memórias de escutismo e o que mudou ao longo dos anos.', 'Redação da Voz', 'diana', -8, 'Publicado'),
+      art('a7', 'jornal-agrupamento', 'Entrevista ao chefe mais antigo', 'Conversámos com um dirigente sobre as suas memórias de escutismo e o que mudou ao longo dos anos.', 'Redação do Impisa', 'diana', -8, 'Publicado'),
       art('a8', 'jornal-expedicao', 'Os nós que aprendemos', 'Escrevemos um guia ilustrado dos nós que aprendemos este período.', 'Patrulha Farol', 'ana', -5, 'Submetido'),
       art('a9', 'jornal-alcateia', 'A nossa mascote nova', 'Os Lobitos escolheram o nome da nova mascote da sede depois de uma votação cheia de risos.', 'Seeonee', 'carla', -4, 'Submetido'),
       art('a10', 'noticias', 'Jantar de agrupamento', 'Houve um jantar com pais e escuteiros para angariar fundos.', 'Equipa de Natal', 'filipe', -6, 'Submetido'),
