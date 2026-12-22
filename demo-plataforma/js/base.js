@@ -132,7 +132,9 @@
     return vistaSimples('Página não encontrada', [h('p', {}, h('a', { class: 'btn', href: '#/', text: 'Ir para o início' }))]);
   }
 
+  var renderSeq = 0;
   function renderizar(primeira) {
+    var meuSeq = ++renderSeq;
     limparAviso();
     var tinhaAviso = !!pendente;
     var caminho = (location.hash || '#/').slice(1).split('?')[0] || '/';
@@ -149,7 +151,9 @@
     else vista = m.fn(params);
     var main = $('#conteudo');
     var mudouRota = caminho !== ultimoCaminho;
+    ultimoCaminho = caminho;
     function aplicar() {
+      if (meuSeq !== renderSeq) return;
       main.replaceChildren(vista.nodo);
       main.setAttribute('data-rota-atual', caminho);
       document.title = vista.titulo + (CFG.sufixoTitulo || ' · Demonstração · Agr. 1246');
@@ -159,7 +163,7 @@
       if (pendente) { aviso(pendente[0], pendente[1], true); pendente = null; }
     }
     function focarTitulo() {
-      if (primeira || tinhaAviso) return;
+      if (meuSeq !== renderSeq || primeira || tinhaAviso) return;
       if (document.activeElement && main.contains(document.activeElement)) return;
       var h1 = main.querySelector('h1');
       if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); }
