@@ -191,19 +191,14 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .palco-hero { min-height: clamp(31rem, 80vh, 46rem); display: grid; align-items: end; }
 .palco-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; opacity: .34; }
 .palco-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(11, 21, 17, .94) 15%, rgba(18, 36, 29, .76) 55%, rgba(11, 21, 17, .92) 100%); }
-.palco-conteudo { position: relative; z-index: 2; padding: 4.5rem 1rem 3.5rem; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); align-items: end; }
+.palco-conteudo { position: relative; z-index: 2; padding: 4.5rem 1rem 3.5rem; width: 100%; }
 .etiqueta-ato { display: inline-flex; align-items: center; gap: .6rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--creme); margin: 0 0 1rem; }
 .etiqueta-ato::before { content: ''; width: 2rem; height: 2px; background: var(--pulso); }
 .palco-hero h1 { color: var(--white); font-size: clamp(2.6rem, 7.2vw, 5.4rem); line-height: .96; letter-spacing: -.035em; margin-bottom: 1.1rem; max-width: 18ch; }
 .palavra-caixa { display: block; width: fit-content; color: var(--creme); border-bottom: 4px solid var(--pulso); padding-bottom: .04em; }
-.palco-sub { font-size: clamp(1.08rem, 1.4vw + .6rem, 1.35rem); color: #E4EBE6; max-width: 44ch; margin-bottom: 1.5rem; }
+.palco-sub { font-size: clamp(1.08rem, 1.4vw + .6rem, 1.35rem); color: #E4EBE6; max-width: 48ch; margin-bottom: 1.5rem; }
 .palco-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
 .palco-acoes .btn-pulso { min-height: 54px; padding: .75rem 1.7rem; font-size: 1.08rem; }
-.palco-metricas { display: grid; gap: .8rem; background: rgba(18, 36, 29, .86); border: 1px solid var(--palco-borda); border-radius: 16px; padding: 1.25rem; }
-.palco-metricas dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.palco-metricas dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--claro-suave); }
-.palco-metricas dd { margin: .15rem 0 0; font-family: var(--titulos); font-size: 1.6rem; font-weight: 800; color: var(--creme); }
-.palco-metricas .pequeno { color: var(--claro-suave); margin: .2rem 0 0; }
 .legenda-foto { position: absolute; right: 1rem; bottom: .6rem; z-index: 2; margin: 0; font-size: .76rem; color: var(--claro-suave); max-width: none; }
 
 /* Fita cinética entre o palco e o conteúdo */
@@ -346,7 +341,7 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 
 /* Responsividade */
 @media (max-width: 60rem) {
-  .palco-conteudo, .ato-grelha, .area-grelha, .conhecer-grelha { grid-template-columns: minmax(0, 1fr); }
+  .ato-grelha, .area-grelha, .conhecer-grelha { grid-template-columns: minmax(0, 1fr); }
   .palco-conteudo { padding-top: 3rem; }
 }
 @media (max-width: 40rem) {

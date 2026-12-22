@@ -1,12 +1,12 @@
 /* Qual é a secção para uma dada idade? Regra pura (UMD), testada em Node e usada no ecrã.
-   Faixas (a confirmar pela Direção): Alcateia 6–9, Expedição 10–13, Comunidade 14–17, Clã 18–21 (em anos completos). */
+   Faixas oficiais CNE: Alcateia 6–10, Expedição 10–14, Comunidade 14–18, Clã 18–22 (transição aos 10, 14 e 18 anos). */
 (function (root) {
   'use strict';
   var FAIXAS = [
-    { seccao: 'alcateia', de: 6, ate: 9 },
-    { seccao: 'expedicao', de: 10, ate: 13 },
-    { seccao: 'comunidade', de: 14, ate: 17 },
-    { seccao: 'cla', de: 18, ate: 21 }
+    { seccao: 'alcateia', de: 6, ate: 9, exibicao: '6–10' },
+    { seccao: 'expedicao', de: 10, ate: 13, exibicao: '10–14' },
+    { seccao: 'comunidade', de: 14, ate: 17, exibicao: '14–18' },
+    { seccao: 'cla', de: 18, ate: 22, exibicao: '18–22' }
   ];
   var IDADE_MINIMA = FAIXAS[0].de;
   var IDADE_MAXIMA = FAIXAS[FAIXAS.length - 1].ate;

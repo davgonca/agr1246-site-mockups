@@ -7,10 +7,10 @@
   var CONTACTO_EXEMPLO = 'contacto@exemplo.invalid';
 
   var SECCOES = {
-    alcateia: { nome: 'Alcateia', idades: '6 aos 9 anos', frase: 'Brincar a sério: jogos, histórias e a primeira vez que se faz algo sozinho, sempre em grupo.' },
-    expedicao: { nome: 'Expedição', idades: '10 aos 13 anos', frase: 'Equipas, aventura e responsabilidades. Aprende-se a orientar, a acampar e a contar uns com os outros.' },
-    comunidade: { nome: 'Comunidade', idades: '14 aos 17 anos', frase: 'Os projetos nascem de quem os faz. É a idade de escolher, decidir e servir.' },
-    cla: { nome: 'Clã', idades: '18 aos 21 anos', frase: 'Caminho, serviço e escolhas de vida. Já se prepara para guiar os mais novos.' }
+    alcateia: { nome: 'Alcateia', idades: '6 aos 10 anos', frase: 'Brincar a sério: jogos, histórias e a primeira vez que se faz algo sozinho, sempre em grupo.' },
+    expedicao: { nome: 'Expedição', idades: '10 aos 14 anos', frase: 'Equipas, aventura e responsabilidades. Aprende-se a orientar, a acampar e a contar uns com os outros.' },
+    comunidade: { nome: 'Comunidade', idades: '14 aos 18 anos', frase: 'Os projetos nascem de quem os faz. É a idade de escolher, decidir e servir.' },
+    cla: { nome: 'Clã', idades: '18 aos 22 anos', frase: 'Caminho, serviço e escolhas de vida. Já se prepara para guiar os mais novos.' }
   };
   var ORDEM = ['alcateia', 'expedicao', 'comunidade', 'cla'];
   var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -42,7 +42,7 @@
       h('div', { class: 'abertura-texto centro' },
         h('p', { class: 'selo', text: 'Agrupamento 1246 · Estoril' }),
         h('h1', { id: 'h-abertura', text: 'Aqui cresce-se ao ar livre.' }),
-        h('p', { class: 'abertura-sub', text: 'Escutismo para quem tem de 6 a 21 anos, entre o pinhal e o mar.' }),
+        h('p', { class: 'abertura-sub', text: 'Escutismo para quem tem de 6 a 22 anos, entre o pinhal e o mar.' }),
         h('div', { class: 'abertura-acoes' },
           h('a', { class: 'btn btn-lume', href: '#/conhecer', text: 'Quero conhecer' }),
           h('a', { class: 'ligacao-suave', href: '#/calendario', text: 'Ver o que vem aí' }),

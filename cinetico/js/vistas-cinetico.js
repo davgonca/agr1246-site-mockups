@@ -7,10 +7,10 @@
   var CONTACTO_EXEMPLO = 'contacto@exemplo.invalid';
 
   var SECCOES = {
-    alcateia: { nome: 'Alcateia', idades: '6–9', lema: 'Da melhor vontade', frase: 'Jogos, imaginário da Selva e descoberta em Bando — o primeiro passo no ar livre.' },
-    expedicao: { nome: 'Expedição', idades: '10–13', lema: 'Sempre Alerta', frase: 'Vida de Patrulha, orientação, pioneirismo e primeiras noites de campo com autonomia.' },
-    comunidade: { nome: 'Comunidade', idades: '14–17', lema: 'Sempre Alerta', frase: 'Empreendimentos escolhidos pelos jovens, redação de jornal e serviço na freguesia.' },
-    cla: { nome: 'Clã', idades: '18–21', lema: 'Servir', frase: 'Caminho, projeto pessoal de vida e serviço à comunidade — a ponte para ser dirigente.' }
+    alcateia: { nome: 'Alcateia', idades: '6–10', lema: 'Da melhor vontade', frase: 'Jogos, imaginário da Selva e descoberta em Bando — o primeiro passo no ar livre.' },
+    expedicao: { nome: 'Expedição', idades: '10–14', lema: 'Sempre Alerta', frase: 'Vida de Patrulha, orientação, pioneirismo e primeiras noites de campo com autonomia.' },
+    comunidade: { nome: 'Comunidade', idades: '14–18', lema: 'Sempre Alerta', frase: 'Empreendimentos escolhidos pelos jovens, redação de jornal e serviço na freguesia.' },
+    cla: { nome: 'Clã', idades: '18–22', lema: 'Servir', frase: 'Caminho, projeto pessoal de vida e serviço à comunidade — a ponte para ser dirigente.' }
   };
   var ORDEM = ['alcateia', 'expedicao', 'comunidade', 'cla'];
   var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -27,7 +27,6 @@
   U.rota('/', 'publico', function () {
     var tudo = U.api('publico.tudo');
     var cal = U.api('publico.calendario').atividades.slice(0, 5);
-    var nJornais = tudo.publicacoes.filter(function (p) { return p.id !== 'noticias'; }).length;
 
     /* ATO 0 · Palco de abertura com tipografia cinética de baseline estável */
     var palavra = h('span', { class: 'palavra-caixa', text: 'aventura.' });
@@ -43,27 +42,19 @@
         fetchpriority: 'high'
       }),
       h('div', { class: 'palco-conteudo centro' },
-        h('div', {},
-          h('p', { class: 'etiqueta-ato', text: 'Agr. 1246 · São Pedro e São João do Estoril' }),
-          h('h1', { id: 'h-palco' }, 'Aqui cresce-se em ', palavra),
-          h('p', { class: 'palco-sub', text: 'Escutismo dos 6 aos 21 anos entre o pinhal e o mar — um site vivo para famílias, jornais de secção e gestão protegida para conselheiros.' }),
-          h('div', { class: 'palco-acoes' },
-            h('a', { class: 'btn btn-pulso', href: '#/conhecer', text: 'Quero conhecer o 1246' }),
-            h('a', { class: 'ligacao-clara', href: '#/calendario', text: 'Calendário público' }),
-            h('a', { class: 'ligacao-clara', href: '#/entrar', text: 'Entrar (conselheiros)' }))),
-        h('aside', { class: 'palco-metricas', 'aria-label': 'Resumo do agrupamento em números' },
-          h('dl', {},
-            h('div', {}, h('dt', { text: 'Idades' }), h('dd', { text: '6–21 anos' })),
-            h('div', {}, h('dt', { text: 'Onde começar' }), h('dd', { text: '4 secções' })),
-            h('div', {}, h('dt', { text: 'Jornais ativos' }), h('dd', { text: String(nJornais) })),
-            h('div', {}, h('dt', { text: 'Locais públicos' }), h('dd', { text: '0 (E:MS)' }))),
-          h('p', { class: 'pequeno', text: 'Pode pausar todas as animações a qualquer momento no botão «Pausar movimento» no topo.' }))),
+        h('p', { class: 'etiqueta-ato', text: 'Agr. 1246 · São Pedro e São João do Estoril' }),
+        h('h1', { id: 'h-palco' }, 'Aqui cresce-se em ', palavra),
+        h('p', { class: 'palco-sub', text: 'Escutismo dos 6 aos 22 anos entre o pinhal e o mar — um site vivo para famílias, jornais de secção e gestão protegida para conselheiros.' }),
+        h('div', { class: 'palco-acoes' },
+          h('a', { class: 'btn btn-pulso', href: '#/conhecer', text: 'Quero conhecer o 1246' }),
+          h('a', { class: 'ligacao-clara', href: '#/calendario', text: 'Calendário público' }),
+          h('a', { class: 'ligacao-clara', href: '#/entrar', text: 'Entrar (conselheiros)' }))),
       h('p', { class: 'legenda-foto', text: 'Imagem ilustrativa' }));
 
     /* Fita cinética entre o palco e o Ato 01 */
     var itensFita = [
-      'I · Alcateia (6–9)', 'II · Expedição (10–13)', 'III · Comunidade (14–17)',
-      'IV · Clã (18–21)', 'Escutismo Movimento Seguro', 'Sempre Alerta para Servir'
+      'I · Alcateia (6–10)', 'II · Expedição (10–14)', 'III · Comunidade (14–18)',
+      'IV · Clã (18–22)', 'Escutismo Movimento Seguro', 'Sempre Alerta para Servir'
     ];
     var grupoFita = function (oculto) {
       var nós = [];
