@@ -27,7 +27,7 @@ async function novaPagina(vp = VIEWPORTS.desktop) {
 }
 async function irPara(page, rota) {
   await page.evaluate(r => { if (location.hash === '#' + r) window.DEMO.ui.renderizar(false); else location.hash = '#' + r; }, rota);
-  await page.waitForFunction(r => (location.hash === '#' + r), rota);
+  await page.waitForFunction(r => location.hash === '#' + r && document.querySelector('#conteudo')?.getAttribute('data-rota-atual') === r, rota);
   await page.waitForSelector('main h1');
 }
 async function pedirCodigo(page, email) {

@@ -138,8 +138,10 @@
     else if (m.nivel === 'direcao' && sessaoAtual.papel !== 'direcao') vista = vistaSemPermissao();
     else vista = m.fn(params);
     var main = $('#conteudo');
+    var mudouRota = caminho !== ultimoCaminho;
     function aplicar() {
       main.replaceChildren(vista.nodo);
+      main.setAttribute('data-rota-atual', caminho);
       document.title = vista.titulo + (CFG.sufixoTitulo || ' · Demonstração · Agr. 1246');
       atualizarCasca(caminho);
       if (CFG.aoRenderizar) CFG.aoRenderizar(caminho);
@@ -152,7 +154,7 @@
       var h1 = main.querySelector('h1');
       if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); }
     }
-    var querVT = !primeira && CFG.transicaoVista && typeof document.startViewTransition === 'function'
+    var querVT = !primeira && mudouRota && CFG.transicaoVista && typeof document.startViewTransition === 'function'
       && document.documentElement.getAttribute('data-movimento') !== 'pausado'
       && (!root.matchMedia || root.matchMedia('(prefers-reduced-motion: no-preference)').matches);
     if (querVT) {

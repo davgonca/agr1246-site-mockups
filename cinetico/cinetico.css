@@ -328,7 +328,8 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
     }
   }
 
-  /* View Transitions entre rotas (180ms, compositor-only) */
+  /* View Transitions entre rotas (180ms, compositor-only, sem bloquear cliques) */
+  ::view-transition { pointer-events: none; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: .18s; }
 }
