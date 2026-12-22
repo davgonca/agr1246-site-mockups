@@ -29,6 +29,7 @@ async function irPara(page, rota) {
   await page.evaluate(r => { if (location.hash === '#' + r) window.DEMO.ui.renderizar(false); else location.hash = '#' + r; }, rota);
   await page.waitForFunction(r => location.hash === '#' + r && document.querySelector('#conteudo')?.getAttribute('data-rota-atual') === r, rota);
   await page.waitForSelector('main h1');
+  await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.timeline === document.timeline && a.effect && a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
 }
 async function pedirCodigo(page, email) {
   await irPara(page, '/entrar');
