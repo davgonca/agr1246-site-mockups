@@ -91,9 +91,9 @@ main:focus, h1:focus { outline: none; }
 /* Cabeçalho */
 .topo { background: var(--palco); color: var(--papel); border-bottom: 1px solid var(--palco-borda); }
 .topo .centro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; padding-top: .65rem; padding-bottom: .65rem; }
-.marca { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--white); min-height: 48px; }
-.marca img { width: 44px; height: 48px; }
-.marca-texto strong { display: block; font-family: var(--titulos); font-size: 1.2rem; letter-spacing: .06em; line-height: 1.05; }
+.marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--white); min-height: 52px; }
+.marca img { width: 52px; height: 52px; flex: none; }
+.marca-texto strong { display: block; font-family: var(--titulos); font-size: 1.25rem; letter-spacing: -.01em; line-height: 1.08; }
 .marca-texto span { display: block; font-size: .8rem; color: var(--claro-suave); }
 .nav { display: flex; flex-wrap: wrap; gap: 0 .2rem; margin: 0; padding: 0; list-style: none; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; text-decoration: none; color: var(--papel); font-weight: 600; font-size: .96rem; border-bottom: 3px solid transparent; }
@@ -194,7 +194,7 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .palco-conteudo { position: relative; z-index: 2; padding: 4.5rem 1rem 3.5rem; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); align-items: end; }
 .etiqueta-ato { display: inline-flex; align-items: center; gap: .6rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--creme); margin: 0 0 1rem; }
 .etiqueta-ato::before { content: ''; width: 2rem; height: 2px; background: var(--pulso); }
-.palco-hero h1 { color: var(--white); font-size: clamp(2.6rem, 7.2vw, 5.4rem); line-height: .96; letter-spacing: -.035em; margin-bottom: 1.1rem; max-width: 14ch; }
+.palco-hero h1 { color: var(--white); font-size: clamp(2.6rem, 7.2vw, 5.4rem); line-height: .96; letter-spacing: -.035em; margin-bottom: 1.1rem; max-width: 18ch; }
 .palavra-caixa { display: block; width: fit-content; color: var(--creme); border-bottom: 4px solid var(--pulso); padding-bottom: .04em; }
 .palco-sub { font-size: clamp(1.08rem, 1.4vw + .6rem, 1.35rem); color: #E4EBE6; max-width: 44ch; margin-bottom: 1.5rem; }
 .palco-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
@@ -266,6 +266,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 
 /* Ato 5: Porta dos conselheiros + Convite famílias */
 .palco-fecho { padding: 4rem 0; }
+.palco-fecho .centro { position: relative; z-index: 1; }
+@media (min-width: 48rem) {
+  .palco-fecho::after { content: ''; position: absolute; right: -4rem; top: 50%; width: 24rem; height: 24rem; transform: translateY(-50%); background: url('../roteiro/img/logo-claro.webp') center / contain no-repeat; opacity: .09; pointer-events: none; }
+}
 .fecho-grelha { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .fecho-caixa { background: rgba(18, 36, 29, .92); border: 1px solid var(--palco-borda); border-radius: 18px; padding: 1.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
 .fecho-caixa h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); color: var(--white); margin-bottom: .4rem; }
@@ -349,7 +353,7 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
   .faixa { font-size: .8rem; }
   .faixa .btn { padding: .15rem .6rem; font-size: .8rem; }
   .marca-texto span { display: none; }
-  .marca img { width: 38px; height: 42px; }
+  .marca img { width: 44px; height: 44px; }
   .nav a { padding: 0 .5rem; font-size: .92rem; }
   .palco-hero { min-height: 32rem; }
   .ato { padding: 2.6rem 0; }

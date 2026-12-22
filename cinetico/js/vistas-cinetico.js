@@ -54,7 +54,7 @@
         h('aside', { class: 'palco-metricas', 'aria-label': 'Resumo do agrupamento em números' },
           h('dl', {},
             h('div', {}, h('dt', { text: 'Idades' }), h('dd', { text: '6–21 anos' })),
-            h('div', {}, h('dt', { text: 'Secções' }), h('dd', { text: '4 trilhos' })),
+            h('div', {}, h('dt', { text: 'Onde começar' }), h('dd', { text: '4 secções' })),
             h('div', {}, h('dt', { text: 'Jornais ativos' }), h('dd', { text: String(nJornais) })),
             h('div', {}, h('dt', { text: 'Locais públicos' }), h('dd', { text: '0 (E:MS)' }))),
           h('p', { class: 'pequeno', text: 'Pode pausar todas as animações a qualquer momento no botão «Pausar movimento» no topo.' }))),
@@ -102,7 +102,7 @@
     inp.addEventListener('input', atualizarIdade);
     var ato1 = h('section', { class: 'ato ato-anim', 'aria-labelledby': 'h-ato1' },
       h('div', { class: 'centro' },
-        h('p', { class: 'ato-num', text: 'Ato 01 · Os 4 trilhos' }),
+        h('p', { class: 'ato-num', text: 'Ato 01 · 4 secções onde começar e caminhar' }),
         h('h2', { id: 'h-ato1', text: 'Quantos anos tem?' }),
         h('div', { class: 'idade-painel' },
           h('div', { class: 'campo-idade' }, h('label', { for: 'idade', text: 'Idade em anos' }), inp),
@@ -115,7 +115,7 @@
     var tempos = [
       ['15h00', 'Roda de abertura', 'Chegada, saudação à secção e energia para a tarde.'],
       ['15h20', 'Jogo em equipa', 'Dinâmica ativa para quebrar o gelo e integrar quem chega.'],
-      ['16h00', 'Oficina e trilho', 'Aprender a fazer: pioneirismo, natureza, serviço ou projeto.'],
+      ['16h00', 'Atividade da secção', 'Aprender a fazer: pioneirismo, natureza, serviço ou projeto.'],
       ['17h15', 'Lanche e canção', 'Partilha ao ar livre e espírito de bando, patrulha ou equipa.'],
       ['17h45', 'Roda final', 'Avaliação breve, avisos para casa e despedida.']
     ];
