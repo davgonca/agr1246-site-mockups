@@ -237,20 +237,14 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 .tempos h3 { font-size: 1.05rem; margin: 0; }
 .tempos p { font-size: .92rem; margin: 0; color: var(--ink-3); }
 
-/* Ato 3: Calendário sem locais + Escudo E:MS */
-.ato-grelha { display: grid; gap: 1.8rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr); align-items: start; }
-.marcos { list-style: none; padding: 0; margin: 0 0 1.1rem; display: grid; gap: .7rem; }
+/* Ato 3: Calendário público sem locais */
+.marcos { list-style: none; padding: 0; margin: 0 0 1.1rem; display: grid; gap: .75rem; }
+.ato .marcos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .marco { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; align-items: center; background: var(--cartao); border: 1px solid var(--papel-2); border-left: 8px solid var(--c, var(--pinho)); border-radius: 12px; padding: .75rem 1rem .75rem .8rem; }
 .marco-data { text-align: center; font-weight: 700; text-transform: lowercase; color: var(--ci, var(--pinho)); line-height: 1; }
 .marco-data strong { display: block; font-family: var(--titulos); font-size: 2.2rem; margin-bottom: .1rem; }
 .marco h3 { margin: 0 0 .15rem; font-size: 1.08rem; }
 .marco p { margin: 0; font-size: .94rem; color: var(--ink-3); }
-.escudo-ems { background: var(--palco); color: var(--papel); border-radius: 18px; padding: 1.7rem; border: 1px solid var(--palco-borda); }
-.escudo-ems .ato-num { color: var(--pulso); }
-.escudo-ems h3 { color: var(--creme); font-size: 1.45rem; margin-bottom: .6rem; }
-.escudo-ems ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .65rem; }
-.escudo-ems li { padding-top: .65rem; border-top: 1px solid rgba(253, 247, 185, .18); font-size: .95rem; }
-.escudo-ems .pequeno { color: var(--claro-suave); margin-bottom: 0; }
 
 /* Ato 4: Jornais das secções + Como entrar */
 .jornais-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
@@ -341,7 +335,7 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 
 /* Responsividade */
 @media (max-width: 60rem) {
-  .ato-grelha, .area-grelha, .conhecer-grelha { grid-template-columns: minmax(0, 1fr); }
+  .area-grelha, .conhecer-grelha { grid-template-columns: minmax(0, 1fr); }
   .palco-conteudo { padding-top: 3rem; }
 }
 @media (max-width: 40rem) {
@@ -360,10 +354,10 @@ details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display
 @media print {
   .barra-progresso, .faixa, .painel-correio, .fita-cinetica, .topo .nav, .reservada, .acoes, .rodape, .skip-link, #mensagem, .palco-foto { display: none !important; }
   body { background: #fff; font-size: 12pt; color: #000; }
-  .palco-ato, .escudo-ems, .fecho-caixa { background: #fff; color: #000; border: 1px solid #000; }
+  .palco-ato, .fecho-caixa { background: #fff; color: #000; border: 1px solid #000; }
   .palco-hero::after { display: none; }
   .palco-hero { min-height: 0; }
-  .palco-hero h1, .palco-ato h2, .escudo-ems h3, .fecho-caixa h2, .palavra-caixa { color: #000; }
+  .palco-hero h1, .palco-ato h2, .fecho-caixa h3, .palavra-caixa { color: #000; }
   .cartao, .lista > li { break-inside: avoid; }
   a { color: #000; }
 }

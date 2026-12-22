@@ -119,7 +119,7 @@
         })),
         nota('Horário ilustrativo de uma reunião habitual de secção.')));
 
-    /* ATO 03 · Calendário em duas camadas + Escudo E:MS */
+    /* ATO 03 · Calendário público sem locais */
     var marcos = cal.length ? h('ol', { class: 'marcos' }, cal.map(function (a) {
       var d = a.data.split('-'), cls = a.seccao === 'agrupamento' ? 'sec-agrupamento' : 'sec-' + a.seccao;
       return h('li', { class: 'marco ' + cls },
@@ -128,22 +128,12 @@
     })) : h('p', { text: 'Ainda não há atividades públicas marcadas.' });
     var ato3 = h('section', { class: 'ato ato-anim', 'aria-labelledby': 'h-ato3' },
       h('div', { class: 'centro' },
-        h('p', { class: 'ato-num', text: 'Ato 03 · Agenda protegida' }),
+        h('p', { class: 'ato-num', text: 'Ato 03 · Calendário público' }),
         h('div', { class: 'ato-cabeca' },
-          h('h2', { id: 'h-ato3', text: 'Próximas datas, zero locais públicos' }),
+          h('h2', { id: 'h-ato3', text: 'Próximas datas' }),
           h('a', { class: 'btn btn-sec', href: '#/calendario', text: 'Ver calendário completo' })),
-        h('div', { class: 'ato-grelha' },
-          h('div', {}, marcos),
-          h('aside', { class: 'escudo-ems', 'aria-labelledby': 'h-ems' },
-            h('p', { class: 'ato-num', text: 'Escutismo Movimento Seguro' }),
-            h('h3', { id: 'h-ems', text: 'Proteção de menores de raiz' }),
-            h('ul', {}, [
-              'Os locais nunca aparecem neste site público — chegam só às famílias e conselheiros.',
-              'Zero fichas clínicas ou contactos de menores fora do SIIE (RGPD Art. 9.º).',
-              'Notícias e jornais só saem após a atividade e com 4 verificações E:MS aprovadas.',
-              'Fotografias publicadas apenas com consentimento verificado no SIIE.'
-            ].map(function (t) { return h('li', { text: t }); })),
-            h('p', { class: 'pequeno', text: 'Regras aplicadas automaticamente pelo motor da plataforma.' })))));
+        marcos,
+        h('p', { class: 'pequeno', text: 'Os locais das atividades são comunicados apenas às famílias e aos conselheiros.' })));
 
     /* ATO 04 · Jornais das secções */
     var jornais = tudo.publicacoes.filter(function (p) { return p.id !== 'noticias'; });
