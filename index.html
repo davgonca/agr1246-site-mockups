@@ -39,7 +39,7 @@
       <!-- Contexto fora da área de proteção do logótipo -->
       <div class="mb-3">
         <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wider uppercase text-cne-cream">
-          Direção · 2 demonstrações + 5 propostas visuais · Núcleo da Barra
+          Direção · 3 demonstrações ponta a ponta + 5 propostas visuais · Núcleo da Barra
         </span>
       </div>
 
@@ -47,7 +47,7 @@
         Propostas e demonstrações do site e da plataforma do Agrupamento 1246
       </h1>
       <p class="text-white/90 text-base mt-3 mb-0 max-w-2xl">
-        As duas <strong>demonstrações ponta a ponta</strong> mostram como a plataforma funciona. As cinco propostas abaixo são só páginas iniciais. Todas as opções foram corrigidas e auditadas em <strong>desempenho, acessibilidade (WCAG 2.1 AA) e segurança OWASP</strong> antes da votação da Direção para posterior implementação em <strong>Google Sites + Google Apps Script (<code class="text-cne-cream">escutismo.pt</code>)</strong>. Dados <strong>100% fictícios</strong>.
+        As três <strong>demonstrações ponta a ponta</strong> mostram como a plataforma funciona (site público, conselheiros e Direção). As cinco propostas abaixo são páginas iniciais para comparação estética, já saneadas segundo as regras E:MS (sem locais públicos). Todas foram auditadas em <strong>desempenho, acessibilidade (WCAG 2.1 AA) e segurança OWASP</strong> antes da decisão da Direção para implementação em <strong><code class="text-cne-cream">1246.escutismo.pt</code></strong>. Dados <strong>100% fictícios</strong>.
       </p>
     </div>
   </header>
@@ -59,22 +59,22 @@
         <h2 id="demos-heading" class="font-brand font-extrabold text-xl sm:text-2xl text-ink m-0">
           <span class="text-cne-green" aria-hidden="true">+</span> Demonstrações ponta a ponta (site, conselheiros e Direção)
         </h2>
-        <p class="text-sm text-[var(--ink-secondary)] m-0 mt-1">Funcionam com regras reais e <strong>dados inventados</strong>: entrada por código, circulares só para conselheiros, «Tomei conhecimento», calendário público sem locais, notícias e jornais com aprovação. Nada é enviado.</p>
+        <p class="text-sm text-[var(--ink-secondary)] m-0 mt-1">Funcionam com o mesmo motor de regras reais e <strong>dados inventados</strong>: entrada por código enviado ao email do SIIE, ordens de serviço com «Tomei conhecimento», circulares, atas, calendário público sem locais, jornais por secção com 4 pontos E:MS e ferramentas oficiais CNE no rodapé. Nada é enviado.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <article class="rounded-2xl bg-paper border-2 border-cne-green-dark p-6 shadow-md flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cne-green-dark text-cne-cream">Novo · Roteiro 1246</span>
-              <span class="text-xs font-mono text-[var(--ink-secondary)]">Famílias que não nos conhecem</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cne-green-dark text-cne-cream">Roteiro 1246 · Famílias</span>
+              <span class="text-xs font-mono text-[var(--ink-secondary)]">O site como um trilho</span>
             </div>
             <h3 class="font-brand font-extrabold text-xl text-ink m-0">Roteiro 1246 · o site como um trilho</h3>
             <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
               Início pensado para quem chega: «Quantos anos tem?», um sábado hora a hora, calendário sem locais, «Quero conhecer» sem guardar dados. Atrás, o <strong>Acampamento base</strong> (conselheiros) e o <strong>Quadro de rota</strong> (Direção) começam pelo que há para fazer.
             </p>
             <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
-              <li>Mesmo motor e mesmas regras da demonstração; só muda a cara</li>
+              <li>Mesmo motor e mesmas regras da demonstração; imagem responsiva otimizada</li>
               <li>Cenários de teste r1–r4 em «Para quem testa»</li>
             </ul>
           </div>
@@ -83,23 +83,39 @@
           </a>
         </article>
 
-        <article class="rounded-2xl bg-white border border-[var(--border-soft)] p-6 shadow-sm flex flex-col justify-between">
+        <article class="rounded-2xl bg-paper border-2 border-ink p-6 shadow-md flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-comunidade-tint text-comunidade">Demonstração da plataforma</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-ink text-cne-cream">Novo · Opção 6 Dinâmica</span>
+              <span class="text-xs font-mono text-[var(--ink-secondary)]">Ref.: Leonxlnx/cinetic</span>
+            </div>
+            <h3 class="font-brand font-extrabold text-xl text-ink m-0">Estúdio Cinético 1246 · site dinâmico</h3>
+            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
+              Palco editorial de alto contraste com tipografia cinética estável, barra de progresso de leitura em CSS puro, transições suaves entre vistas, fita das 4 secções e botão <strong>«Pausar movimento»</strong> (WCAG 2.2.2). Atrás, <strong>Estação 1246</strong> e <strong>Sala de comando</strong>.
+            </p>
+            <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
+              <li>Ponta a ponta sobre o mesmo motor, CSP estrita e peso mobile &lt;= 350 KB</li>
+              <li>Cenários k1–k4 (inclui pausa de movimento) · Nota: efeitos cinéticos requerem Web App/Embed</li>
+            </ul>
+          </div>
+          <a href="./cinetico/" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-ink hover:bg-ink-night text-cne-cream font-bold text-sm no-underline shadow-sm">
+            Abrir o Estúdio Cinético 1246 <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="md:col-span-2 rounded-2xl bg-white border border-[var(--border-soft)] p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-comunidade-tint text-comunidade">Demonstração base da plataforma</span>
               <span class="text-xs font-mono text-[var(--ink-secondary)]">Google Workspace · desenho aprovado</span>
             </div>
             <h3 class="font-brand font-extrabold text-xl text-ink m-0">Plataforma do Agrupamento (versão de trabalho)</h3>
-            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-3">
-              A primeira demonstração navegável: site público, área de conselheiros e painel da Direção, com 16 cenários de teste, relógio de teste e relatório para copiar.
+            <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-0">
+              A versão mais sóbria e direta: site público, área de conselheiros e painel da Direção, com 16 cenários de teste, relógio simulado e relatório copiável. Ideal para validar os fluxos puros da plataforma.
             </p>
-            <ul class="text-xs text-[var(--ink-secondary)] space-y-1 pl-4 m-0 mb-5">
-              <li>Atalhos de entrada: Direção, conselheira, editor delegado, caminheiros e pessoa fora da lista</li>
-              <li>Mais sóbria do que o Roteiro; útil para comparar os dois</li>
-            </ul>
           </div>
-          <a href="./demo-plataforma/" class="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-comunidade hover:bg-comunidade-deep text-white font-bold text-sm no-underline shadow-sm">
-            Abrir a demonstração da plataforma <span aria-hidden="true">→</span>
+          <a href="./demo-plataforma/" class="btn-press shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-comunidade hover:bg-comunidade-deep text-white font-bold text-sm no-underline shadow-sm">
+            Abrir demonstração base <span aria-hidden="true">→</span>
           </a>
         </article>
       </div>
@@ -109,9 +125,9 @@
     <section aria-labelledby="propostas-portal-heading" class="space-y-4">
       <div>
         <h2 id="propostas-portal-heading" class="font-brand font-extrabold text-xl sm:text-2xl text-ink m-0">
-          <span class="text-cne-green" aria-hidden="true">+</span> 5 Propostas Visuais para Votação
+          <span class="text-cne-green" aria-hidden="true">+</span> 5 Propostas Visuais (páginas iniciais para comparação estética)
         </h2>
-        <p class="text-sm text-[var(--ink-secondary)] m-0 mt-1">Todas cumprem a identidade CNE 2025 v2.4, incluem o Jornal dos Pioneiros (Docs → E:MS), Redes Sociais, Ferramentas CNE, RGPD, CSP e WCAG 2.1 AA.</p>
+        <p class="text-sm text-[var(--ink-secondary)] m-0 mt-1">Todas cumprem a identidade CNE 2025 v2.4, zero locais públicos (E:MS), acesso por código no SIIE, Ferramentas CNE, RGPD, CSP e WCAG 2.1 AA.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
@@ -264,6 +280,18 @@
               <td class="py-2.5 px-3 font-medium text-ink">Leitura AAA + utilidade rápida para pais</td>
               <td class="py-2.5 pl-3 font-bold text-cne-green-dark">Alta (fácil de atualizar)</td>
             </tr>
+            <tr class="bg-paper">
+              <th scope="row" class="py-2.5 pr-4 font-extrabold text-ink whitespace-nowrap">6 · Cinético (Demo)</th>
+              <td class="py-2.5 px-3 font-medium text-ink">Palco cinético dinâmico ponta a ponta</td>
+              <td class="py-2.5 px-3 font-medium text-ink">Ritmo moderno + pausa WCAG 2.2.2 + motor completo</td>
+              <td class="py-2.5 pl-3">Web App / Embed (Google Sites nativo é estático)</td>
+            </tr>
+            <tr class="bg-cne-green-soft/50">
+              <th scope="row" class="py-2.5 pr-4 font-extrabold text-cne-green-dark whitespace-nowrap">Roteiro 1246 (Demo)</th>
+              <td class="py-2.5 px-3 font-medium text-ink">Trilho editorial ponta a ponta</td>
+              <td class="py-2.5 px-3 font-medium text-ink">Foco total em famílias novas + motor completo</td>
+              <td class="py-2.5 pl-3 font-bold text-cne-green-dark">Alta (Web App + Google Sites)</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -274,12 +302,12 @@
       <article class="rounded-2xl bg-white border-2 border-comunidade/30 p-6 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="max-w-2xl">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-comunidade-tint text-comunidade">Comum a todas as propostas · Animadores</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-comunidade-tint text-comunidade">Maquete anterior · referência de funcionalidades futuras</span>
             <span class="text-xs font-mono text-[var(--ink-secondary)]">Apps Script · @escutismo.pt</span>
           </div>
           <h2 class="font-brand font-extrabold text-2xl text-ink m-0">Área de Gestão de Animadores</h2>
           <p class="text-sm text-[var(--ink-secondary)] mt-2 mb-0">
-            <strong>Maquete anterior.</strong> No desenho aprovado da plataforma, todos os conselheiros entram com código enviado para o email do SIIE (ver as demonstrações acima). Nesta maquete: calendário por secção, presenças em 1 clique, Sistema de Progresso CNE (4 etapas e FACEIS), especialidades, fila editorial do <strong>Jornal dos Pioneiros</strong> (Docs → E:MS), painel de ferramentas CNE (SIIE, SIIC, GeoScouts, E:MS, Escutismo.pt) e auditoria RGPD.
+            <strong>Maquete anterior.</strong> No desenho aprovado da plataforma, todos os conselheiros entram com código enviado para o email do SIIE (ver as 3 demonstrações acima). Nesta maquete: calendário por secção, presenças em 1 clique, Sistema de Progresso CNE (4 etapas e FACEIS), especialidades, fila editorial do <strong>Jornal dos Pioneiros</strong> (Docs → E:MS), painel de ferramentas CNE (SIIE, SIIC, GeoScouts, E:MS, Escutismo.pt) e auditoria RGPD.
           </p>
         </div>
         <a href="./area-gestao.html" class="btn-press shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-comunidade hover:bg-comunidade-deep text-white font-bold text-sm no-underline shadow-sm">
@@ -296,11 +324,11 @@
       <div class="grid sm:grid-cols-3 gap-4 text-sm text-[var(--ink-secondary)]">
         <div>
           <p class="font-bold text-ink m-0">Identidade CNE 2025</p>
-          <p class="m-0 mt-1 text-xs">Assinatura oficial <code>AGR.1246</code>, cores das 4 secções do Manual v2.4 (Outubro 2025), 4 etapas oficiais e contraste WCAG 2.1 AA em todas as propostas.</p>
+          <p class="m-0 mt-1 text-xs">Assinatura oficial <code>AGR.1246</code>, cores das 4 secções do Manual v2.4 (Outubro 2025), 4 etapas oficiais e contraste WCAG 2.1 AA em todas as opções.</p>
         </div>
         <div>
           <p class="font-bold text-ink m-0">RGPD, OWASP &amp; E:MS de raiz</p>
-          <p class="m-0 mt-1 text-xs">Tudo dentro de <code>escutismo.pt</code>, zero dados clínicos (ficam no SIIE), Jornal dos Pioneiros via Google Docs com revisão E:MS e acesso exclusivo a animadores.</p>
+          <p class="m-0 mt-1 text-xs">Tudo dentro de <code>1246.escutismo.pt</code>, zero dados clínicos ou locais públicos (ficam no SIIE), jornais por secção com 4 verificações E:MS e acesso de conselheiros por código via email do SIIE.</p>
         </div>
         <div>
           <p class="font-bold text-ink m-0">Privacidade desta pré-visualização</p>

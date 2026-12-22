@@ -54,12 +54,12 @@ const SECTIONS = {
 };
 
 const EVENTS = [
-  { id: 'acagru', sec: 'todas', secLabel: 'Todas as Secções', date: '6–9 fev 2027', start: '20270206', end: '20270210', title: 'Acagru 2027 · Acampamento de Agrupamento', note: '3 noites · Confirmar ficha de saúde no SIIE até 25 jan.' },
-  { id: 'cacada', sec: 'alcateia', secLabel: 'I · Alcateia', date: '20 fev 2027', start: '20270220', end: '20270221', title: 'Caçada de Inverno · Parque da Pena', note: 'Atividade de dia (09h30–17h00) · Almoço em mochila.' },
-  { id: 'raid', sec: 'expedicao', secLabel: 'II · Expedição', date: '6–7 mar 2027', start: '20270306', end: '20270308', title: 'Raid de Patrulhas · Serra de Sintra', note: '1 noite de campo · Orientação com carta topográfica.' },
-  { id: 'jornal', sec: 'comunidade', secLabel: 'III · Comunidade', date: '13 mar 2027', start: '20270313', end: '20270314', title: 'Conselho de Redação · Jornal Edição #05', note: 'Sábado 15h00 · Entrega de rascunhos em Google Docs.' },
-  { id: 'servico', sec: 'cla', secLabel: 'IV · Clã', date: '20 mar 2027', start: '20270320', end: '20270321', title: 'Caminhada e Serviço Comunitário em Cascais', note: 'Apoio a instituição parceira da freguesia.' },
-  { id: 'arraial', sec: 'todas', secLabel: 'Famílias e Freguesia', date: '26–29 mai 2027', start: '20270526', end: '20270530', title: 'Arraial 1246 · São Pedro e São João do Estoril', note: '4 noites abertas à comunidade · Voluntariado de famílias.' }
+  { id: 'acagru', sec: 'todas', secLabel: 'Todas as Secções', date: '6–9 fev 2027', start: '20270206', end: '20270210', title: 'Acagru 2027 · Acampamento de Agrupamento', note: '3 noites · Local comunicado só às famílias (E:MS) · Confirmar ficha no SIIE até 25 jan.' },
+  { id: 'cacada', sec: 'alcateia', secLabel: 'I · Alcateia', date: '20 fev 2027', start: '20270220', end: '20270221', title: 'Caçada de Inverno', note: 'Atividade de dia (09h30–17h00) · Local comunicado só às famílias (E:MS).' },
+  { id: 'raid', sec: 'expedicao', secLabel: 'II · Expedição', date: '6–7 mar 2027', start: '20270306', end: '20270308', title: 'Raide de Patrulhas', note: '1 noite de campo · Local comunicado só às famílias (E:MS).' },
+  { id: 'jornal', sec: 'comunidade', secLabel: 'III · Comunidade', date: '13 mar 2027', start: '20270313', end: '20270314', title: 'Conselho de Redação · Jornal Edição #05', note: 'Sábado 15h00 · Local comunicado só às famílias (E:MS).' },
+  { id: 'servico', sec: 'cla', secLabel: 'IV · Clã', date: '20 mar 2027', start: '20270320', end: '20270321', title: 'Caminhada e Serviço Comunitário', note: 'Apoio a instituição parceira · Local comunicado só aos elementos (E:MS).' },
+  { id: 'arraial', sec: 'todas', secLabel: 'Famílias e Freguesia', date: '26–29 mai 2027', start: '20270526', end: '20270530', title: 'Arraial 1246 · Encontro Comunitário', note: '4 noites abertas às famílias · Informações divulgadas pela Direção.' }
 ];
 
 const STORIES = {
@@ -311,8 +311,8 @@ function openAdminModal() {
     meta: 'Acesso Reservado · Google Workspace escutismo.pt',
     title: 'Área de Gestão de Animadores',
     paragraphs: [
-      'Por segurança OWASP (proteção anti-clickjacking), a Área de Gestão abre num separador dedicado em Google Apps Script, nunca dentro de um iframe público.',
-      'O acesso é exclusivo a dirigentes e animadores com conta @escutismo.pt e autenticação de dois fatores (2FA). Os auxiliares não acedem a esta área.'
+      'Por segurança OWASP (proteção anti-clickjacking), a Área Reservada abre num separador dedicado em Google Apps Script, nunca dentro de um iframe público.',
+      'Conselheiros (dirigentes, candidatos a dirigentes e caminheiros) entram com código de uso único enviado para o email registado no SIIE; a Direção gere a plataforma em escutismo.pt.'
     ],
     actionHref: './area-gestao.html',
     actionLabel: 'Abrir Protótipo da Área de Gestão →'

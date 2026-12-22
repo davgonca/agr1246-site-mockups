@@ -47,7 +47,7 @@ const estadoLocal = (page) => page.evaluate(() => JSON.parse(localStorage.getIte
 
 async function verificarRota(page, ctxNome, rota, erros) {
   await irPara(page, rota);
-  await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
+  await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.timeline === document.timeline && a.effect && a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
   const m = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     h1: document.querySelectorAll('main h1').length,
@@ -60,7 +60,7 @@ async function verificarRota(page, ctxNome, rota, erros) {
   if (erros.length) { fail(ctxNome, `${rota}: consola → ${erros.slice(0, 2).join(' | ')}`); erros.length = 0; }
 }
 
-const PUBLICAS = ['/', '/calendario', '/noticias', '/jornais', '/jornais/jornal-expedicao', '/artigo/a1', '/entrar', '/teste', ...(ALVO === 'roteiro' ? ['/conhecer'] : [])];
+const PUBLICAS = ['/', '/calendario', '/noticias', '/jornais', '/jornais/jornal-expedicao', '/artigo/a1', '/entrar', '/teste', ...(ALVO === 'roteiro' || ALVO === 'cinetico' ? ['/conhecer'] : [])];
 const CONSELHEIRO = ['/area', '/documentos', '/documentos/d2', '/documentos/d6', '/calendario-interno', '/escrever', '/meus-artigos', '/revisao'];
 const DIRECAO = ['/direcao', '/direcao/documentos', '/direcao/documentos/novo', '/direcao/documentos/d2', '/direcao/documentos/d5', '/direcao/documentos/d7',
   '/direcao/documentos/d3', '/direcao/atividades', '/direcao/publicacoes', '/direcao/conselheiros', '/direcao/auditoria', '/revisao'];
@@ -68,7 +68,22 @@ const DIRECAO = ['/direcao', '/direcao/documentos', '/direcao/documentos/novo', 
 /* 1. Rotas × pessoas × ecrãs */
 for (const [vpNome, vp] of Object.entries(VIEWPORTS)) {
   console.log(`\nRotas (${vpNome})`);
-  let { page, ctx, erros } = await novaPagina(vp);
+  const ctx = await browser.newContext({ viewport: vp });
+  const page = await ctx.newPage();
+  const erros = [];
+  let bytesIniciais = 0;
+  let medir = vpNome === 'mobile';
+  page.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
+  page.on('pageerror', e => erros.push(`pageerror: ${e.message}`));
+  page.on('response', async r => { if (!medir) return; try { bytesIniciais += (await r.body()).length; } catch {} });
+  await page.goto(URL_DEMO, { waitUntil: 'load' });
+  await page.waitForSelector('main h1');
+  if (medir) {
+    medir = false;
+    const kb = Math.round(bytesIniciais / 1024);
+    if (kb > 350) fail(`peso/${vpNome}`, `${kb} KB > orçamento 350 KB`);
+    else ok(`peso inicial em telemóvel: ${kb} KB (<= 350 KB)`);
+  }
   for (const r of PUBLICAS) await verificarRota(page, `público/${vpNome}`, r, erros);
   await entrar(page, E.cons);
   for (const r of CONSELHEIRO) await verificarRota(page, `conselheiro/${vpNome}`, r, erros);
@@ -211,9 +226,9 @@ console.log('\nComportamento');
   await ctx.close();
 }
 
-/* 2b. Roteiro 1246: seletor de idades, contacto sem guardar dados, página inicial sem locais */
-if (ALVO === 'roteiro') {
-  console.log('\nRoteiro 1246');
+/* 2b. Roteiro 1246 e Estúdio Cinético: seletor de idades, contacto sem guardar dados, página inicial sem locais */
+if (ALVO === 'roteiro' || ALVO === 'cinetico') {
+  console.log(`\n${ALVO === 'cinetico' ? 'Estúdio Cinético' : 'Roteiro 1246'}`);
   const { page, ctx, erros } = await novaPagina();
   const resp = () => page.locator('#idade-resposta').textContent();
   await page.fill('#idade', '11');
@@ -234,11 +249,24 @@ if (ALVO === 'roteiro') {
   if (!decodeURIComponent(href).includes('9')) fail('contacto', 'idade não entrou no texto'); else ok('idade entra no texto do email');
   await page.fill('#c-texto', 'Texto de teste 9 anos');
   if (await todoArmazenamento() !== antes) fail('privacidade', 'o armazenamento do browser mudou ao escrever idade e texto'); else ok('nada do que se escreve fica guardado (nem no browser)');
+
+  /* 2c. Estúdio Cinético: controlo explícito de movimento (WCAG 2.2.2) */
+  if (ALVO === 'cinetico') {
+    const btnMov = page.locator('#btn-movimento');
+    const temPressed = await btnMov.getAttribute('aria-pressed');
+    if (temPressed !== null) fail('movimento', 'botão que muda o rótulo não deve usar aria-pressed'); else ok('botão de movimento sem aria-pressed conflituoso');
+    await btnMov.click();
+    const estadoPausado = await page.evaluate(() => ({ attr: document.documentElement.getAttribute('data-movimento'), txt: document.getElementById('btn-movimento').textContent.trim() }));
+    if (estadoPausado.attr !== 'pausado' || estadoPausado.txt !== 'Retomar movimento') fail('movimento', `estado após pausar inesperado: ${JSON.stringify(estadoPausado)}`); else ok('«Pausar movimento» pausa animações e muda rótulo para «Retomar movimento»');
+    await btnMov.click();
+    const estadoAtivo = await page.evaluate(() => ({ attr: document.documentElement.getAttribute('data-movimento'), txt: document.getElementById('btn-movimento').textContent.trim() }));
+    if (estadoAtivo.attr !== null || estadoAtivo.txt !== 'Pausar movimento') fail('movimento', `estado após retomar inesperado: ${JSON.stringify(estadoAtivo)}`); else ok('«Retomar movimento» volta ao estado ativo');
+  }
   if (erros.length) fail('consola', erros.join(' | '));
   await ctx.close();
 }
 
-/* 3. Teclado, CSP e impressão */
+/* 3. Teclado, CSP, ligações CNE e impressão */
 console.log('\nTeclado, CSP e impressão');
 {
   const { page, ctx, erros } = await novaPagina();
@@ -252,8 +280,15 @@ console.log('\nTeclado, CSP e impressão');
   if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP', 'CSP permite inline/eval'); else ok('CSP sem unsafe-inline nem unsafe-eval');
   const inline = await page.evaluate(() => document.querySelectorAll('[style], script:not([src])').length);
   if (inline) fail('CSP', `${inline} elementos com estilo/script inline`); else ok('sem estilos nem scripts inline');
-  const externos = await page.evaluate(() => [...document.querySelectorAll('[src],[href]')].map(e => e.getAttribute('src') || e.getAttribute('href')).filter(u => /^https?:/.test(u)));
-  if (externos.length) fail('privacidade', `ligações externas: ${externos.join(', ')}`); else ok('sem pedidos nem ligações externas');
+  const subRecursosExternos = await page.evaluate(() => [...document.querySelectorAll('[src], link[href]')].map(e => e.getAttribute('src') || e.getAttribute('href')).filter(u => /^https?:/.test(u)));
+  if (subRecursosExternos.length) fail('privacidade', `pedidos externos de sub-recursos: ${subRecursosExternos.join(', ')}`); else ok('sem pedidos externos de sub-recursos');
+  const linksExternos = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), rel: a.getAttribute('rel') || '' })).filter(x => /^https?:/.test(x.href)));
+  const foraCne = linksExternos.filter(x => !/^https:\/\/([a-z0-9-]+\.)?escutismo\.pt(\/|$)/.test(x.href));
+  const semRel = linksExternos.filter(x => !/\bnoopener\b/.test(x.rel) || !/\bnoreferrer\b/.test(x.rel));
+  if (foraCne.length) fail('privacidade', `ligações externas fora de escutismo.pt: ${foraCne.map(x => x.href).join(', ')}`);
+  else if (semRel.length) fail('segurança', `ligações externas sem rel="noopener noreferrer": ${semRel.map(x => x.href).join(', ')}`);
+  else if (linksExternos.length < 5) fail('ferramentas-cne', `esperadas ligações oficiais CNE no rodapé (encontradas ${linksExternos.length})`);
+  else ok(`${linksExternos.length} ligações oficiais *.escutismo.pt com rel="noopener noreferrer"`);
   await entrar(page, E.cons);
   await irPara(page, '/documentos/d2');
   await page.emulateMedia({ media: 'print' });

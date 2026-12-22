@@ -18,18 +18,24 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 - `css/<página>.css` e `js/<página>.js` — Estilos e scripts de cada página (ficheiros externos, para a CSP não precisar de `unsafe-inline`)
 - `js/agr-data.js` — Dados comuns das secções (etapas, emails, cores via tokens)
 - `img/` — Fotografias WebP com variantes de 480/960 px (`srcset`)
-- `demo-plataforma/` — **Demonstração navegável da plataforma do Agrupamento** (site público, área de conselheiros e painel da Direção) com dados fictícios, para a Direção testar. Ver `demo-plataforma/LEIA-ME.md`
-- `roteiro/` — **Roteiro 1246**: a mesma plataforma com outra cara, pensada para famílias que ainda não conhecem o Agrupamento (idade → secção, sábado hora a hora, «Quero conhecer»). Dados fictícios. Ver `roteiro/LEIA-ME.md`
-- `docs/handoff/` — Esquema das Sheets e matriz de permissões para a implementação em Apps Script
+- `demo-plataforma/` — **Demonstração navegável da plataforma do Agrupamento** (site público, área de conselheiros e painel da Direção) com dados fictícios e ferramentas CNE no rodapé. Ver `demo-plataforma/LEIA-ME.md`
+- `roteiro/` — **Roteiro 1246**: a mesma plataforma com outra cara, pensada para famílias que ainda não conhecem o Agrupamento (idade → secção, sábado hora a hora, «Quero conhecer», imagem responsiva). Dados fictícios. Ver `roteiro/LEIA-ME.md`
+- `cinetico/` — **Estúdio Cinético 1246 (6.ª opção dinâmica)**: demonstração ponta a ponta sobre o mesmo motor, inspirada em `Leonxlnx/cinetic`, com tipografia cinética, progresso de leitura em CSS, transições de vista e botão «Pausar movimento» (WCAG 2.2.2). Ver `cinetico/LEIA-ME.md`
+- `plataforma/spike/kit/` — **Kit único da Fase 0 (Porta G0)** pronto a correr em 15 minutos na conta da Direção
+- `docs/superpowers/specs/` e `docs/superpowers/plans/` — Desenho oficial aprovado da plataforma e plano das Fases 0 e 1
+- `docs/handoff/` — Esquema das Sheets e matriz de permissões (hipótese anterior anotada face ao desenho aprovado)
 - `docs/plans/` — Plano de melhoria executado
 - `DESIGN.md` — Especificação CNE 2025 (Manual v2.4) + WCAG 2.1 AA
 
 ## Qualidade e testes
 ```bash
 npm ci                      # uma vez
-npm run lint:html           # validação de HTML
+npm run lint:html           # validação de HTML (raiz + 3 demonstrações)
 npm run test:demo           # regras da demonstração da plataforma (node:test)
-npm run test:demo-ui        # ecrãs da demonstração: rotas × pessoas × telemóvel/desktop, axe, CSP, regras de segurança
+npm run test:demo-ui        # ecrãs da demonstração base: rotas × pessoas × telemóvel/desktop, axe, CSP, segurança, peso
+npm run test:roteiro        # regras de idades do Roteiro 1246 (node:test)
+npm run test:roteiro-ui     # ecrãs do Roteiro 1246: rotas, idades, privacidade, axe, CSP, peso
+npm run test:cinetico-ui    # ecrãs do Estúdio Cinético: rotas, pausa de movimento WCAG 2.2.2, axe, CSP, peso
 npm test                    # consola limpa, sem overflow, axe (WCAG 2.1 AA), teclado, impressão, links, peso em telemóvel
 npm run test:visual:baseline   # guardar capturas de referência (local)
 npm run test:visual         # compara com a referência (falha acima de 0,1 % de píxeis)

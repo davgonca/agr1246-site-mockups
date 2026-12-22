@@ -41,7 +41,10 @@ export function startServer() {
 }
 
 export async function launch() {
-  const local = '/opt/pw-browsers/chromium';
   try { return await chromium.launch(); }
-  catch { return await chromium.launch({ executablePath: local, args: ['--no-sandbox'] }); }
+  catch {
+    const candidates = [process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, '/opt/pw-browsers/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean);
+    const executablePath = candidates.find(p => existsSync(p));
+    return await chromium.launch({ executablePath, args: ['--no-sandbox'] });
+  }
 }

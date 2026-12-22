@@ -138,13 +138,37 @@
     else if (m.nivel === 'direcao' && sessaoAtual.papel !== 'direcao') vista = vistaSemPermissao();
     else vista = m.fn(params);
     var main = $('#conteudo');
-    main.replaceChildren(vista.nodo);
-    document.title = vista.titulo + (CFG.sufixoTitulo || ' · Demonstração · Agr. 1246');
-    atualizarCasca(caminho);
-    if (CFG.aoRenderizar) CFG.aoRenderizar(caminho);
-    window.scrollTo(0, 0);
-    if (pendente) { aviso(pendente[0], pendente[1], true); pendente = null; }
-    else if (!primeira && !tinhaAviso) { var h1 = main.querySelector('h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); } }
+    function aplicar() {
+      main.replaceChildren(vista.nodo);
+      document.title = vista.titulo + (CFG.sufixoTitulo || ' · Demonstração · Agr. 1246');
+      atualizarCasca(caminho);
+      if (CFG.aoRenderizar) CFG.aoRenderizar(caminho);
+      window.scrollTo(0, 0);
+      if (pendente) { aviso(pendente[0], pendente[1], true); pendente = null; }
+    }
+    function focarTitulo() {
+      if (primeira || tinhaAviso) return;
+      if (document.activeElement && main.contains(document.activeElement)) return;
+      var h1 = main.querySelector('h1');
+      if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); }
+    }
+    var querVT = !primeira && CFG.transicaoVista && typeof document.startViewTransition === 'function'
+      && document.documentElement.getAttribute('data-movimento') !== 'pausado'
+      && (!root.matchMedia || root.matchMedia('(prefers-reduced-motion: no-preference)').matches);
+    if (querVT) {
+      var tr = document.startViewTransition(aplicar);
+      if (tr) {
+        if (tr.ready) tr.ready.catch(function () {});
+        if (tr.finished) tr.finished.catch(function () {});
+        if (tr.updateCallbackDone) tr.updateCallbackDone.then(focarTitulo, focarTitulo);
+        else focarTitulo();
+      } else {
+        focarTitulo();
+      }
+    } else {
+      aplicar();
+      focarTitulo();
+    }
   }
 
   /* ---------- casca: navegação, sessão, correio ---------- */

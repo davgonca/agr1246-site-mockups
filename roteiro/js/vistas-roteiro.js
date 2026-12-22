@@ -29,7 +29,16 @@
 
     /* 1. Abertura */
     var abertura = h('section', { class: 'abertura', 'aria-labelledby': 'h-abertura' },
-      h('img', { class: 'abertura-foto', src: './img/banner-campo.webp', alt: '', width: '1280', height: '720', fetchpriority: 'high' }),
+      h('img', {
+        class: 'abertura-foto',
+        src: '../img/banner-campo-960.webp',
+        srcset: '../img/banner-campo-480.webp 480w, ../img/banner-campo-960.webp 960w, ../img/banner-campo.webp 1280w',
+        sizes: '100vw',
+        alt: '',
+        width: '1280',
+        height: '720',
+        fetchpriority: 'high'
+      }),
       h('div', { class: 'abertura-texto centro' },
         h('p', { class: 'selo', text: 'Agrupamento 1246 · Estoril' }),
         h('h1', { id: 'h-abertura', text: 'Aqui cresce-se ao ar livre.' }),

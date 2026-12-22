@@ -208,7 +208,7 @@ function openAdminInfo() {
     'Área de Gestão de Animadores',
     [
       'A Área de Gestão abre num separador dedicado em Google Apps Script com HtmlService.XFrameOptionsMode.DEFAULT (proteção anti-clickjacking), nunca num iframe público.',
-      'Acesso exclusivo a dirigentes e animadores com conta @escutismo.pt e 2FA (auxiliares não acedem a esta área).'
+      'Conselheiros (dirigentes, candidatos a dirigentes e caminheiros) entram com código de uso único enviado para o email registado no SIIE; a Direção gere a plataforma em escutismo.pt.'
     ],
     { href: './area-gestao.html', label: 'Abrir Área de Gestão →' }
   );

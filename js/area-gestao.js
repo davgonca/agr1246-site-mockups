@@ -144,8 +144,8 @@ const state = {
     }
   ],
   activities: [
-    { id: 'act-reuniao-alc', date: '2027-01-16', title: 'Reunião de Sede · Preparação da Caçada', section: 'alcateia', nights: 0, vis: 'publico' },
-    { id: 'act-raide-exp', date: '2027-01-23', title: 'Raide de Patrulhas · Serra de Sintra', section: 'expedicao', nights: 0, vis: 'publico' },
+    { id: 'act-reuniao-alc', date: '2027-01-16', title: 'Reunião de Secção · Preparação da Caçada', section: 'alcateia', nights: 0, vis: 'publico' },
+    { id: 'act-raide-exp', date: '2027-01-23', title: 'Raide de Patrulhas', section: 'expedicao', nights: 0, vis: 'publico' },
     { id: 'act-reuniao-anim', date: '2027-01-27', title: 'Reunião de Direção e Chefes de Unidade', section: 'todas', nights: 0, vis: 'interno' },
     { id: 'act-acagru', date: '2027-02-06', title: 'Acagru 2027 · Acampamento de Agrupamento', section: 'todas', nights: 3, vis: 'publico' },
     { id: 'act-conselho-com', date: '2027-03-13', title: 'Conselho de Empreendimento · Projeto Verão', section: 'comunidade', nights: 0, vis: 'publico' }

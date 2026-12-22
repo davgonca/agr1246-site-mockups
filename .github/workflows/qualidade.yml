@@ -32,6 +32,8 @@ jobs:
         run: npm run test:roteiro
       - name: Roteiro 1246 — ecrãs, acessibilidade e segurança
         run: npm run test:roteiro-ui
+      - name: Estúdio Cinético — ecrãs, acessibilidade, movimento e segurança
+        run: npm run test:cinetico-ui
       - name: Regressão visual (apenas se existir linha de base)
         run: |
           if [ -d tests/.shots/base ]; then npm run test:visual; else echo "Sem linha de base versionada; teste visual é local (npm run test:visual:baseline)."; fi

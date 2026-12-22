@@ -51,8 +51,14 @@ main:focus, h1:focus { outline: none; }
 .reservada .nav a[aria-current="page"] { color: var(--cne-cream); border-bottom-color: var(--cne-cream); }
 
 main { display: block; padding: 1.5rem 0 3rem; min-height: 60vh; }
-.rodape { background: var(--ink); color: var(--white); padding: 1.2rem 0; font-size: .9rem; }
-.rodape p { max-width: none; margin: .2rem 0; }
+.rodape { background: var(--ink); color: var(--white); padding: 1.5rem 0; font-size: .9rem; }
+.rodape p { max-width: none; margin: .25rem 0; }
+.rodape-cne { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding-bottom: .8rem; margin-bottom: .8rem; border-bottom: 1px solid rgba(255,255,255,.2); }
+.rodape-cne strong { color: var(--cne-cream); font-size: .88rem; letter-spacing: .04em; text-transform: uppercase; }
+.rodape-cne ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.rodape-cne a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 600; text-underline-offset: 3px; }
+.rodape-cne a:hover { color: var(--cne-cream); }
+.rodape-redes { color: #D9E2DD; font-size: .85rem; }
 
 /* componentes */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .55rem 1.1rem; border-radius: 8px; border: 2px solid var(--cne-green-dark);

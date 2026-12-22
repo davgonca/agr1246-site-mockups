@@ -75,10 +75,16 @@ main:focus, h1:focus { outline: none; }
 main { display: block; padding: 2rem 0 4rem; min-height: 60vh; }
 body[data-rota="inicio"] main { padding: 0; }
 .rodape { background: var(--noite-2); color: var(--areia); padding: 2rem 0; font-size: .9rem; }
-.rodape .centro { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; }
+.rodape .centro { display: grid; gap: 1.4rem; }
+.rodape-marca { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; }
 .rodape p { margin: 0 0 .5rem; max-width: 70ch; }
 .rodape img { flex: none; }
 .rodape .pequeno, .porta .pequeno { color: #D9D2BE; }
+.rodape-cne { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(246,239,224,.18); }
+.rodape-cne strong { font-family: var(--titulos); color: var(--lume); font-size: .95rem; letter-spacing: .03em; }
+.rodape-cne ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.rodape-cne a { display: inline-flex; align-items: center; min-height: 44px; color: var(--areia); font-weight: 600; text-underline-offset: 3px; }
+.rodape-cne a:hover { color: var(--creme); }
 
 /* Botões */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 46px; padding: .6rem 1.25rem; border-radius: 10px; border: 2px solid var(--pinho);

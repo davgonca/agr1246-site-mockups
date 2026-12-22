@@ -233,7 +233,7 @@ document.getElementById('open-cal-sync').addEventListener('click', () => {
 function openAdminInfo() {
   openModal('OWASP · Acesso Restrito escutismo.pt', 'Área de Gestão de Animadores', [
     'Abre em separador dedicado em Google Apps Script com HtmlService.XFrameOptionsMode.DEFAULT (proteção anti-clickjacking), nunca num iframe público.',
-    'Exclusivo a dirigentes e animadores com conta @escutismo.pt e 2FA (auxiliares não acedem).'
+    'Conselheiros (dirigentes, candidatos a dirigentes e caminheiros) entram com código de uso único enviado para o email do SIIE; a Direção gere a plataforma em escutismo.pt.'
   ], { href: './area-gestao.html', label: 'Abrir Área de Gestão →' });
 }
 document.getElementById('open-admin-info').addEventListener('click', openAdminInfo);
