@@ -21,6 +21,7 @@ Repositório temporário de pré-visualização (**GitHub Pages**) para a Direç
 - `demo-plataforma/` — **Demonstração navegável da plataforma do Agrupamento** (site público, área de conselheiros e painel da Direção) com dados fictícios e ferramentas CNE no rodapé. Ver `demo-plataforma/LEIA-ME.md`
 - `roteiro/` — **Roteiro 1246**: a mesma plataforma com outra cara, pensada para famílias que ainda não conhecem o Agrupamento (idade → secção, sábado hora a hora, «Quero conhecer», imagem responsiva). Dados fictícios. Ver `roteiro/LEIA-ME.md`
 - `cinetico/` — **Estúdio Cinético 1246 (6.ª opção dinâmica)**: demonstração ponta a ponta sobre o mesmo motor, inspirada em `Leonxlnx/cinetic`, com tipografia cinética, progresso de leitura em CSS, transições de vista e botão «Pausar movimento» (WCAG 2.2.2). Ver `cinetico/LEIA-ME.md`
+- `nova-sede/` — **Maquete 3D de rascunho da nova sede** (Parque da Quinta da Carreira): versões V5 a V8 sobre a planta de implantação da CMC, para a Direção rodar o edifício e entrar nas salas. Não é demonstração fictícia, é um esboço de intenções (sem dados pessoais) ainda não enviado à CMC; página única, sem dependências externas e com `noindex`. Endereço: `/nova-sede/`
 - `plataforma/spike/kit/` — **Kit único da Fase 0 (Porta G0)** pronto a correr em 15 minutos na conta da Direção
 - `docs/superpowers/specs/` e `docs/superpowers/plans/` — Desenho oficial aprovado da plataforma e plano das Fases 0 e 1
 - `docs/handoff/` — Esquema das Sheets e matriz de permissões (hipótese anterior anotada face ao desenho aprovado)
