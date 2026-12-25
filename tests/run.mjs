@@ -1,6 +1,6 @@
 // Suíte de qualidade: consola limpa, sem overflow, 1 só <h1>, axe, links/âncoras, orçamento de peso.
 import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { ROOT, PAGES, VIEWPORTS, startServer, launch } from './lib.mjs';
@@ -127,7 +127,12 @@ for (const p of PAGES) {
     if (href.startsWith('#')) { if (!ids.has(href.slice(1))) fail(p, `âncora ${href} sem destino`); continue; }
     if (/^(https?:|mailto:|tel:|data:)/.test(href)) continue;
     const file = href.split('#')[0].replace(/^\.\//, '');
-    if (file && !existsSync(join(ROOT, file))) fail(p, `link local partido: ${href}`);
+    if (file) {
+      const alvo = join(ROOT, file);
+      // uma ligação para uma pasta só funciona se a pasta tiver index.html
+      const destino = existsSync(alvo) && statSync(alvo).isDirectory() ? join(alvo, 'index.html') : alvo;
+      if (!existsSync(destino)) fail(p, `link local partido: ${href}`);
+    }
   }
 }
 await browser.close(); server.close();
