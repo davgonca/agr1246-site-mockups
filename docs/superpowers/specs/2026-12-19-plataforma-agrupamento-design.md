@@ -1,6 +1,6 @@
 # Plataforma do Agrupamento 1246 — Desenho (end-to-end, Google Workspace)
 
-> Estado: **aprovado pela Direção em 2026-12-19.** A Fase 0 (spike) ainda não foi corrida; a demonstração navegável (`demo-plataforma/`) já existe. Cada decisão está marcada como **[Decidido]** (dita por quem gere o Agrupamento) ou **[Proposta]** (minha, para corrigir). Substitui, para esta alternativa, as hipóteses do `docs/handoff/` onde estas divergirem (ver secção 10).
+> Estado: **aprovado pela Direção em 2026-12-19.** A Fase 0 (spike) foi corrida só em parte: o S1 (entrada por código) passou, segundo o relato da Direção, o S4 não foi testado por decisão da Direção e os restantes ficaram por testar (trabalho em pausa desde 2026-12-25, ver `README.md`); a demonstração navegável (`demo-plataforma/`) já existe. Cada decisão está marcada como **[Decidido]** (dita por quem gere o Agrupamento) ou **[Proposta]** (minha, para corrigir). Substitui, para esta alternativa, as hipóteses do `docs/handoff/` onde estas divergirem (ver secção 10).
 
 ## 1. Intenção
 
