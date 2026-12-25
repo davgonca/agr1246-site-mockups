@@ -1,12 +1,23 @@
-# Agrupamento 1246 — Pré-visualização de Protótipos
+# Agrupamento 1246 — Maquetes da sede e estudos
 
-Repositório temporário de pré-visualização (**GitHub Pages**) para a Direção do **Agrupamento 1246 – São Pedro e São João do Estoril (Núcleo da Barra · Região de Lisboa · CNE)** testar a proposta visual do novo portal público e da área de gestão antes de avançar para a implementação final em **Google Sites + Google Apps Script (`escutismo.pt`)**.
+Repositório de pré-visualização (**GitHub Pages**) do **Agrupamento 1246 – São Pedro e São João do Estoril (Núcleo da Barra · Região de Lisboa · CNE)**. Serve hoje, sobretudo, para mostrar a **maquete 3D da nova sede** e guardar os estudos sobre ela. Guarda também, em arquivo, o trabalho feito sobre o site e a plataforma do Agrupamento.
+
+## Estado (2026-12-25)
+| Frente | Estado | Onde |
+|---|---|---|
+| **Nova sede** (maquete 3D, versões V1 a V11) | **Ativa** | `nova-sede/` |
+| **Site público e plataforma** (5 propostas, Roteiro 1246, Estúdio Cinético, demonstração) | **Em pausa, encerrada por decisão da Direção** | `roteiro/`, `cinetico/`, `demo-plataforma/`, propostas na raiz |
+| **Spike técnico da plataforma** (Google Apps Script) | **Em pausa.** S1 (entrada por código) passou; S4 (PDFs privados) dispensado; S2, S3, S5 e S6 não testados | `plataforma/spike/` |
+
+**Porquê a pausa:** as famílias novas chegam sobretudo pelas redes sociais, pelo passa-palavra e pelas visitas às escolas; um site novo não é o melhor investimento agora, e manter uma plataforma interna exige voluntários. O que está feito fica guardado e publicado, e pode ser retomado se a Direção voltar a querer a plataforma. O desenho aprovado está em `docs/superpowers/specs/2026-12-19-plataforma-agrupamento-design.md`.
+
+**Ideia guardada, mais barata:** uma única página de entrada para as visitas às escolas e para o perfil das redes sociais (idade → secção, «Este sábado», contacto), aberta por um código QR, reaproveitando partes do Roteiro 1246.
 
 ## Privacidade e RGPD
 - **Zero dados reais:** todos os nomes, presenças, trilhos e especialidades mostrados nos protótipos são 100% fictícios (`(Demo)`).
 - **Acesso na versão final:** só a Direção tem email institucional `@escutismo.pt`; os conselheiros (dirigentes, candidatos a dirigentes e caminheiros) entram por código enviado ao email do SIIE (ver `docs/superpowers/specs/2026-12-19-plataforma-agrupamento-design.md`). A maquete `area-gestao.html` ainda mostra a hipótese anterior.
 - **Bloqueio de indexação:** todas as páginas incluem `<meta name="robots" content="noindex, nofollow">` e `robots.txt` com `Disallow: /`.
-- **Após a revisão da Direção:** este repositório de pré-visualização pode ser apagado ou arquivado em `Settings → Danger Zone`.
+- **Quando já não for preciso:** este repositório pode ser arquivado ou apagado em `Settings → Danger Zone`. Todas as páginas são `noindex`.
 
 ## Ficheiros incluídos
 - `index.html` — Índice de revisão para a Direção
